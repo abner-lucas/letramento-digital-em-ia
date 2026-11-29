@@ -1,32 +1,29 @@
 import Link from 'next/link';
-import { ArrowLeft, Home } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { CurvasDeNivel } from '@/components/rio/Rio';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#181818] text-white flex items-center justify-center px-4">
-      <div className="max-w-md w-full text-center space-y-6">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#272727] border border-[#313131] text-emerald-400 font-mono text-2xl font-bold">
-          404
-        </div>
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-white font-sans [text-wrap:balance]">
-            Página não encontrada
-          </h1>
-          <p className="text-sm text-slate-400 leading-relaxed [text-wrap:pretty]">
-            O conteúdo solicitado não existe ou mudou de endereço. Retorne à página inicial para continuar seu aprendizado em Inteligência Artificial.
-          </p>
-        </div>
-        <div className="pt-2 flex items-center justify-center gap-3">
-          <Link
-            href="/"
-            className="px-4 py-2 text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
-          >
-            <Home className="w-4 h-4" />
-            <span>Página Inicial</span>
-          </Link>
-        </div>
+    <main id="conteudo-principal" className="relative flex min-h-screen items-center justify-center overflow-hidden px-4">
+      <CurvasDeNivel className="absolute inset-0 h-full w-full text-linha-forte/60" />
+      <div className="relative max-w-lg text-center">
+        <p aria-hidden className="flex justify-center gap-2 font-display text-7xl font-extrabold tracking-tight sm:text-8xl">
+          <span className="rounded-2xl border border-linha bg-cartao px-4 py-1 text-tinta">4</span>
+          <span className="rounded-2xl bg-tucupi px-4 py-1 text-sobre-destaque">0</span>
+          <span className="rounded-2xl border border-linha bg-cartao px-4 py-1 text-tinta">4</span>
+        </p>
+        <h1 className="mt-8 font-display text-4xl font-extrabold tracking-tight text-tinta">Este igarapé não tem saída</h1>
+        <p className="mt-3 text-base leading-relaxed text-tinta-2">
+          O conteúdo que você procurou não existe ou mudou de endereço. Volte para a página inicial e siga o curso por lá.
+        </p>
+        <Link
+          href="/"
+          className="group mt-8 inline-flex items-center gap-2 rounded-full bg-tinta px-6 py-3.5 text-base font-bold text-fundo transition-transform duration-300 ease-fluid active:scale-[0.97]"
+        >
+          Voltar ao início
+          <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
+        </Link>
       </div>
-    </div>
+    </main>
   );
 }
-

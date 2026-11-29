@@ -5,14 +5,14 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Download, RotateCcw, ShieldAlert, ShieldCheck, Sparkles } from 'lucide-react';
 import { CATEGORIAS_RISCO, GRUPOS_REFERENCIA, PALAVRAS_EMBEDDING, PERGUNTAS_RISCO, PIPELINE } from '@/data/planoModulo1';
 
-const EASE = [0.32, 0.72, 0, 1] as const;
-const cartao = 'rounded-2xl border border-[#313131] bg-[#1F1F1F] p-5 sm:p-6';
+const EASE = [0.16, 1, 0.3, 1] as const;
+const cartao = 'rounded-2xl border border-linha bg-painel p-5 sm:p-6';
 const campo =
-  'w-full rounded-lg border border-[#313131] bg-[#181818] px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500';
+  'w-full rounded-lg border border-linha bg-fundo px-3 py-2.5 text-sm text-tinta placeholder:text-tinta-3 focus:border-destaque/50 focus:outline-none focus:ring-1 focus:ring-destaque';
 const botao =
-  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition-all duration-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400';
-const botaoPrimario = `${botao} bg-emerald-400 text-slate-950 hover:bg-emerald-300`;
-const botaoSecundario = `${botao} border border-[#313131] bg-[#272727] text-slate-200 hover:bg-[#313131]`;
+  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition-all duration-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destaque';
+const botaoPrimario = `${botao} bg-tucupi text-sobre-destaque hover:bg-tucupi-claro`;
+const botaoSecundario = `${botao} border border-linha bg-cartao text-tinta hover:bg-cartao-2`;
 
 /*
  * Rascunho guardado no navegador do aluno (some se ele limpar os dados).
@@ -73,10 +73,10 @@ function useRascunho<T>(chave: string, inicial: T) {
 /* ------------------------------------------------------------------ */
 
 const CORES_GRUPO = [
-  'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
-  'border-blue-500/40 bg-blue-500/10 text-blue-300',
-  'border-amber-500/40 bg-amber-500/10 text-amber-300',
-  'border-purple-500/40 bg-purple-500/10 text-purple-300',
+  'border-destaque/40 bg-destaque/10 text-destaque',
+  'border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300',
+  'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300',
+  'border-purple-500/40 bg-purple-500/10 text-purple-700 dark:text-purple-300',
 ];
 
 export function MapaEmbeddings() {
@@ -100,13 +100,13 @@ export function MapaEmbeddings() {
 
   return (
     <div className={cartao}>
-      <p className="text-sm text-slate-300">
+      <p className="text-sm text-tinta-2">
         1. Toque numa palavra. 2. Toque no grupo onde ela “mora”. Junte as palavras que têm a ver umas com as outras — antes de
         qualquer explicação técnica.
       </p>
 
       <div className="mt-4 flex min-h-12 flex-wrap gap-2" aria-label="Palavras soltas">
-        {soltas.length === 0 && <span className="text-xs text-slate-400">Todas as palavras foram agrupadas.</span>}
+        {soltas.length === 0 && <span className="text-xs text-tinta-3">Todas as palavras foram agrupadas.</span>}
         {soltas.map((p) => (
           <button
             key={p}
@@ -114,7 +114,7 @@ export function MapaEmbeddings() {
             aria-pressed={selecionada === p}
             onClick={() => setSelecionada(selecionada === p ? null : p)}
             className={`min-h-10 rounded-lg border px-3 font-mono text-sm transition-all ${
-              selecionada === p ? 'border-emerald-400 bg-emerald-400 text-slate-950' : 'border-[#313131] bg-[#272727] text-slate-200 hover:border-slate-500'
+              selecionada === p ? 'border-destaque/50 bg-tucupi text-sobre-destaque' : 'border-linha bg-cartao text-tinta hover:border-linha-forte'
             }`}
           >
             {p}
@@ -137,7 +137,7 @@ export function MapaEmbeddings() {
             <span className="block text-xs font-bold uppercase tracking-wider">Grupo {g + 1}</span>
             <span className="mt-2 flex flex-wrap gap-1.5">
               {PALAVRAS_EMBEDDING.filter((p) => grupos[p] === g).map((p) => (
-                <motion.span layout key={p} className="rounded-md bg-[#181818] px-2 py-1 font-mono text-xs text-slate-100">
+                <motion.span layout key={p} className="rounded-md bg-fundo px-2 py-1 font-mono text-xs text-tinta">
                   {p}
                 </motion.span>
               ))}
@@ -146,14 +146,14 @@ export function MapaEmbeddings() {
         ))}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#313131] pt-4">
+      <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-linha pt-4">
         <button type="button" onClick={() => { setGrupos({}); setRevelado(false); }} className={botaoSecundario}>
           <RotateCcw className="h-4 w-4" /> Recomeçar
         </button>
         <button type="button" onClick={() => setRevelado(true)} className={botaoPrimario} disabled={soltas.length > 0}>
           <Sparkles className="h-4 w-4" /> Revelar o mapa da IA
         </button>
-        {soltas.length > 0 && <span className="text-xs text-slate-400">Agrupe todas as palavras para revelar.</span>}
+        {soltas.length > 0 && <span className="text-xs text-tinta-3">Agrupe todas as palavras para revelar.</span>}
       </div>
 
       <AnimatePresence>
@@ -166,19 +166,19 @@ export function MapaEmbeddings() {
             className="overflow-hidden"
             aria-live="polite"
           >
-            <div className="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4">
-              <p className="text-sm font-semibold text-emerald-300">
+            <div className="mt-5 rounded-xl border border-destaque/30 bg-destaque/5 p-4">
+              <p className="text-sm font-semibold text-destaque">
                 O mapa de coordenadas da floresta: {acertos} de {PALAVRAS_EMBEDDING.length} palavras na mesma vizinhança que a IA usaria.
               </p>
               <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                 {Object.entries(GRUPOS_REFERENCIA).map(([nome, palavras], i) => (
                   <div key={nome} className={`rounded-lg border p-3 ${CORES_GRUPO[i]}`}>
                     <span className="text-xs font-bold uppercase tracking-wider">{nome}</span>
-                    <p className="mt-1 font-mono text-xs text-slate-200">{palavras.join(' · ')}</p>
+                    <p className="mt-1 font-mono text-xs text-tinta">{palavras.join(' · ')}</p>
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-300">
+              <p className="mt-3 text-xs leading-relaxed text-tinta-2">
                 Cada palavra tem um “endereço” em números (o embedding). Palavras de significado parecido ficam perto umas das outras —
                 é assim que a IA “sabe” que rio e igarapé têm a ver, mesmo sem entender o que é água.
               </p>
@@ -203,8 +203,8 @@ export function PipelineAnimado() {
 
   return (
     <div className={cartao}>
-      <p className="font-mono text-sm text-slate-300">
-        Frase: <span className="text-emerald-300">“{FRASE}”</span>
+      <p className="font-mono text-sm text-tinta-2">
+        Frase: <span className="text-destaque">“{FRASE}”</span>
       </p>
 
       <ol className="mt-5 grid gap-3 lg:grid-cols-5">
@@ -215,22 +215,22 @@ export function PipelineAnimado() {
               key={p.titulo}
               animate={{ opacity: ativo ? 1 : 0.4, y: ativo ? 0 : 6 }}
               transition={{ duration: 0.4, ease: EASE }}
-              className={`relative rounded-xl border p-3 ${ativo ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-[#313131] bg-[#181818]'}`}
+              className={`relative rounded-xl border p-3 ${ativo ? 'border-destaque/40 bg-destaque/5' : 'border-linha bg-fundo'}`}
             >
-              <span className={`font-mono text-xs font-bold ${ativo ? 'text-emerald-400' : 'text-slate-500'}`}>0{i + 1}</span>
-              <p className="mt-1 text-sm font-bold text-white">{p.titulo}</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-400">{p.texto}</p>
+              <span className={`font-mono text-xs font-bold ${ativo ? 'text-destaque' : 'text-tinta-3'}`}>0{i + 1}</span>
+              <p className="mt-1 text-sm font-bold text-tinta">{p.titulo}</p>
+              <p className="mt-1 text-xs leading-relaxed text-tinta-3">{p.texto}</p>
             </motion.li>
           );
         })}
       </ol>
 
-      <div className="mt-5 min-h-24 rounded-xl border border-[#313131] bg-[#181818] p-4 font-mono text-xs" aria-live="polite">
-        {passo === 0 && <span className="text-slate-400">Toque em “Próximo passo” para acompanhar a frase dentro da IA.</span>}
+      <div className="mt-5 min-h-24 rounded-xl border border-linha bg-fundo p-4 font-mono text-xs" aria-live="polite">
+        {passo === 0 && <span className="text-tinta-3">Toque em “Próximo passo” para acompanhar a frase dentro da IA.</span>}
         {passo === 1 && (
           <span className="flex flex-wrap gap-1.5">
             {TOKENS.map((t, i) => (
-              <motion.span key={i} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.06 }} className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-emerald-300">
+              <motion.span key={i} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.06 }} className="rounded border border-destaque/30 bg-destaque/10 px-2 py-1 text-destaque">
                 [{t}]
               </motion.span>
             ))}
@@ -239,32 +239,32 @@ export function PipelineAnimado() {
         {passo === 2 && (
           <span className="flex flex-wrap gap-1.5">
             {TOKENS.map((t, i) => (
-              <motion.span key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.05 }} className="rounded border border-blue-500/30 bg-blue-500/10 px-2 py-1 text-blue-300">
+              <motion.span key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.05 }} className="rounded border border-blue-500/30 bg-blue-500/10 px-2 py-1 text-blue-700 dark:text-blue-300">
                 [{t.trim()}] → [{(0.11 * (i + 2)).toFixed(2)}, {(-0.07 * (i + 1)).toFixed(2)}, …]
               </motion.span>
             ))}
           </span>
         )}
         {passo === 3 && (
-          <span className="block space-y-1 text-slate-300">
+          <span className="block space-y-1 text-tinta-2">
             Próximo token depois de “… rio Guamá”:
-            <span className="block text-emerald-300">“Nas” → muito provável</span>
-            <span className="block text-slate-400">“Era” → provável</span>
-            <span className="block text-slate-500">“Xadrez” → muito improvável</span>
+            <span className="block text-destaque">“Nas” → muito provável</span>
+            <span className="block text-tinta-3">“Era” → provável</span>
+            <span className="block text-tinta-3">“Xadrez” → muito improvável</span>
           </span>
         )}
         {passo === 4 && (
           <span className="flex flex-wrap gap-1">
             {RESPOSTA.map((t, i) => (
-              <motion.span key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.18 }} className="text-amber-300">
+              <motion.span key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.18 }} className="text-amber-700 dark:text-amber-300">
                 [{t}]
               </motion.span>
             ))}
           </span>
         )}
-        {passo === 5 && <span className="text-sm text-white">Nas águas do Guamá, a cidade acorda…</span>}
+        {passo === 5 && <span className="text-sm text-tinta">Nas águas do Guamá, a cidade acorda…</span>}
       </div>
-      <p className="mt-2 text-[11px] text-slate-500">Ilustrativo: a divisão em tokens e os números variam de modelo para modelo.</p>
+      <p className="mt-2 text-[11px] text-tinta-3">Ilustrativo: a divisão em tokens e os números variam de modelo para modelo.</p>
 
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" onClick={() => setPasso(0)} className={botaoSecundario} disabled={passo === 0}>
@@ -289,10 +289,10 @@ export function ClassificadorRisco() {
 
   return (
     <div className={cartao}>
-      <p className="text-sm text-slate-300">
-        Para cada pergunta, decida: é <strong className="text-red-300">arriscada</strong> (a IA pode inventar) ou{' '}
-        <strong className="text-emerald-300">segura</strong>? Categorias do material para desconfiar mais:{' '}
-        <span className="text-slate-200">{CATEGORIAS_RISCO.join(' · ')}</span>.
+      <p className="text-sm text-tinta-2">
+        Para cada pergunta, decida: é <strong className="text-red-700 dark:text-red-300">arriscada</strong> (a IA pode inventar) ou{' '}
+        <strong className="text-destaque">segura</strong>? Categorias do material para desconfiar mais:{' '}
+        <span className="text-tinta">{CATEGORIAS_RISCO.join(' · ')}</span>.
       </p>
       <ul className="mt-4 space-y-3">
         {PERGUNTAS_RISCO.map((p, i) => {
@@ -300,8 +300,8 @@ export function ClassificadorRisco() {
           const respondeu = resposta !== undefined;
           const certo = resposta === p.arriscada;
           return (
-            <li key={p.texto} className="rounded-xl border border-[#313131] bg-[#181818] p-4">
-              <p className="text-sm text-slate-100">“{p.texto}”</p>
+            <li key={p.texto} className="rounded-xl border border-linha bg-fundo p-4">
+              <p className="text-sm text-tinta">“{p.texto}”</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {[true, false].map((opcao) => (
                   <button
@@ -313,9 +313,9 @@ export function ClassificadorRisco() {
                     className={`${botao} border ${
                       resposta === opcao
                         ? opcao
-                          ? 'border-red-500/50 bg-red-500/15 text-red-200'
-                          : 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
-                        : 'border-[#313131] bg-[#272727] text-slate-300 hover:bg-[#313131]'
+                          ? 'border-red-500/50 bg-red-500/15 text-red-700 dark:text-red-300'
+                          : 'border-destaque/50 bg-destaque/15 text-destaque'
+                        : 'border-linha bg-cartao text-tinta-2 hover:bg-cartao-2'
                     } disabled:cursor-default`}
                   >
                     {opcao ? <ShieldAlert className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />}
@@ -328,7 +328,7 @@ export function ClassificadorRisco() {
                   <motion.p
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className={`mt-2 text-xs ${certo ? 'text-emerald-300' : 'text-amber-300'}`}
+                    className={`mt-2 text-xs ${certo ? 'text-destaque' : 'text-amber-700 dark:text-amber-300'}`}
                     aria-live="polite"
                   >
                     {certo ? 'Isso! ' : `Quase: é ${p.arriscada ? 'arriscada' : 'segura'}. `}
@@ -340,8 +340,8 @@ export function ClassificadorRisco() {
           );
         })}
       </ul>
-      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#313131] pt-4">
-        <span className="mr-auto text-sm text-slate-300" aria-live="polite">
+      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-linha pt-4">
+        <span className="mr-auto text-sm text-tinta-2" aria-live="polite">
           {total} de {PERGUNTAS_RISCO.length} respondidas · {acertos} acertos
         </span>
         <button type="button" onClick={() => setRespostas({})} className={botaoSecundario}>
@@ -416,13 +416,13 @@ export function GeradorSelo({ titulo, nivel, cor }: { titulo: string; nivel: str
 
   return (
     <div className={`${cartao} grid items-center gap-6 sm:grid-cols-[minmax(0,240px)_1fr]`}>
-      <canvas ref={canvasRef} width={1080} height={1080} className="w-full max-w-60 rounded-2xl border border-[#313131]" role="img" aria-label={`Prévia do selo ${titulo}${nome ? ` de ${nome}` : ''}`} />
+      <canvas ref={canvasRef} width={1080} height={1080} className="w-full max-w-60 rounded-2xl border border-linha" role="img" aria-label={`Prévia do selo ${titulo}${nome ? ` de ${nome}` : ''}`} />
       <div>
-        <label htmlFor={id} className="mb-1.5 block text-xs font-semibold text-slate-300">
+        <label htmlFor={id} className="mb-1.5 block text-xs font-semibold text-tinta-2">
           Seu nome no selo
         </label>
         <input id={id} value={nome} maxLength={40} onChange={(e) => setNome(e.target.value)} placeholder="Ex.: Maria do Guamá" className={campo} />
-        <p className="mt-2 text-xs text-slate-400">O nome só aparece na imagem; nada é enviado para a internet.</p>
+        <p className="mt-2 text-xs text-tinta-3">O nome só aparece na imagem; nada é enviado para a internet.</p>
         <button type="button" onClick={baixar} className={`${botaoPrimario} mt-4`}>
           <Download className="h-4 w-4" /> Baixar selo (PNG)
         </button>

@@ -3,7 +3,7 @@
 import { motion, type Variants } from 'motion/react';
 
 /** Mesma curva usada no resto do site (cubic-bezier(0.32, 0.72, 0, 1)). */
-export const EASE = [0.32, 0.72, 0, 1] as const;
+export const EASE = [0.16, 1, 0.3, 1] as const;
 
 const variantesItem: Variants = {
   oculto: { opacity: 0, y: 24, filter: 'blur(6px)' },

@@ -12,7 +12,7 @@ export default function BotaoImprimir() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="min-h-10 px-4 py-1.5 text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      className="min-h-10 px-4 py-1.5 text-xs font-semibold text-sobre-destaque bg-tucupi hover:bg-tucupi-claro rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cartao"
     >
       <Printer className="w-3.5 h-3.5" />
       <span>Imprimir ou salvar PDF</span>

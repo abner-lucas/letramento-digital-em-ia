@@ -4,178 +4,186 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
-import { BookOpen, FileText } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useSecaoAtiva } from '@/components/movimento/Navegacao';
-
-const EASE = [0.32, 0.72, 0, 1] as const;
+import AlternarTema from '@/components/rio/AlternarTema';
+import { EASE } from '@/components/rio/Rio';
 
 const navLinks = [
   { label: 'Início', href: '/', id: 'inicio' },
   { label: 'Módulos', href: '/#modulos', id: 'modulos' },
-  { label: 'Metodologia', href: '/#metodologia', id: 'metodologia' },
+  { label: 'Método', href: '/#metodologia', id: 'metodologia' },
   { label: 'Apostilas', href: '/#apostilas', id: 'apostilas' },
-  { label: 'Perguntas frequentes', href: '/#faq', id: 'faq' },
-  { label: 'Sobre', href: '/#sobre', id: 'sobre' },
+  { label: 'Dúvidas', href: '/#faq', id: 'faq' },
+  { label: 'Professor', href: '/plano/modulo-1', id: 'professor' },
 ];
+
+/** Marca: duas fichas de token encaixadas, "IA" em destaque. */
+export function Marca({ compacta = false }: { compacta?: boolean }) {
+  return (
+    <span className="flex items-center gap-2.5">
+      <span aria-hidden className="flex items-center font-mono text-[11px] font-bold">
+        <span className="grid h-8 place-items-center rounded-l-lg bg-tinta pl-2 pr-1 text-fundo">le</span>
+        <span className="ml-[2px] grid h-8 place-items-center rounded-r-lg bg-tucupi pl-1 pr-2 text-sobre-destaque">IA</span>
+      </span>
+      {!compacta && (
+        <span className="font-display text-[15px] font-extrabold leading-none tracking-tight text-tinta">
+          Letramento
+          <span className="block text-[11px] font-medium tracking-normal text-tinta-3">digital em IA</span>
+        </span>
+      )}
+    </span>
+  );
+}
 
 export default function Navbar() {
   const pathname = usePathname();
   const naInicial = pathname === '/';
-  const [isOpen, setIsOpen] = useState(false);
+  const [aberto, setAberto] = useState(false);
   const [oculto, setOculto] = useState(false);
+  const [rolou, setRolou] = useState(false);
   const ativa = useSecaoAtiva(naInicial ? navLinks.map((l) => l.id) : []);
   const { scrollY } = useScroll();
 
-  // Some ao descer a página e volta ao subir: mais espaço para ler.
+  // Some ao descer e volta ao subir: mais espaço para ler.
   useMotionValueEvent(scrollY, 'change', (y) => {
     const anterior = scrollY.getPrevious() ?? 0;
-    setOculto(y > anterior && y > 480 && !isOpen);
+    setOculto(y > anterior && y > 480 && !aberto);
+    setRolou(y > 24);
   });
 
   // Menu aberto: trava a rolagem e fecha com Esc.
   useEffect(() => {
-    document.documentElement.style.overflow = isOpen ? 'hidden' : '';
-    if (!isOpen) return;
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setIsOpen(false);
+    document.documentElement.style.overflow = aberto ? 'hidden' : '';
+    if (!aberto) return;
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setAberto(false);
     document.addEventListener('keydown', esc);
     return () => document.removeEventListener('keydown', esc);
-  }, [isOpen]);
+  }, [aberto]);
 
-  // Fora da página inicial o item "Módulos" representa a página atual.
-  const estaAtivo = (id: string) => (naInicial ? ativa === id || (id === 'inicio' && !ativa) : id === 'modulos' && pathname.startsWith('/modulo'));
+  const estaAtivo = (id: string) => {
+    if (id === 'professor') return pathname.startsWith('/plano');
+    if (naInicial) return ativa === id || (id === 'inicio' && !ativa);
+    return id === 'modulos' && (pathname.startsWith('/modulo') || pathname.startsWith('/apostila'));
+  };
 
   return (
     <>
-      {/* Floating Island Navbar */}
       <motion.header
-        animate={{ y: oculto ? '-140%' : '0%' }}
+        animate={{ y: oculto ? '-110%' : '0%' }}
         transition={{ duration: 0.45, ease: EASE }}
-        className="fixed top-0 left-0 right-0 z-40 px-4 pointer-events-none print:hidden"
+        className="fixed inset-x-0 top-0 z-40 print:hidden"
       >
-        <nav
-          aria-label="Navegação principal"
-          className="mt-6 mx-auto w-max max-w-[calc(100vw-32px)] bg-[#1F1F1F]/90 backdrop-blur-xl border border-[#313131] rounded-full px-4 py-2 flex items-center justify-between gap-4 sm:gap-6 shadow-2xl pointer-events-auto"
+        <div
+          className={`mx-auto mt-3 flex max-w-6xl items-center justify-between gap-4 rounded-2xl px-3 py-2 transition-all duration-500 ease-fluid sm:mx-4 lg:mx-auto ${
+            rolou || aberto ? 'mx-3 border border-linha bg-fundo/85 shadow-lg shadow-black/5 backdrop-blur-xl' : 'mx-3 border border-transparent'
+          }`}
         >
-          {/* Brand */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-white font-bold text-sm hover:text-emerald-400 transition-colors duration-300"
-          >
-            <span className="w-7 h-7 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center font-bold text-xs">
-              IA
-            </span>
-            <span className="hidden sm:inline whitespace-nowrap">Letramento Digital</span>
+          <Link href="/" aria-label="Letramento Digital em IA: página inicial" className="rounded-xl">
+            <Marca />
           </Link>
 
-          {/* Desktop Links: a pílula desliza até a seção que está na tela */}
-          <ul className="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-300">
-            {navLinks.map((link) => {
-              const atual = estaAtivo(link.id);
-              return (
-                <li key={link.href} className="relative">
-                  {atual && (
-                    <motion.span
-                      layoutId="nav-ativa"
-                      className="absolute inset-0 rounded-full bg-[#272727] border border-[#313131]"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <Link
-                    href={link.href}
-                    aria-current={atual ? (naInicial ? 'true' : 'page') : undefined}
-                    className={`relative block whitespace-nowrap px-3 py-1.5 rounded-full transition-colors duration-200 hover:text-white ${
-                      atual ? 'text-emerald-400 font-semibold' : ''
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <nav aria-label="Navegação principal" className="hidden lg:block">
+            <ul className="flex items-center gap-1 text-[15px] font-semibold text-tinta-2">
+              {navLinks.map((link) => {
+                const atual = estaAtivo(link.id);
+                return (
+                  <li key={link.href} className="relative">
+                    {atual && (
+                      <motion.span
+                        layoutId="nav-ativa"
+                        className="absolute inset-0 rounded-xl bg-tinta"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <Link
+                      href={link.href}
+                      aria-current={atual ? (naInicial && link.id !== 'professor' ? 'true' : 'page') : undefined}
+                      className={`relative block whitespace-nowrap rounded-xl px-3.5 py-2 transition-colors duration-200 ${
+                        atual ? 'text-fundo' : 'hover:text-tinta'
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-          {/* Action CTAs & Mobile Hamburger */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Link
-              href="/#apostilas"
-              className="hidden sm:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-slate-200 bg-[#272727] hover:bg-[#313131] rounded-full border border-[#313131] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
-            >
-              <FileText className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Apostilas</span>
-            </Link>
-
+          <div className="flex items-center gap-2">
+            <AlternarTema />
             <Link
               href="/modulo/1"
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+              className="group hidden items-center gap-1.5 rounded-full bg-tucupi px-4 py-2.5 text-sm font-bold text-sobre-destaque transition-transform duration-300 ease-fluid hover:-translate-y-0.5 active:scale-[0.97] sm:inline-flex"
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Começar</span>
+              Começar
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
             </Link>
-
-            {/* Hamburger Button with Morphing Animation */}
             <button
               type="button"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-              aria-expanded={isOpen}
+              onClick={() => setAberto(!aberto)}
+              aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={aberto}
               aria-controls="menu-movel"
-              className="lg:hidden relative w-10 h-10 rounded-full bg-[#272727] border border-[#313131] flex items-center justify-center text-slate-200 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none cursor-pointer"
+              className="relative grid h-10 w-10 place-items-center rounded-full bg-tinta text-fundo lg:hidden"
             >
-              <div className="relative w-4 h-3 flex flex-col justify-between items-center">
-                <span className={`block w-4 h-0.5 bg-current rounded-full transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${isOpen ? 'absolute top-1 rotate-45' : ''}`} />
-                <span className={`block w-4 h-0.5 bg-current rounded-full transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${isOpen ? 'opacity-0 scale-0' : ''}`} />
-                <span className={`block w-4 h-0.5 bg-current rounded-full transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${isOpen ? 'absolute top-1 -rotate-45' : ''}`} />
-              </div>
+              <span className="relative flex h-3 w-4 flex-col justify-between">
+                <span className={`h-0.5 w-4 rounded-full bg-current transition-all duration-500 ease-fluid ${aberto ? 'translate-y-[5px] rotate-45' : ''}`} />
+                <span className={`h-0.5 w-4 rounded-full bg-current transition-all duration-500 ease-fluid ${aberto ? 'scale-0 opacity-0' : ''}`} />
+                <span className={`h-0.5 w-4 rounded-full bg-current transition-all duration-500 ease-fluid ${aberto ? '-translate-y-[5px] -rotate-45' : ''}`} />
+              </span>
             </button>
           </div>
-        </nav>
+        </div>
       </motion.header>
 
-      {/* Menu do celular: só existe no DOM quando aberto (nada focável escondido) */}
+      {/* Menu do celular: abre em círculo a partir do botão; só existe no DOM quando aberto */}
       <AnimatePresence>
-        {isOpen && (
+        {aberto && (
           <motion.nav
             id="menu-movel"
             aria-label="Menu"
-            initial={{ opacity: 0, clipPath: 'circle(0% at calc(100% - 3rem) 3rem)' }}
-            animate={{ opacity: 1, clipPath: 'circle(150% at calc(100% - 3rem) 3rem)' }}
-            exit={{ opacity: 0, clipPath: 'circle(0% at calc(100% - 3rem) 3rem)' }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="fixed inset-0 z-30 backdrop-blur-3xl bg-black/85 flex flex-col justify-center items-center p-6 lg:hidden"
+            initial={{ clipPath: 'circle(0% at calc(100% - 2.6rem) 2.4rem)' }}
+            animate={{ clipPath: 'circle(150% at calc(100% - 2.6rem) 2.4rem)' }}
+            exit={{ clipPath: 'circle(0% at calc(100% - 2.6rem) 2.4rem)' }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="palco grao fixed inset-0 z-30 flex flex-col justify-center bg-fundo px-6 lg:hidden"
           >
-            <ul className="flex flex-col items-center gap-6 text-center max-w-sm w-full">
-              {navLinks.map((link, idx) => (
+            <ol className="mx-auto w-full max-w-sm space-y-2">
+              {navLinks.map((link, i) => (
                 <motion.li
                   key={link.href}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.12 + idx * 0.06, duration: 0.6, ease: EASE }}
+                  initial={{ opacity: 0, x: -24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.15 + i * 0.06, duration: 0.6, ease: EASE }}
                 >
                   <Link
                     href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    aria-current={estaAtivo(link.id) ? 'true' : undefined}
-                    className={`text-2xl font-bold transition-colors hover:text-emerald-400 ${estaAtivo(link.id) ? 'text-emerald-400' : 'text-white'}`}
+                    onClick={() => setAberto(false)}
+                    aria-current={estaAtivo(link.id) ? 'page' : undefined}
+                    className="flex items-baseline gap-4 border-b border-linha py-3 font-display text-3xl font-extrabold tracking-tight text-tinta"
                   >
-                    {link.label}
+                    <span className="font-mono text-sm font-medium text-destaque">{String(i + 1).padStart(2, '0')}</span>
+                    <span className={estaAtivo(link.id) ? 'text-destaque' : ''}>{link.label}</span>
                   </Link>
                 </motion.li>
               ))}
-              <motion.li
-                className="w-full pt-6 border-t border-[#313131]"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.6, ease: EASE }}
+            </ol>
+            <motion.div
+              className="mx-auto mt-8 w-full max-w-sm"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55, duration: 0.6, ease: EASE }}
+            >
+              <Link
+                href="/modulo/1"
+                onClick={() => setAberto(false)}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-tucupi py-3.5 text-base font-bold text-sobre-destaque"
               >
-                <Link
-                  href="/modulo/1"
-                  onClick={() => setIsOpen(false)}
-                  className="block w-full py-3 px-3 text-base font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-full text-center transition-all duration-300"
-                >
-                  Começar o curso agora
-                </Link>
-              </motion.li>
-            </ul>
+                Começar o curso <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </motion.div>
           </motion.nav>
         )}
       </AnimatePresence>

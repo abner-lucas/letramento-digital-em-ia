@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import QRCode from '@/components/plano/QRCode';
 import { ClassificadorRisco, GeradorSelo, MapaEmbeddings, PipelineAnimado } from '@/components/plano/Atividades';
 import { Revelar } from '@/components/movimento/Revelar';
+import { CurvasDeNivel, Etiqueta, Palavras } from '@/components/rio/Rio';
 import { IndicadorSecoes } from '@/components/movimento/Navegacao';
 import { ENCONTROS, ENCONTROS_VISIVEIS, encontroLiberado, type Recurso } from '@/data/planoModulo1';
 
@@ -21,9 +22,9 @@ function Bloco({ id, minutos, titulo, texto, children }: { id: string; minutos: 
   return (
     <section id={id} aria-labelledby={`${id}-titulo`} className="scroll-mt-28">
       <Revelar>
-        <span className="font-mono text-xs font-semibold text-emerald-400">{minutos}</span>
-        <h3 id={`${id}-titulo`} className="mt-1 text-xl sm:text-2xl font-bold text-white">{titulo}</h3>
-        {texto && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300">{texto}</p>}
+        <span className="font-mono text-xs font-semibold text-destaque">{minutos}</span>
+        <h3 id={`${id}-titulo`} className="mt-1 text-xl sm:text-2xl font-bold text-tinta">{titulo}</h3>
+        {texto && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-tinta-2">{texto}</p>}
       </Revelar>
       {children && <Revelar atraso={0.08} className="mt-5">{children}</Revelar>}
     </section>
@@ -33,7 +34,7 @@ function Bloco({ id, minutos, titulo, texto, children }: { id: string; minutos: 
 /** Links que o aluno abre no celular (QR + botão). Nada é respondido no site. */
 function Abrir({ itens }: { itens: Recurso[] }) {
   return (
-    <div className="flex flex-wrap items-start gap-6 rounded-2xl border border-[#313131] bg-[#1F1F1F] p-5">
+    <div className="flex flex-wrap items-start gap-6 rounded-2xl border border-linha bg-painel p-5">
       {itens.map((r) => (
         <div key={r.nome + r.url} className="flex flex-col items-center gap-3">
           <QRCode url={r.url!} rotulo={r.nome} />
@@ -41,7 +42,7 @@ function Abrir({ itens }: { itens: Recurso[] }) {
             href={r.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-emerald-400 px-4 text-sm font-semibold text-slate-950 transition-all hover:bg-emerald-300 active:scale-[0.98]"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-tucupi px-5 text-sm font-bold text-sobre-destaque transition-all hover:bg-tucupi-claro active:scale-[0.98]"
           >
             Abrir <ExternalLink className="h-3.5 w-3.5" />
             <span className="sr-only"> {r.nome} (abre em nova aba)</span>
@@ -55,10 +56,10 @@ function Abrir({ itens }: { itens: Recurso[] }) {
 /** Instrução para ferramentas que o professor projeta (Menti, Kahoot): o aluno entra com o código da tela. */
 function CodigoNaTela({ ferramenta, site }: { ferramenta: string; site: string }) {
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-[#313131] bg-[#1F1F1F] p-5">
-      <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
-      <p className="text-sm leading-relaxed text-slate-300">
-        Abra <a href={`https://${site}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-300 underline underline-offset-2">{site}</a> no celular e digite o código que o professor mostra na tela do {ferramenta}.
+    <div className="flex items-start gap-3 rounded-2xl border border-linha bg-painel p-5">
+      <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-destaque" />
+      <p className="text-sm leading-relaxed text-tinta-2">
+        Abra <a href={`https://${site}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-destaque underline underline-offset-2">{site}</a> no celular e digite o código que o professor mostra na tela do {ferramenta}.
       </p>
     </div>
   );
@@ -73,14 +74,14 @@ function GuiaTldraw() {
     ['Setas', 'conecte os elementos para indicar relações e sequências.'],
   ];
   return (
-    <div className="rounded-2xl border border-[#313131] bg-[#1F1F1F] p-5">
-      <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">Como usar o tldraw</p>
+    <div className="rounded-2xl border border-linha bg-painel p-5">
+      <p className="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Como usar o tldraw</p>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
         {passos.map(([t, d]) => (
-          <li key={t} className="text-sm text-slate-300"><strong className="text-white">{t}:</strong> {d}</li>
+          <li key={t} className="text-sm text-tinta-2"><strong className="text-tinta">{t}:</strong> {d}</li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-slate-400">Para entregar: Menu ☰ → Exportar → PNG (ou um print da tela) e poste a imagem no Padlet.</p>
+      <p className="mt-3 text-xs text-tinta-3">Para entregar: Menu ☰ → Exportar → PNG (ou um print da tela) e poste a imagem no Padlet.</p>
     </div>
   );
 }
@@ -88,8 +89,8 @@ function GuiaTldraw() {
 function Cabecalho({ id, numero, titulo }: { id: string; numero: number; titulo: string }) {
   return (
     <Revelar>
-      <span id={id} className="scroll-mt-28 text-xs font-semibold uppercase tracking-wider text-emerald-400">Encontro {numero}</span>
-      <h2 className="mt-2 text-2xl sm:text-4xl font-bold text-white">{titulo}</h2>
+      <span id={id} className="scroll-mt-28 text-xs font-semibold uppercase tracking-wider text-destaque">Encontro {numero}</span>
+      <h2 className="mt-2 text-2xl sm:text-4xl font-bold text-tinta">{titulo}</h2>
     </Revelar>
   );
 }
@@ -119,26 +120,25 @@ export default function TurmaModulo1() {
   const [e1, e2, e3] = ENCONTROS;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#181818] text-slate-100">
+    <div className="min-h-screen flex flex-col bg-fundo text-tinta">
       <Navbar />
       <IndicadorSecoes secoes={SECOES} />
 
       <main id="conteudo-principal" className="flex-1">
-        <section className="pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#272727]">
-          <Revelar className="max-w-4xl mx-auto text-center">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1F1F1F] border border-[#272727] text-xs font-semibold text-emerald-400">
-              Módulo 1 · Como a Inteligência Artificial Pensa?
-            </span>
-            <h1 className="mt-5 text-3xl sm:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-[#9B9B9B] [text-wrap:balance]">
-              Atividades da turma
+        <section className="relative overflow-hidden pt-28 sm:pt-36 pb-14 px-4 sm:px-6 lg:px-8 border-b border-linha-suave">
+          <CurvasDeNivel className="absolute inset-0 h-full w-full text-linha-forte/60" />
+          <Revelar className="relative max-w-4xl mx-auto text-center">
+            <Etiqueta numero="M1">Como a inteligência artificial pensa?</Etiqueta>
+            <h1 className="mt-5 font-display text-4xl sm:text-6xl font-extrabold leading-[1.02] tracking-tight text-tinta">
+              <Palavras texto="Atividades da turma" />
             </h1>
-            <p className="mt-4 text-base text-slate-300">
+            <p className="mt-4 text-base text-tinta-2">
               Tudo o que vamos usar nos três encontros, direto no celular. Siga o professor e role até a atividade da vez. Suas respostas vão para o
               Padlet, o Mentimeter e o Kahoot — este site não guarda nada.
             </p>
             <nav aria-label="Encontros" className="mt-6 flex flex-wrap justify-center gap-3">
               {ENCONTROS_VISIVEIS.map((e) => (
-                <a key={e.id} href={`#${e.id}`} className="min-h-10 inline-flex items-center rounded-lg border border-[#313131] bg-[#272727] px-4 text-sm font-semibold text-slate-200 hover:bg-[#313131]">
+                <a key={e.id} href={`#${e.id}`} className="min-h-11 inline-flex items-center rounded-full border border-linha-forte bg-cartao px-5 text-sm font-bold text-tinta hover:bg-cartao-2">
                   Encontro {e.numero}
                 </a>
               ))}
@@ -174,11 +174,11 @@ export default function TurmaModulo1() {
                 <GuiaTldraw />
                 <ul className="flex flex-wrap gap-2" aria-label="Palavras do mapa">
                   {['açaí', 'cupuaçu', 'bacuri', 'rio', 'igarapé', 'furo', 'barco', 'ônibus', 'bicicleta', 'escola', 'professor', 'aluno'].map((p) => (
-                    <li key={p} className="rounded-lg border border-[#313131] bg-[#272727] px-3 py-1.5 font-mono text-sm text-slate-200">{p}</li>
+                    <li key={p} className="rounded-lg border border-linha bg-cartao px-3 py-1.5 font-mono text-sm text-tinta">{p}</li>
                   ))}
                 </ul>
-                <p className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4 text-sm text-slate-300">
-                  Pense: <strong className="text-white">por que rio e igarapé ficaram próximos, enquanto cupuaçu e bicicleta ficaram afastados?</strong>
+                <p className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4 text-sm text-tinta-2">
+                  Pense: <strong className="text-tinta">por que rio e igarapé ficaram próximos, enquanto cupuaçu e bicicleta ficaram afastados?</strong>
                 </p>
                 <Abrir itens={[tldraw, { ...padletE1, nome: 'Padlet: postar a imagem do mapa' }]} />
               </div>
@@ -190,13 +190,13 @@ export default function TurmaModulo1() {
               texto="Use retângulos para criar as 5 etapas e setas para ligá-las. Mostre como a IA tokeniza, processa e responde, aos poucos, a pergunta abaixo. No fim, a dupla apresenta o diagrama."
             >
               <div className="space-y-4">
-                <p className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4 text-sm text-slate-200">
-                  Pergunta: <strong className="text-white">“Explique por que o açaí é importante para a economia do Pará.”</strong>
+                <p className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4 text-sm text-tinta">
+                  Pergunta: <strong className="text-tinta">“Explique por que o açaí é importante para a economia do Pará.”</strong>
                 </p>
                 <ol className="grid gap-2 sm:grid-cols-5">
                   {['Quebra em tokens', 'Vira números (embeddings)', 'Cálculo de padrões', 'Palavra por palavra', 'Resposta pronta'].map((etapa, i) => (
-                    <li key={etapa} className="rounded-lg border border-[#313131] bg-[#272727] p-3 text-sm text-slate-200">
-                      <span className="block font-mono text-xs text-sky-300">0{i + 1}</span>
+                    <li key={etapa} className="rounded-lg border border-linha bg-cartao p-3 text-sm text-tinta">
+                      <span className="block font-mono text-xs text-sky-700 dark:text-sky-300">0{i + 1}</span>
                       {etapa}
                     </li>
                   ))}
@@ -215,7 +215,7 @@ export default function TurmaModulo1() {
 
         {/* Encontro 2 (oculto até ser liberado em ENCONTROS_LIBERADOS) */}
         {encontroLiberado(2) && (
-        <div className="px-4 sm:px-6 lg:px-8 py-14 bg-[#1F1F1F] border-t border-[#272727]">
+        <div className="px-4 sm:px-6 lg:px-8 py-14 bg-painel border-t border-linha-suave">
           <div className="max-w-4xl mx-auto space-y-16">
             <Cabecalho id="encontro-2" numero={2} titulo={e2.titulo} />
             <Bloco id="retomada-2" minutos="0–10 min" titulo="Em uma palavra: o que é um token?">
@@ -248,7 +248,7 @@ export default function TurmaModulo1() {
 
         {/* Encontro 3 (oculto até ser liberado em ENCONTROS_LIBERADOS) */}
         {encontroLiberado(3) && (
-        <div className="px-4 sm:px-6 lg:px-8 py-14 border-t border-[#272727]">
+        <div className="px-4 sm:px-6 lg:px-8 py-14 border-t border-linha-suave">
           <div className="max-w-4xl mx-auto space-y-16">
             <Cabecalho id="encontro-3" numero={3} titulo={e3.titulo} />
             <Bloco id="retomada-3" minutos="0–10 min" titulo="Retomada: o caminho da IA">
@@ -274,7 +274,7 @@ export default function TurmaModulo1() {
               </div>
             </Bloco>
             <Bloco id="nao-pensa" minutos="55–70 min" titulo="A IA não pensa como gente">
-              <blockquote className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-6 text-lg font-semibold leading-relaxed text-white sm:text-xl">
+              <blockquote className="rounded-2xl border border-destaque/30 bg-destaque/5 p-6 text-lg font-semibold leading-relaxed text-tinta sm:text-xl">
                 “A IA não é mais inteligente que você. Ela é mais rápida. A inteligência crítica continua sendo sua.”
               </blockquote>
             </Bloco>

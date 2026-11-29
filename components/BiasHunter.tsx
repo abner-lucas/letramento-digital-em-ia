@@ -60,17 +60,17 @@ export default function BiasHunter() {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+    <div className="bg-cartao rounded-xl border border-linha shadow-xs overflow-hidden">
       {/* Header */}
-      <div className="p-6 border-b border-slate-200 bg-slate-900 text-white">
-        <div className="flex items-center gap-2 text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">
+      <div className="p-6 border-b border-linha palco grao bg-fundo text-white">
+        <div className="flex items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-300 uppercase tracking-wider mb-1">
           <ShieldAlert className="w-4 h-4" />
           <span>Laboratório do Módulo 3</span>
         </div>
-        <h3 className="text-xl sm:text-2xl font-bold font-display text-white">
+        <h3 className="text-xl sm:text-2xl font-bold font-display text-tinta">
           Caçador de Vieses & Frases Mágicas da Amazônia
         </h3>
-        <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+        <p className="text-xs sm:text-sm text-tinta-2 mt-1 max-w-2xl">
           A IA foi treinada com mais de 90% de dados em inglês e do Hemisfério Norte. Aprenda a enxergar as injustiças invisíveis e a usar comandos que valorizam nossa gente.
         </p>
 
@@ -82,8 +82,8 @@ export default function BiasHunter() {
               type="button" aria-pressed={selectedCase.id === c.id} onClick={() => setSelectedCase(c)}
               className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
                 selectedCase.id === c.id
-                  ? 'bg-amber-400 text-slate-950 shadow-xs'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  ? 'bg-amber-400 text-sobre-destaque shadow-xs'
+                  : 'palco bg-painel text-tinta-2 hover:bg-cartao-2'
               }`}
             >
               {c.title}
@@ -93,31 +93,31 @@ export default function BiasHunter() {
       </div>
 
       {/* Case Inspector */}
-      <div className="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 bg-slate-50/50">
+      <div className="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 bg-painel/50">
         {/* Left: The Biased Output */}
-        <div className="p-5 bg-white rounded-xl border border-red-200 shadow-2xs flex flex-col justify-between">
+        <div className="p-5 bg-cartao rounded-xl border border-red-500/30 shadow-2xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-red-700 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-bold text-red-800 dark:text-red-200 uppercase tracking-wider flex items-center gap-1.5">
                 <ShieldAlert className="w-3.5 h-3.5" />
                 <span>Resposta Enviesada sem Filtro</span>
               </span>
-              <span className="text-[11px] text-slate-500">Prompt Vago Original</span>
+              <span className="text-[11px] text-tinta-3">Prompt Vago Original</span>
             </div>
 
-            <div className="p-2.5 bg-slate-100 rounded text-xs text-slate-600 font-mono mb-3">
+            <div className="p-2.5 bg-cartao-2 rounded text-xs text-tinta-2 font-mono mb-3">
               &ldquo;{selectedCase.rawPrompt}&rdquo;
             </div>
 
-            <div className="p-3.5 bg-red-50/60 rounded-lg border border-red-100 text-xs text-slate-800 leading-relaxed italic mb-4">
+            <div className="p-3.5 bg-red-500/10 rounded-lg border border-red-500/30 text-xs text-tinta leading-relaxed italic mb-4">
               {selectedCase.biasedOutput}
             </div>
 
             <div>
-              <span className="text-xs font-bold text-slate-900 block mb-1.5">
+              <span className="text-xs font-bold text-tinta block mb-1.5">
                 Vieses Identificados pelo Roteiro de Caça:
               </span>
-              <ul className="space-y-1.5 text-xs text-red-900">
+              <ul className="space-y-1.5 text-xs text-red-800 dark:text-red-200">
                 {selectedCase.detectedBiases.map((bias, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-1.5" />
@@ -130,34 +130,34 @@ export default function BiasHunter() {
         </div>
 
         {/* Right: The Corrected Prompt with Local Agency */}
-        <div className="p-5 bg-white rounded-xl border border-emerald-200 shadow-2xs flex flex-col justify-between">
+        <div className="p-5 bg-cartao rounded-xl border border-destaque/25 shadow-2xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="text-xs font-bold text-destaque uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-destaque" />
                 <span>Comando Reparador & Justo</span>
               </span>
-              <span className="text-[11px] text-emerald-600 font-semibold">Valorização Amazônica</span>
+              <span className="text-[11px] text-destaque font-semibold">Valorização Amazônica</span>
             </div>
 
-            <div className="p-3.5 bg-emerald-50/70 rounded-lg border border-emerald-100 text-xs text-emerald-950 leading-relaxed font-mono whitespace-pre-wrap mb-4">
+            <div className="p-3.5 bg-destaque/10 rounded-lg border border-destaque/25 text-xs text-tinta leading-relaxed font-mono whitespace-pre-wrap mb-4">
               {selectedCase.correctedPrompt}
             </div>
 
             <div>
-              <span className="text-xs font-bold text-slate-900 block mb-1">
+              <span className="text-xs font-bold text-tinta block mb-1">
                 Efeito na Resposta da IA:
               </span>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-tinta-2 leading-relaxed">
                 {selectedCase.expectedImprovement}
               </p>
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-100">
+          <div className="mt-4 pt-3 border-t border-linha-suave">
             <button
               onClick={() => handleCopyPhrase(selectedCase.correctedPrompt, 99)}
-              className="w-full py-2 px-3 text-xs font-semibold rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white transition-colors flex items-center justify-center gap-1.5"
+              className="w-full py-2 px-3 text-xs font-semibold rounded-lg bg-igarape hover:bg-igarape/90 text-white transition-colors flex items-center justify-center gap-1.5"
             >
               {copiedIndex === 99 ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedIndex === 99 ? 'Copiado para a Área de Transferência!' : 'Copiar este Comando Corrigido'}</span>
@@ -167,13 +167,13 @@ export default function BiasHunter() {
       </div>
 
       {/* Magic Phrases Strip */}
-      <div className="p-6 bg-white border-t border-slate-200">
+      <div className="p-6 bg-cartao border-t border-linha">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h4 className="text-sm font-bold text-slate-900 font-display">
+            <h4 className="text-sm font-bold text-tinta font-display">
               Banco de &ldquo;Frases Mágicas&rdquo; da Amazônia e Diversidade
             </h4>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-tinta-3 mt-0.5">
               Cole qualquer uma destas frases nos seus prompts para guiar a máquina em direção à justiça cultural:
             </p>
           </div>
@@ -183,26 +183,26 @@ export default function BiasHunter() {
           {MAGIC_PHRASES.map((item, idx) => (
             <div
               key={idx}
-              className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col justify-between"
+              className="p-3 bg-painel rounded-lg border border-linha flex flex-col justify-between"
             >
               <div>
-                <span className="text-[11px] font-semibold text-emerald-800 block mb-1">
+                <span className="text-[11px] font-semibold text-destaque block mb-1">
                   {item.category}
                 </span>
-                <p className="text-xs text-slate-800 italic leading-relaxed">
+                <p className="text-xs text-tinta italic leading-relaxed">
                   &ldquo;{item.phrase}&rdquo;
                 </p>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-[11px] text-tinta-3 mt-1">
                   {item.utility}
                 </p>
               </div>
 
-              <div className="mt-3 pt-2 border-t border-slate-200/60 flex justify-end">
+              <div className="mt-3 pt-2 border-t border-linha/60 flex justify-end">
                 <button
                   onClick={() => handleCopyPhrase(item.phrase, idx)}
-                  className="px-2.5 py-1 text-[11px] font-medium text-emerald-700 hover:text-emerald-900 bg-white hover:bg-emerald-50 border border-slate-200 rounded transition-colors flex items-center gap-1"
+                  className="px-2.5 py-1 text-[11px] font-medium text-destaque hover:text-destaque bg-cartao hover:bg-destaque/10 border border-linha rounded transition-colors flex items-center gap-1"
                 >
-                  {copiedIndex === idx ? <Check className="w-3 h-3 text-emerald-700" /> : <Copy className="w-3 h-3" />}
+                  {copiedIndex === idx ? <Check className="w-3 h-3 text-destaque" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedIndex === idx ? 'Copiado!' : 'Copiar Frase'}</span>
                 </button>
               </div>

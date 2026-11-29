@@ -7,15 +7,16 @@
 <meta name="description" content="Encontro 3 do Módulo 1 (Letramento Digital em IA) reformulado para laboratório de informática sem internet: plano do professor, laboratório da turma e modo projeção em um único arquivo.">
 <style>
 :root{
-  --bg:#181818;--card:#1f1f1f;--card2:#272727;--borda:#313131;--borda2:#3d3d3d;
-  --texto:#e5e7eb;--sub:#a1a1aa;--fraco:#71717a;
-  --verde:#34d399;--verde2:#10b981;--verde-fundo:rgba(16,185,129,.08);--verde-borda:rgba(52,211,153,.3);
-  --ambar:#fcd34d;--ambar-fundo:rgba(252,211,77,.08);--ambar-borda:rgba(252,211,77,.3);
-  --vermelho:#f87171;--vermelho-fundo:rgba(248,113,113,.08);--vermelho-borda:rgba(248,113,113,.3);
-  --azul:#7dd3fc;--azul-fundo:rgba(125,211,252,.08);--azul-borda:rgba(125,211,252,.3);
-  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --bg:#14120f;--card:#1d1a16;--card2:#26221c;--borda:#3a352d;--borda2:#4a443a;
+  --texto:#f3ecdf;--sub:#a99e8b;--fraco:#857a68;
+  --verde:#f4b740;--verde2:#f2a71b;--verde-fundo:rgba(242,167,27,.1);--verde-borda:rgba(244,183,64,.35);
+  --ambar:#5fd3b8;--ambar-fundo:rgba(95,211,184,.08);--ambar-borda:rgba(95,211,184,.3);
+  --vermelho:#ff8a65;--vermelho-fundo:rgba(255,138,101,.08);--vermelho-borda:rgba(255,138,101,.3);
+  --azul:#ef8fc1;--azul-fundo:rgba(239,143,193,.08);--azul-borda:rgba(239,143,193,.3);
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --titulo:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
   --mono:ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,"Liberation Mono",monospace;
-  --raio:16px;
+  --raio:18px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
@@ -23,17 +24,17 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84p
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--texto);font-family:var(--sans);font-size:16px;line-height:1.6}
 a{color:var(--verde)}
-h1,h2,h3,h4{line-height:1.2;margin:0;color:#fff;text-wrap:balance}
+h1,h2,h3,h4{line-height:1.1;margin:0;color:#fff;text-wrap:balance;font-family:var(--titulo);font-weight:800;letter-spacing:-.02em}
 p{margin:.5em 0}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--verde);outline-offset:2px}
-.pular{position:absolute;left:-999px;top:8px;background:var(--verde);color:#062;padding:8px 12px;border-radius:8px;z-index:99}
+.pular{position:absolute;left:-999px;top:8px;background:var(--verde);color:#1d1812;padding:8px 12px;border-radius:8px;z-index:99}
 .pular:focus{left:8px}
 .container{max-width:72rem;margin:0 auto;padding:0 16px}
 .estreito{max-width:52rem}
 
 /* Topo */
-.topo{position:sticky;top:0;z-index:20;background:rgba(24,24,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
+.topo{position:sticky;top:0;z-index:20;background:rgba(20,18,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
 .topo .container{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .marca{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;margin-right:auto;min-width:0}
 .marca small{display:block;font-weight:600;color:var(--sub);font-size:12px}
@@ -42,7 +43,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .abas a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:9px;text-decoration:none;color:var(--sub);font-weight:700;font-size:14px;white-space:nowrap}
 .abas .rot-c{display:none}
 @media(max-width:600px){.abas{width:100%}.abas a{flex:1;justify-content:center;padding:0 8px}.abas .rot-l{display:none}.abas .rot-c{display:inline}}
-.abas a[aria-current="page"]{background:var(--verde);color:#052e1f}
+.abas a[aria-current="page"]{background:var(--verde);color:#1d1812}
 .abas a:not([aria-current="page"]):hover{color:#fff;background:var(--card2)}
 
 /* Genéricos */
@@ -89,8 +90,8 @@ blockquote,.fala{margin:10px 0;padding:12px 16px;border-left:3px solid var(--ver
 .aviso-ficticio::before{content:"⚑ "}
 .botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--borda2);background:var(--card2);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
 .botao:hover{background:#333}
-.botao.primario{background:var(--verde);border-color:var(--verde);color:#052e1f}
-.botao.primario:hover{background:#6ee7b7}
+.botao.primario{background:var(--verde);border-color:var(--verde);color:#1d1812}
+.botao.primario:hover{background:#f7c25a}
 .botao.perigo{border-color:var(--vermelho-borda);color:var(--vermelho);background:transparent}
 .botao:disabled{opacity:.45;cursor:not-allowed}
 .botao.pequeno{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
@@ -154,12 +155,12 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .retorno.revisar{background:var(--ambar-fundo);border:1px solid var(--ambar-borda)}
 .retorno strong{color:#fff}
 .oculto{display:none!important}
-.barra-salvar{position:sticky;bottom:0;z-index:15;background:rgba(24,24,24,.95);backdrop-filter:blur(8px);border-top:1px solid var(--borda)}
+.barra-salvar{position:sticky;bottom:0;z-index:15;background:rgba(20,18,15,.95);backdrop-filter:blur(8px);border-top:1px solid var(--borda)}
 .barra-salvar .container{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
 .barra-salvar .estado{margin-right:auto;font-size:13px;color:var(--sub)}
 .casos-abas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .casos-abas button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--borda2);background:var(--card2);color:var(--sub);font-weight:700;cursor:pointer}
-.casos-abas button[aria-selected="true"]{background:var(--verde);border-color:var(--verde);color:#052e1f}
+.casos-abas button[aria-selected="true"]{background:var(--verde);border-color:var(--verde);color:#1d1812}
 .lacuna{display:inline-block;min-width:8rem;border-bottom:2px dashed var(--verde);color:var(--verde);font-weight:700;padding:0 4px}
 
 /* Simulador */
@@ -170,7 +171,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .sim-saida.pulso{transform:scale(1.12)}
 .pipeline{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
 .pipeline li{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--borda2);color:var(--sub);transition:background .15s,color .15s,border-color .15s}
-.pipeline li.aceso{background:var(--verde);border-color:var(--verde);color:#052e1f}
+.pipeline li.aceso{background:var(--verde);border-color:var(--verde);color:#1d1812}
 .sim-controles{display:grid;gap:14px}
 @media(min-width:820px){.sim-controles{grid-template-columns:1.4fr 1fr}}
 .controle{display:grid;grid-template-columns:6.5rem 1fr 3.2rem;gap:10px;align-items:center}
@@ -188,7 +189,7 @@ input[type=range]{width:100%;accent-color:var(--verde);min-height:28px}
 .formula sup,.formula sub{font-size:.75em}
 
 /* Projeção */
-#projetar{background:#111}
+#projetar{background:#0f0e0c}
 .palco{min-height:calc(100vh - 140px);display:flex;align-items:center;padding:24px 0}
 .slide{display:none;width:100%}
 .slide.ativo{display:block;animation:entra .35s cubic-bezier(.32,.72,0,1)}
@@ -196,7 +197,7 @@ input[type=range]{width:100%;accent-color:var(--verde);min-height:28px}
 .slide h2{font-size:clamp(28px,4.6vw,56px);letter-spacing:-.02em;margin-bottom:18px}
 .slide .grande{font-size:clamp(20px,2.6vw,30px);line-height:1.45}
 .slide .ia-resposta,.slide .documento{font-size:clamp(18px,2.3vw,26px)}
-.controles-proj{position:sticky;bottom:0;background:rgba(17,17,17,.95);border-top:1px solid var(--borda)}
+.controles-proj{position:sticky;bottom:0;background:rgba(15,14,12,.95);border-top:1px solid var(--borda)}
 .controles-proj .container{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
 .controles-proj .pos{margin-right:auto;font-family:var(--mono);color:var(--sub)}
 
@@ -288,7 +289,7 @@ input[type=range]{width:100%;accent-color:var(--verde);min-height:28px}
       <span class="rotulo">Programação completa</span>
       <h2>Sete atividades em 150 minutos</h2>
       <div class="tempo" aria-hidden="true">
-        <span style="width:10%;background:#34d399"></span><span style="width:20%;background:#10b981"></span><span style="width:16.67%;background:#34d399"></span><span style="width:10%;background:#10b981"></span><span style="width:13.33%;background:#34d399"></span><span style="width:20%;background:#10b981"></span><span style="width:10%;background:#34d399"></span>
+        <span style="width:10%;background:#f2a71b"></span><span style="width:20%;background:#0e6b5b"></span><span style="width:16.67%;background:#f2a71b"></span><span style="width:10%;background:#0e6b5b"></span><span style="width:13.33%;background:#f2a71b"></span><span style="width:20%;background:#0e6b5b"></span><span style="width:10%;background:#f2a71b"></span>
       </div>
       <ol class="programa">
         <li><span class="min">0–15 min</span><span><strong>1. Uma resposta convincente pode estar errada?</strong> <span class="sub peq">· individual + coletiva</span></span><span class="dur">15 min</span></li>

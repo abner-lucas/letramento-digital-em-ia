@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { FileText, CheckCircle, Download, Printer } from 'lucide-react';
+import { CheckCircle, Download, Printer } from 'lucide-react';
+import { TituloSecao } from './rio/Rio';
+import { COR_MODULO } from './rio/cores';
 import { Cascata, ItemCascata } from './movimento/Revelar';
 
 // GitHub Pages publica o site num subcaminho; arquivos de public/ precisam dele.
@@ -52,77 +54,59 @@ const APOSTILAS = [
 
 export default function PdfDownloadHub() {
   return (
-    <section className="bg-[#1F1F1F] border border-[#313131] rounded-2xl p-6 sm:p-8 text-white">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#313131]">
-        <div>
-          <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider block mb-1">
-            Material didático completo do curso
-          </span>
-          <h3 className="text-xl sm:text-2xl font-bold font-sans text-white [text-wrap:balance]">
-            Apostilas oficiais para leitura e impressão
-          </h3>
-          <p className="text-sm text-slate-400 mt-1 max-w-2xl [text-wrap:pretty]">
-            As apostilas oficiais em PDF para baixar, ler sem internet ou imprimir — e uma versão de leitura na tela para cada módulo.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="text-xs font-mono text-emerald-300 bg-[#272727] border border-[#313131] px-3 py-1.5 rounded-lg flex items-center gap-1.5">
-            <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Uso educacional livre</span>
-          </span>
-        </div>
+    <div>
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <TituloSecao
+          numero="05"
+          rotulo="Material didático completo"
+          titulo="Apostilas oficiais para ler sem internet"
+          texto="Os PDFs oficiais para baixar, ler no celular ou imprimir em A4 — e uma versão de leitura na tela para cada módulo."
+        />
+        <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-linha bg-cartao px-4 py-2 font-mono text-xs text-tinta-2 md:self-auto">
+          <CheckCircle className="h-4 w-4 text-destaque" />
+          uso educacional livre
+        </span>
       </div>
 
-      {/* Grid of 4 download cards */}
-      <Cascata className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-        {APOSTILAS.map((doc) => (
-          <ItemCascata
-            key={doc.id}
-            className="p-5 bg-[#272727] rounded-xl border border-[#313131] hover:border-slate-600 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 flex flex-col justify-between group"
-          >
-            <div>
-              <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-                <span className="font-mono">{doc.pages}</span>
-                <span className="font-mono text-emerald-400 font-semibold">{doc.hours}</span>
-              </div>
-
-              <div className="flex items-center gap-2 text-white font-bold text-sm mb-1 group-hover:text-emerald-300 transition-colors">
-                <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Módulo {doc.id}</span>
-              </div>
-
-              <h4 className="text-xs font-semibold text-slate-200 mb-2 line-clamp-1">
-                {doc.subtitle}
-              </h4>
-
-              <p className="text-xs text-slate-400 leading-relaxed line-clamp-3 mb-4 [text-wrap:pretty]">
-                {doc.highlights}
-              </p>
-            </div>
-
-            <div className="pt-3 border-t border-[#313131] flex flex-col gap-2">
-              <a
-                href={`${BASE}/apostilas/${doc.pdf}`}
-                download
-                className="w-full min-h-10 py-2 px-3 text-xs font-semibold rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>{doc.pdfLabel}</span>
-                <span className="sr-only"> do módulo {doc.id}</span>
-              </a>
-              <Link
-                href={`/apostila/${doc.id}`}
-                className="w-full min-h-10 py-2 px-3 text-xs font-semibold rounded-lg bg-[#1F1F1F] hover:bg-[#313131] border border-[#313131] text-slate-200 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:outline-none"
-              >
-                <Printer className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Ler na tela e imprimir</span>
-                <span className="sr-only"> o módulo {doc.id}</span>
-              </Link>
-            </div>
-          </ItemCascata>
-        ))}
+      <Cascata className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {APOSTILAS.map((doc) => {
+          const cor = COR_MODULO[doc.id];
+          return (
+            <ItemCascata key={doc.id} className="group relative flex flex-col pt-5">
+              {/* Orelha de pasta na cor do módulo */}
+              <span aria-hidden className={`absolute left-5 top-0 h-7 w-24 rounded-t-xl ${cor.preenche}`} />
+              <article className="relative flex flex-1 flex-col rounded-3xl rounded-tl-none border border-linha bg-cartao p-6 transition-all duration-500 ease-fluid group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-black/10">
+                <div className="flex items-center justify-between font-mono text-xs text-tinta-3">
+                  <span>{doc.pages}</span>
+                  <span className={`font-semibold ${cor.texto}`}>{doc.hours}</span>
+                </div>
+                <h3 className="mt-4 font-display text-xl font-extrabold leading-tight tracking-tight text-tinta">{doc.title}</h3>
+                <p className="mt-1 text-sm font-semibold text-tinta-2">{doc.subtitle}</p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-tinta-3">{doc.highlights}</p>
+                <div className="mt-6 flex flex-col gap-2 border-t border-linha pt-4">
+                  <a
+                    href={`${BASE}/apostilas/${doc.pdf}`}
+                    download
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-tinta px-4 text-sm font-bold text-fundo transition-transform duration-300 ease-fluid active:scale-[0.97]"
+                  >
+                    <Download className="h-4 w-4" />
+                    {doc.pdfLabel}
+                    <span className="sr-only"> do módulo {doc.id}</span>
+                  </a>
+                  <Link
+                    href={`/apostila/${doc.id}`}
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-linha-forte px-4 text-sm font-bold text-tinta transition-colors hover:bg-painel"
+                  >
+                    <Printer className="h-4 w-4" />
+                    Ler na tela / imprimir
+                    <span className="sr-only"> o módulo {doc.id}</span>
+                  </Link>
+                </div>
+              </article>
+            </ItemCascata>
+          );
+        })}
       </Cascata>
-    </section>
+    </div>
   );
 }
