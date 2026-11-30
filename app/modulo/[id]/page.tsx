@@ -249,12 +249,28 @@ export default async function ModulePage({ params }: Props) {
 
                 {/* Data Table */}
                 {section.table && (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-sm border border-linha rounded-lg overflow-hidden">
+                  <div>
+                    {/* Celular: um cartão por linha, com o rótulo de cada coluna */}
+                    <ul className="space-y-2 sm:hidden">
+                      {section.table.rows.map((row, rIdx) => (
+                        <li key={rIdx} className="rounded-lg border border-linha bg-painel/50 p-3 text-sm">
+                          <p className="font-semibold leading-snug text-tinta">{row[0]}</p>
+                          <dl className="mt-2 space-y-1.5">
+                            {row.slice(1).map((cell, cIdx) => (
+                              <div key={cIdx}>
+                                <dt className="text-xs font-semibold uppercase text-tinta-3">{section.table!.headers[cIdx + 1]}</dt>
+                                <dd className="leading-relaxed text-tinta-2">{cell}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </li>
+                      ))}
+                    </ul>
+                    <table className="hidden w-full text-left text-sm border border-linha rounded-lg overflow-hidden sm:table">
                       <thead className="bg-cartao-2 text-tinta font-semibold uppercase text-xs border-b border-linha">
                         <tr>
                           {section.table.headers.map((h, hIdx) => (
-                            <th key={hIdx} className="py-3 px-4">
+                            <th key={hIdx} className="py-3 px-4 align-bottom">
                               {h}
                             </th>
                           ))}
@@ -266,8 +282,8 @@ export default async function ModulePage({ params }: Props) {
                             {row.map((cell, cIdx) => (
                               <td
                                 key={cIdx}
-                                className={`py-3 px-4 leading-relaxed ${
-                                  cIdx === 0 ? 'font-semibold text-tinta whitespace-nowrap' : 'text-tinta-2'
+                                className={`py-3 px-4 align-top leading-relaxed ${
+                                  cIdx === 0 ? 'min-w-[13rem] font-semibold text-tinta' : 'min-w-[7rem] text-tinta-2'
                                 }`}
                               >
                                 {cell}
