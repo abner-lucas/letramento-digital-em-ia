@@ -430,8 +430,7 @@ export default async function ModulePage({ params }: Props) {
 
               <SumarioModulo secoes={currentModule.sections.map(({ id, title }) => ({ id, title }))} />
 
-              <div className="pt-3 border-t border-linha-suave flex items-center justify-between text-sm text-tinta-3">
-                <span>Belém · 2026</span>
+              <div className="pt-3 border-t border-linha-suave flex items-center justify-end text-sm text-tinta-3">
                 <Link href="/" className="text-destaque hover:underline font-semibold">
                   Voltar ao Início
                 </Link>
@@ -444,7 +443,7 @@ export default async function ModulePage({ params }: Props) {
                 Autor e tutor do curso
               </span>
               <p className="leading-relaxed">
-                Prof. Dr. Bruno Duarte Gomes · iSACI / SIMBIC – CCAD – UFPA. Curso promovido por PRODEPA, iSACI e IFPA para as turmas do Guamá, Terra Firme e região metropolitana de Belém.
+                Prof. Dr. Bruno Duarte Gomes · iSACI / SIMBIC – CCAD – UFPA. Curso promovido por PRODEPA, iSACI e IFPA.
               </p>
             </div>
           </aside>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { COURSE_INFO } from '@/data/courseData';
 import { Marca } from '@/components/Navbar';
 
@@ -27,10 +27,6 @@ export default function Footer() {
               <p className="max-w-md text-[15px] leading-relaxed">
                 Iniciativa educacional de letramento digital crítico, ético e cidadão em inteligência artificial para a juventude e as
                 comunidades da Amazônia.
-              </p>
-              <p className="flex items-start gap-2 text-sm text-destaque">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                {COURSE_INFO.locations}
               </p>
             </div>
 
@@ -65,7 +61,7 @@ export default function Footer() {
           </div>
 
           <div className="mt-14 flex flex-col justify-between gap-3 border-t border-linha py-6 text-sm text-tinta-3 lg:flex-row lg:items-center">
-            <span>Material didático de uso educacional · Belém, Pará · 2026 · Este site não coleta dados pessoais.</span>
+            <span>Material didático de uso educacional · Este site não coleta dados pessoais.</span>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span>
                 Autor e tutor: {COURSE_INFO.author} ({COURSE_INFO.institution})

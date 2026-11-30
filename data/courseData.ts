@@ -82,7 +82,6 @@ export interface AITool {
 export const COURSE_INFO = {
   title: "Curso Letramento Digital em Inteligência Artificial (IA)",
   shortTitle: "Letramento Digital em IA",
-  edition: "Belém do Pará · 2026",
   author: "Prof. Dr. Bruno Duarte Gomes",
   institution: "iSACI / SIMBIC – CCAD – UFPA",
   promoters: [
@@ -91,7 +90,6 @@ export const COURSE_INFO = {
     { name: "iSACI", role: "Instituto Sustentabilidade da Amazônia com Ciência e Inovação" },
     { name: "IFPA", role: "Instituto Federal do Pará" }
   ],
-  locations: "Turmas dos bairros do Guamá, Terra Firme e região metropolitana de Belém",
   stats: [
     { value: "4", label: "Módulos Integrados", context: "Da teoria básica à banca final" },
     { value: "20h", label: "Carga Horária Total", context: "Aulas práticas no celular" },
