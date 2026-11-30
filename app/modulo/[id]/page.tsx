@@ -322,7 +322,31 @@ export default async function ModulePage({ params }: Props) {
                 <span>Ferramenta Interativa Prática do Módulo {currentModule.id}</span>
               </h3>
 
-              {currentModule.id === 1 && <TokenVisualizer />}
+              {currentModule.id === 1 && (
+                <div className="space-y-6">
+                  <TokenVisualizer />
+                  {/* Subpáginas estáticas do Módulo 1 (public/modulo-1): abrem em tela cheia */}
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {[
+                      { href: 'como-a-ia-escreve.html', rotulo: 'Apresentação interativa', titulo: 'Por dentro de uma IA que escreve', texto: 'Do prompt à palavra sorteada, em 9 etapas: tokens, números, atenção, camadas, temperatura e sorteio.' },
+                      { href: 'mapa-do-modelo.html', rotulo: 'Simulador', titulo: 'Mapa completo do modelo', texto: 'O diagrama inteiro do GPT‑2 com tour guiado: siga cada palavra, troque a cabeça de atenção e gere texto.' },
+                    ].map((r) => (
+                      <a
+                        key={r.href}
+                        href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/modulo-1/${r.href}`}
+                        className="group flex flex-col rounded-2xl border border-linha bg-cartao p-5 transition-all duration-300 ease-fluid hover:-translate-y-1 hover:border-linha-forte"
+                      >
+                        <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-destaque">{r.rotulo}</span>
+                        <span className="mt-2 font-display text-xl font-extrabold leading-tight text-tinta">{r.titulo}</span>
+                        <span className="mt-2 text-sm leading-relaxed text-tinta-2">{r.texto}</span>
+                        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-tinta">
+                          Abrir <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
               {currentModule.id === 2 && (
                 <div className="space-y-8">
                   <PacifBuilder />

@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa do Modelo · Módulo 1 · Letramento Digital em IA</title>
+<meta name="description" content="Simulador do Módulo 1: o diagrama completo de um modelo de linguagem (GPT-2), com tour guiado, atenção, temperatura e top-k.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fontes.css">
+<script>
+  // mesmo tema do site ('tema' = 'escuro' | 'claro'), aplicado antes da primeira pintura
+  try { var t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t === 'escuro' ? 'dark' : 'light'; } catch (e) {}
+</script>
+<style>
+:root{
+  --f-tit:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --f-corpo:"Figtree",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --papel:#f3ecdf; --papel-2:#e2d7c2; --bloco:#fbf7ee;
+  --tinta:#1d1812; --tinta-2:#5c5244; --linha:#1d181226;
+  --vermelho:#b3361a; --t2:#f3e2b8; --sombra:#1d1812;
+  /* consulta, chave, valor e atenção nas cores do site: igarapé, urucum, tucupi e açaí */
+  --q:#0e6b5b; --k:#b3361a; --v:#b97800; --at:#7a1f52;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papel:#11100d; --papel-2:#2c2822; --bloco:#211e19;
+    --tinta:#f3ecdf; --tinta-2:#b5aa96; --linha:#f3ecdf22;
+    --vermelho:#ff8a65; --t2:#4e4020; --sombra:#000;
+    --q:#5fd3b8; --k:#ff8a65; --v:#f4b740; --at:#ef8fc1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#11100d; --papel-2:#2c2822; --bloco:#211e19;
+  --tinta:#f3ecdf; --tinta-2:#b5aa96; --linha:#f3ecdf22;
+  --vermelho:#ff8a65; --t2:#4e4020; --sombra:#000;
+  --q:#5fd3b8; --k:#ff8a65; --v:#f4b740; --at:#ef8fc1;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--papel);color:var(--tinta);font-family:var(--f-corpo);font-size:clamp(16px,1.1vw,18px);line-height:1.5;transition:background-color .4s,color .4s}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--vermelho);outline-offset:3px;border-radius:6px}
+.pular{position:absolute;left:-9999px;top:8px;z-index:99;background:var(--tinta);color:var(--papel);padding:8px 14px;border-radius:8px}
+.pular:focus{left:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes letra{from{opacity:0;transform:translateY(-14px)}}
+@keyframes carimbar{0%{transform:scale(1.6);opacity:0}100%{transform:none;opacity:1}}
+.nova{display:inline-block;animation:carimbar .55s var(--ease)}
+
+/* ---------- topo ---------- */
+.topo{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,3vw,36px);pointer-events:none}
+.topo > *{pointer-events:auto}
+.marca{display:flex;align-items:center;gap:10px;font-family:var(--f-tit);font-weight:700;font-size:1rem;color:inherit;text-decoration:none}
+.marca .ficha{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#f2a71b;color:#1d1812;border:1.5px solid var(--tinta);box-shadow:0 3px 0 var(--sombra);font-size:.85rem}
+.marca em{font-style:normal;font-weight:500;color:var(--tinta-2)}
+.marca:hover em{color:var(--vermelho)}
+.topo .esp{flex:1}
+.link-ap{font-size:.85rem;font-weight:700;color:var(--tinta-2);text-decoration:none;border-bottom:1.5px solid var(--linha)}
+.link-ap:hover{color:var(--vermelho);border-color:var(--vermelho)}
+.btn-ic{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--tinta);background:var(--bloco);display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--ease)}
+.btn-ic:hover{transform:rotate(-12deg)}
+.btn-ic svg{width:20px;height:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:.4em .9em;border-radius:12px;border:1.5px solid var(--tinta);background:var(--tinta);color:var(--papel);font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--vermelho);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--vermelho)}
+.btn:disabled{opacity:.5;cursor:wait;transform:none}
+input[type=range]{width:100%;accent-color:var(--vermelho);cursor:pointer}
+
+/* ---------- quadro ---------- */
+#simulador{position:fixed;inset:0}
+.quadro{position:absolute;inset:0;touch-action:none;cursor:grab;background:var(--papel)}
+.quadro.arrastando{cursor:grabbing}
+.quadro svg{width:100%;height:100%;display:block;overflow:visible}
+.d-txt{fill:var(--tinta);font:17px var(--f-corpo)}
+.d-mini{fill:var(--tinta-2);font:12.5px var(--f-corpo)}
+.d-num{fill:var(--tinta-2);font:500 12px var(--f-mono)}
+.d-tit{fill:var(--tinta-2);font:700 28px var(--f-tit)}
+.d-rot{font:700 17px var(--f-tit)}
+.d-res{fill:none;stroke:var(--tinta-2);stroke-opacity:.45;stroke-width:1.5}
+.d-cartao{fill:var(--bloco);stroke:var(--linha);stroke-width:1.5}
+.d-vet{fill:var(--papel-2);stroke:var(--tinta-2);stroke-opacity:.5}
+.d-letra{fill:#fff;font:700 13px var(--f-corpo);pointer-events:none}
+:root[data-theme="dark"] .d-letra{fill:#11100d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .d-letra{fill:#11100d}}
+.d-cab,.d-lupa{cursor:pointer}
+.d-cab rect{fill:var(--bloco);stroke:var(--tinta-2);stroke-opacity:.5}
+.d-cab:hover rect{stroke:var(--vermelho);stroke-opacity:1}
+.d-lupa circle{fill:var(--bloco);stroke:var(--tinta-2);stroke-width:1.5;transition:stroke .2s}
+.d-lupa text{fill:var(--tinta-2);font:700 18px var(--f-corpo);pointer-events:none}
+.d-lupa:hover circle{stroke:var(--vermelho)}
+.d-lupa:hover text{fill:var(--vermelho)}
+.d-lupa.aberta circle{fill:var(--vermelho);stroke:var(--vermelho)}
+.d-lupa.aberta text{fill:#fff}
+.d-fundo-det{fill:var(--papel)}
+#diagrama .reg{transition:opacity .45s var(--ease),filter .3s}
+#diagrama .reg.pulsa{filter:drop-shadow(0 0 12px var(--at))}
+#diagrama.foco-reg .reg:not(.ativo){opacity:.16}
+#diagrama .det{animation:abreDet .6s var(--ease)}
+@keyframes abreDet{from{opacity:0}}
+#diagrama .tk{transition:opacity .25s}
+#diagrama.foco-tk .tk:not(.on){opacity:.1}
+#diagrama [data-t]{cursor:pointer}
+.d-prob.escolhida text{fill:var(--at);font-weight:700}
+.d-prob.escolhida rect{fill:var(--at)}
+
+.q-painel{position:absolute;z-index:4;background:var(--bloco);border:1.5px solid var(--tinta);border-radius:16px;box-shadow:0 4px 0 var(--sombra)}
+.q-topo{top:70px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 12px;width:max-content;max-width:calc(100% - 32px);flex-wrap:wrap;justify-content:center}
+.q-topo select{min-height:40px;border:1.5px solid var(--linha);border-radius:10px;background:var(--papel);padding:0 8px;font-weight:700;max-width:150px}
+.q-frase{font-family:var(--f-tit);font-weight:500;font-size:1.05rem;padding:6px 12px;border-radius:10px;background:var(--papel);min-height:40px;display:flex;align-items:center;max-width:460px;flex-wrap:wrap;gap:0 .3em}
+.q-frase .ger{color:var(--at);font-weight:700}
+.q-topo .btn-ic{width:40px;height:40px}
+.q-ctrl{display:grid;gap:0;font-size:.82rem;min-width:120px}
+.q-ctrl label{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.q-ctrl output{font-family:var(--f-mono);color:var(--vermelho)}
+.q-ctrl input{height:26px}
+.brilha{animation:brilho 1.4s var(--ease) 2}
+@keyframes brilho{50%{box-shadow:0 0 0 5px #f2a71b;border-radius:10px}}
+
+/* cartão do tour (canto inferior direito) */
+.q-guia{right:20px;bottom:20px;width:min(420px,calc(100% - 40px));padding:16px 18px 12px}
+.q-guia-top{display:flex;align-items:flex-start;gap:10px}
+.q-guia h3{font-family:var(--f-tit);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin:0;line-height:1.15;flex:1}
+.q-guia-top button{width:32px;height:32px;flex:none;border-radius:8px;border:1.5px solid var(--linha);background:none;cursor:pointer;font-weight:700}
+.q-guia p{margin:8px 0 12px;font-size:.95rem;color:var(--tinta-2);line-height:1.55}
+.q-guia.min p{display:none}
+.q-guia.min .q-guia-nav{margin-top:8px}
+.q-guia-nav{display:flex;align-items:center;gap:10px}
+.q-seta{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--tinta);background:var(--papel);cursor:pointer;font-size:1.2rem;line-height:1;display:grid;place-items:center;transition:transform .2s var(--ease),background .2s}
+.q-seta:hover{transform:scale(1.08);background:var(--t2)}
+.q-seta:disabled{opacity:.3;cursor:default;transform:none}
+.q-barra{flex:1;height:4px;border-radius:4px;background:var(--papel-2);overflow:hidden}
+.q-barra i{display:block;height:100%;width:0;background:var(--vermelho);transition:width .5s var(--ease)}
+.q-cont{font:500 .78rem var(--f-mono);padding:4px 10px;border-radius:999px;background:var(--papel-2)}
+.q-guia .anima{animation:letra .5s var(--ease)}
+.q-dica{position:absolute;left:20px;bottom:24px;margin:0;font-size:.82rem;color:var(--tinta-2);z-index:3;max-width:40ch}
+.q-credito{position:absolute;left:20px;bottom:6px;margin:0;font-size:.72rem;color:var(--tinta-2);z-index:3}
+.q-credito a{color:inherit}
+
+@media (max-width:860px){
+  .marca em,.link-ap{display:none}
+  .q-topo{top:62px;gap:6px;padding:6px 8px}
+  .q-frase{font-size:.9rem;max-width:100%;order:5;flex-basis:100%}
+  .q-ctrl{min-width:100px}
+  .q-guia{left:8px;right:8px;bottom:8px;width:auto;padding:10px 12px 8px}
+  .q-guia h3{font-size:1.05rem}
+  .q-guia p{font-size:.85rem;margin:4px 0 8px}
+  .q-dica,.q-credito{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0ms!important}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#qGuia">Pular para o tour guiado</a>
+
+<header class="topo">
+  <a class="marca" href="../modulo/1/" title="Voltar ao Módulo 1"><span class="ficha" aria-hidden="true">IA</span> Módulo 1 <em>· mapa do modelo</em></a>
+  <div class="esp"></div>
+  <a class="link-ap" href="como-a-ia-escreve.html">Ver a apresentação</a>
+  <button class="btn-ic" id="tema" type="button" aria-label="Alternar tema claro ou escuro">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+
+<main id="simulador" aria-label="Mapa completo interativo do modelo">
+  <div class="quadro" id="quadro">
+    <svg id="svgQuadro" role="img" aria-label="Diagrama do modelo: embedding, atenção com consulta, chave e valor, MLP, blocos repetidos e probabilidades.">
+      <g id="mundo"><g id="diagrama"></g></g>
+    </svg>
+  </div>
+
+  <div class="q-painel q-topo">
+    <label class="sr" for="qEx">Frase de exemplo</label>
+    <select id="qEx"></select>
+    <div class="q-frase" id="qFrase" aria-live="polite"></div>
+    <button class="btn" id="qGerar" type="button">Gerar</button>
+    <button class="btn-ic" id="qReset" type="button" aria-label="Recomeçar a frase" title="Recomeçar a frase">↺</button>
+    <div class="q-ctrl" id="qCtrlT"><label for="qT">Temperatura <output id="qTo">0,80</output></label><input type="range" id="qT" min="0.1" max="2" step="0.05" value="0.8"></div>
+    <div class="q-ctrl" id="qCtrlK"><label for="qK">Amostragem top‑k <output id="qKo">5</output></label><input type="range" id="qK" min="1" max="8" step="1" value="5"></div>
+  </div>
+
+  <p class="q-dica">Passe o mouse sobre uma palavra para seguir o caminho dela · clique em + para abrir os detalhes · arraste e use a roda do mouse para explorar</p>
+  <p class="q-credito">Inspirado no <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener">Transformer Explainer</a> (Polo Club, Georgia Tech). Valores ilustrativos.</p>
+
+  <aside class="q-painel q-guia" id="qGuia" aria-label="Tour guiado" tabindex="-1">
+    <div class="q-guia-top"><h3 id="qTit"></h3><button type="button" id="qMin" aria-label="Recolher explicação" aria-expanded="true">–</button></div>
+    <p id="qTxt" aria-live="polite"></p>
+    <div class="q-guia-nav">
+      <button class="q-seta" id="qAnt" type="button" aria-label="Etapa anterior do tour">‹</button>
+      <span class="q-barra" aria-hidden="true"><i id="qBarra"></i></span>
+      <span class="q-cont" id="qCont">1 / 13</span>
+      <button class="q-seta" id="qProx" type="button" aria-label="Próxima etapa do tour">›</button>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const espera = ms => new Promise(r => setTimeout(r, calmo ? 0 : ms));
+const fmt = (n, d = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/* ================= DADOS (ilustrativos, os mesmos da apresentação) ================= */
+const EXEMPLOS = [
+  { txt: 'A inteligência artificial ajuda as pessoas a',
+    cand: [['aprender',3.1],['trabalhar',2.8],['criar',2.4],['resolver',2.1],['entender',1.9],['economizar',1.2],['decidir',1.0],['voar',-1.4]],
+    cont: [' aprender',' coisas',' novas',' todos',' os',' dias','.'] },
+  { txt: 'O céu hoje está muito',
+    cand: [['azul',3.0],['nublado',2.7],['bonito',2.3],['escuro',1.9],['limpo',1.6],['estrelado',1.1],['quente',0.7],['verde',-1.2]],
+    cont: [' azul',',',' sem',' nenhuma',' nuvem','.'] },
+  { txt: 'Eu gosto de tomar café com',
+    cand: [['leite',3.3],['açúcar',2.6],['pão',2.2],['bolo',1.8],['amigos',1.7],['calma',1.0],['canela',0.9],['sapato',-2.0]],
+    cont: [' leite',' e',' pão',' de',' queijo','.'] },
+];
+const GENERICO = {
+  cand: [['e',2.2],['que',2.0],['de',1.9],['para',1.6],['muito',1.3],['também',1.1],['sempre',0.8],['abacaxi',-1.5]],
+  cont: [' e',' isso',' é',' muito',' interessante','.'] };
+
+/* ================= utilidades ================= */
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let a = seed; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function vetorDe(txt, n = 16) { const r = rng(hash(txt.toLowerCase().trim())); return Array.from({ length: n }, () => r() * 2 - 1); }
+function softmax(logits, T) { const m = Math.max(...logits); const e = logits.map(l => Math.exp((l - m) / T)); const s = e.reduce((a, b) => a + b, 0); return e.map(x => x / s); }
+const posVet = p => Array.from({ length: 16 }, (_, i) => Math.sin(p / Math.pow(4, i / 8) + i) * 0.6);
+const VOGAL = /[aeiouáéíóúâêôãõà]/i;
+// tokenizador simplificado: palavras curtas ficam inteiras; longas são cortadas em sílabas aproximadas
+function tokenizar(texto) {
+  const out = [];
+  const partes = texto.trim().match(/[\p{L}\p{N}]+|[^\s\p{L}\p{N}]/gu) || [];
+  partes.forEach(p => {
+    if (p.length <= 6 || !/\p{L}/u.test(p)) { out.push({ t: p, cola: false }); return; }
+    const pedacos = []; let atual = '';
+    for (let i = 0; i < p.length; i++) {
+      atual += p[i];
+      const prox = p[i + 1];
+      if (atual.length >= 4 && VOGAL.test(p[i]) && prox && !VOGAL.test(prox) && VOGAL.test(p[i + 2] || '') && p.length - i > 3) { pedacos.push(atual); atual = ''; }
+    }
+    if (atual) { if (atual.length < 2 && pedacos.length) pedacos[pedacos.length - 1] += atual; else pedacos.push(atual); }
+    pedacos.forEach((t, i) => out.push({ t, cola: i > 0 }));
+  });
+  return out.map(o => ({ ...o, id: hash((o.cola ? '' : ' ') + o.t) % 50257 }));
+}
+
+/* ================= MAPA COMPLETO ================= */
+const NS = 'http://www.w3.org/2000/svg';
+const MQ = { base: '', gerados: [], T: 0.8, k: 5, cabeca: 1, cam: { x: 0, y: 0, s: 1 }, etapa: 0, R: {}, exp: null, ocupado: false, escolhida: null };
+const ETAPAS = [
+  { r: 'geral', tit: 'O que é um Transformer?', txt: 'É a arquitetura por trás das IAs que conversam, como o ChatGPT e o Gemini. Aqui usamos o GPT‑2 (versão pequena): mais simples que os modelos atuais, mas com as mesmas ideias. Avance com › ou com as setas do teclado.' },
+  { r: 'emb', exp: 'emb', tit: 'Tokenização', txt: 'O texto é cortado em tokens. Cada token tem um número de identificação (id) no dicionário do modelo, que tem 50.257 pedaços.' },
+  { r: 'emb', exp: 'emb', tit: 'Embedding + posição', txt: 'O id busca uma lista de 768 números que representa o sentido do token. A ela somamos a codificação de posição, que diz em que lugar da frase ele está.' },
+  { r: 'qkv', tit: 'Consulta, Chave e Valor', txt: 'Cada token gera três versões de si: Consulta (Q: o que procuro?), Chave (K: o que ofereço?) e Valor (V: o que repasso). Siga as linhas verdes, vermelhas e amarelas.' },
+  { r: 'atencao', exp: 'atencao', tit: 'Como a atenção é calculada', txt: 'Cada Consulta é comparada com cada Chave (Q × Kᵀ). O resultado é reduzido (÷ √64), o futuro é bloqueado pela máscara e o softmax transforma cada linha em porcentagens.' },
+  { r: 'atencao', tit: 'O mapa de atenção', txt: 'Bolinha mais forte, mais atenção. Passe o mouse para ler os valores. Troque a cabeça (‹ ›) no canto do cartão: cada uma das 12 cabeças repara em algo diferente.' },
+  { r: 'saida', tit: 'Valor e saída', txt: 'As porcentagens de atenção misturam os Valores. As 12 cabeças trabalham ao mesmo tempo e seus resultados são juntados na Saída.' },
+  { r: 'mlp', tit: 'MLP', txt: 'Cada token passa sozinho por uma rede que abre a informação (768 → 3.072) e resume de volta (→ 768). As linhas “Residual” levam uma cópia do que já se sabia.' },
+  { r: 'blocos', tit: 'Mais 11 blocos idênticos', txt: 'Atenção + MLP formam um bloco Transformer. O GPT‑2 empilha 12 blocos iguais, e o texto atravessa todos, cada vez mais refinado.' },
+  { r: 'prob', exp: 'prob', tit: 'De notas a chances', txt: 'O último token gera uma nota (logit) para cada palavra possível. O softmax converte essas notas em probabilidades que somam 100%.' },
+  { r: 'prob', exp: 'prob', brilho: '#qCtrlT', tit: 'Temperatura', txt: 'Antes do softmax, as notas são divididas pela temperatura. Abaixo de 1, a favorita domina; acima de 1, as chances se espalham. Mexa no controle lá em cima.' },
+  { r: 'prob', exp: 'prob', brilho: '#qCtrlK', tit: 'Amostragem top‑k', txt: 'Só as k palavras mais prováveis entram no sorteio; as demais ficam com 0%. Ajuste o top‑k e observe a última coluna.' },
+  { r: 'geral', brilho: '#qGerar', tit: 'Agora é com você', txt: 'Clique em Gerar: o sinal percorre o modelo, uma palavra é sorteada e entra na frase. Repita para ver o texto crescer, palavra por palavra.' },
+];
+function el(tag, a, pai) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (pai) pai.append(e); return e; }
+function tx(pai, x, y, s, cls, anchor = 'end', extra = {}) {
+  const { fill, ...resto } = extra;
+  const t = el('text', { x, y, class: cls, 'text-anchor': anchor, 'dominant-baseline': 'middle', ...resto }, pai);
+  if (fill) t.style.fill = fill; // style vence a cor da classe
+  t.textContent = s; return t;
+}
+function linhas(pai, x, y, partes, cls, anchor = 'middle', dy = 15) {
+  const t = tx(pai, x, y, '', cls, anchor);
+  partes.forEach((s, k) => { const ts = el('tspan', { x, dy: k ? dy : 0 }, t); ts.textContent = s; });
+  return t;
+}
+const textoMapa = () => MQ.base + MQ.gerados.join('');
+function candMapa() {
+  const ex = EXEMPLOS.find(e => e.txt === MQ.base); const p = MQ.gerados.length;
+  if (!ex) return GENERICO.cand;
+  if (p === 0) return ex.cand;
+  if (p < ex.cont.length) { const w = ex.cont[p].trim(); return [[w, 3.4], ...GENERICO.cand.filter(c => c[0] !== w).slice(0, 7)]; }
+  return GENERICO.cand;
+}
+function probsMapa() {
+  const c = [...candMapa()].sort((a, b) => b[1] - a[1]);
+  const sm = softmax(c.map(x => x[1]), MQ.T);
+  const p = sm.map((v, i) => i < MQ.k ? v : 0);
+  const s = p.reduce((a, b) => a + b, 0);
+  return c.map((x, i) => ({ w: x[0], l: x[1], sm: sm[i], p: p[i] / s }));
+}
+// pesos de atenção ilustrativos: semelhança entre vetores + proximidade + variação por cabeça
+function pesosAtencao(toks) {
+  const r = rng(hash(toks.map(t => t.t).join('|')) + MQ.cabeca * 7919);
+  const vs = toks.map(t => vetorDe(t.t, 12));
+  const sc = toks.map((_, i) => toks.map((_, j) => vs[i].reduce((a, v, d) => a + v * vs[j][d], 0) * .35 + (j === i ? .7 : 0) + (j === i - 1 ? .5 : 0) + r() * 1.6));
+  const W = sc.map((row, i) => {
+    const m = Math.max(...row.slice(0, i + 1)); const e = row.map((v, j) => j > i ? 0 : Math.exp(v - m)); const s = e.reduce((a, b) => a + b, 0);
+    return e.map(v => v / s);
+  });
+  return { W, sc };
+}
+function lupa(pai, x, y, nome) {
+  const aberta = MQ.exp === nome;
+  const b = el('g', { class: 'd-lupa' + (aberta ? ' aberta' : ''), role: 'button', tabindex: 0, 'aria-label': (aberta ? 'Fechar detalhes de ' : 'Abrir detalhes de ') + nome }, pai);
+  el('circle', { cx: x, cy: y, r: 13 }, b);
+  tx(b, x, y + 1, aberta ? '−' : '+', '', 'middle');
+  const agir = e => { e.stopPropagation(); MQ.exp = aberta ? null : nome; desenharDiagrama(); marcarRegiao(); focar(MQ.exp || ETAPAS[MQ.etapa].r); };
+  b.addEventListener('click', agir);
+  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); agir(e); } });
+  b.addEventListener('pointerdown', e => e.stopPropagation());
+}
+function listras(pai, x, y, vals, modo) {
+  vals.slice(0, 8).forEach((v, k) => {
+    const cor = modo === 'tok' ? 'var(--tinta-2)' : modo === 'pos' ? (v > 0 ? 'var(--k)' : 'var(--q)') : 'var(--at)';
+    el('rect', { x, y: y - 14 + k * 3.6, width: 16, height: 3.2, fill: cor, 'fill-opacity': (.15 + Math.abs(v) * .85).toFixed(2) }, pai);
+  });
+  el('rect', { x: x - .5, y: y - 14.5, width: 17, height: 29.5, fill: 'none', stroke: 'var(--linha)' }, pai);
+}
+
+function desenharDiagrama() {
+  const g = $('#diagrama'); g.innerHTML = ''; MQ.R = {};
+  let toks = tokenizar(textoMapa()); const cortou = toks.length > 10; if (cortou) toks = toks.slice(-10);
+  const n = toks.length, nomes = toks.map(t => t.t);
+  const { W, sc } = pesosAtencao(toks);
+  const QY0 = 210, QG = 78, DY = 44;
+  const ey = i => QY0 + (n * QG - n * DY) / 2 + i * DY + 28;
+  const qy = i => QY0 + i * QG;
+  const cX = 560, cW = 640, cTop = QY0 - 40;
+  const kY = j => cTop + 62 + j * 16;
+  const mTop = kY(n - 1) + 56;
+  const my = i => mTop + i * 26 + 13, mx = j => 800 + j * 26 + 13, mR = mx(n - 1) + 16;
+  const vY = j => mTop + n * 26 + 84 + j * 16;
+  const cH = Math.max(n * QG + 60, vY(n - 1) - cTop + 70);
+  const reg = (nome, pai = g) => (MQ.R[nome] = el('g', { class: 'reg', 'data-reg': nome }, pai));
+  const tk = (e, i, j) => { e.classList.add('tk'); e.dataset.t = i; if (j !== undefined) e.dataset.t2 = j; return e; };
+
+  // fundo: colchetes "Residual" e título do bloco
+  const fundo = el('g', { class: 'reg', 'data-reg': 'fundo' }, g);
+  [[230, 1250], [1300, 1640]].forEach(([a, b]) => {
+    el('path', { d: `M${a} 178 V150 H${b} V178`, class: 'd-res' }, fundo);
+    const t = tx(fundo, (a + b) / 2, 150, 'Residual', 'd-mini', 'middle'); t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke', 'var(--papel)'); t.setAttribute('stroke-width', '8');
+  });
+  tx(fundo, 840, 108, 'Bloco Transformer 1 · Atenção com várias cabeças', 'd-tit', 'middle');
+
+  // cartões empilhados (as outras 11 cabeças)
+  const gC = el('g', {}, g);
+  for (let k = 5; k >= 1; k--) el('rect', { x: cX + k * 8, y: cTop + k * 8, width: cW, height: cH, rx: 6, class: 'd-cartao', opacity: 1 - k * .12 }, gC);
+  el('rect', { x: cX, y: cTop, width: cW, height: cH, rx: 6, class: 'd-cartao' }, gC);
+
+  // EMBEDDING
+  const gE = reg('emb');
+  tx(gE, 150, 108, 'Embedding', 'd-tit', 'middle');
+  lupa(gE, 258, 106, 'emb');
+  if (cortou) tx(gE, 200, ey(0) - 40, '… (últimos 10 tokens)', 'd-mini');
+  toks.forEach((t, i) => {
+    tk(tx(gE, 200, ey(i), t.t, 'd-txt'), i);
+    tk(el('rect', { x: 212, y: ey(i) - 13, width: 22, height: 26, rx: 3, class: 'd-vet' }, gE), i);
+    el('circle', { cx: 246, cy: ey(i), r: 2, fill: 'var(--tinta-2)' }, gE);
+  });
+
+  // Q K V
+  const gQ = reg('qkv');
+  toks.forEach((t, i) => {
+    tk(el('path', { d: `M236 ${ey(i) - 13} C310 ${ey(i) - 13} 310 ${qy(i)} 380 ${qy(i)} L380 ${qy(i) + 72} C310 ${qy(i) + 72} 310 ${ey(i) + 13} 236 ${ey(i) + 13}Z`, fill: 'var(--q)', 'fill-opacity': .13 }, gQ), i);
+    [['Q', 'var(--q)', 0], ['K', 'var(--k)', 25], ['V', 'var(--v)', 50]].forEach(([L, cor, dy]) => {
+      tk(el('rect', { x: 380, y: qy(i) + dy, width: 22, height: 22, rx: 4, fill: cor }, gQ), i);
+      tx(gQ, 391, qy(i) + dy + 11.5, L, 'd-letra', 'middle');
+    });
+  });
+
+  const listaX = 700;
+  const lista = (pai, rot, cor, yf) => {
+    tx(pai, listaX + 20, yf(0) - 24, rot, 'd-rot', 'start', { fill: cor });
+    toks.forEach((t, j) => {
+      tk(tx(pai, listaX, yf(j), t.t, 'd-mini'), j);
+      tk(el('line', { x1: listaX + 6, x2: listaX + 22, y1: yf(j), y2: yf(j), stroke: cor, 'stroke-width': 2 }, pai), j);
+    });
+  };
+  toks.forEach((t, i) => {
+    tk(el('path', { d: `M402 ${qy(i) + 11} C500 ${qy(i) + 11} 560 ${my(i)} ${listaX - 40} ${my(i)}`, fill: 'none', stroke: 'var(--q)', 'stroke-opacity': .5, 'stroke-width': 1.6 }, gQ), i);
+    tk(el('path', { d: `M402 ${qy(i) + 36} C500 ${qy(i) + 36} 560 ${kY(i)} ${listaX - 40} ${kY(i)}`, fill: 'none', stroke: 'var(--k)', 'stroke-opacity': .5, 'stroke-width': 1.6 }, gQ), i);
+  });
+  lista(gQ, 'Chave', 'var(--k)', kY);
+  lista(gQ, 'Consulta', 'var(--q)', my);
+
+  // ATENÇÃO (matriz)
+  const gA = reg('atencao');
+  toks.forEach((t, j) => tk(el('path', { d: `M${listaX + 22} ${kY(j)} H${mx(j) - 8} Q${mx(j)} ${kY(j)} ${mx(j)} ${kY(j) + 8} V${mTop}`, fill: 'none', stroke: 'var(--k)', 'stroke-opacity': .55, 'stroke-width': 1.4 }, gA), j));
+  toks.forEach((t, i) => tk(el('line', { x1: listaX + 22, x2: mx(0) - 12, y1: my(i), y2: my(i), stroke: 'var(--q)', 'stroke-opacity': .6, 'stroke-width': 1.4 }, gA), i));
+  W.forEach((row, i) => {
+    const max = Math.max(...row);
+    row.forEach((w, j) => {
+      const c = el('circle', { cx: mx(j), cy: my(i), r: 10.5, fill: j > i ? 'var(--papel-2)' : 'var(--at)', 'fill-opacity': j > i ? 1 : (.12 + .88 * w / max).toFixed(2) }, gA);
+      tk(c, i, j);
+      el('title', {}, c).textContent = j > i ? `“${nomes[i]}” não pode ver “${nomes[j]}” (futuro)` : `“${nomes[i]}” → “${nomes[j]}”: ${Math.round(w * 100)}%`;
+    });
+  });
+  const atX = (mx(0) + mx(n - 1)) / 2;
+  tx(gA, atX, my(n - 1) + 38, 'Atenção', 'd-tit', 'middle');
+  lupa(gA, atX + 78, my(n - 1) + 36, 'atencao');
+
+  // VALOR + SAÍDA
+  const gS = reg('saida');
+  const sX = 1110;
+  el('path', { d: `M${mR} ${mTop} C${(mR + sX) / 2} ${mTop} ${(mR + sX) / 2} ${my(0) - 8} ${sX} ${my(0) - 8} V${my(n - 1) + 8} C${(mR + sX) / 2} ${my(n - 1) + 8} ${(mR + sX) / 2} ${mTop + n * 26} ${mR} ${mTop + n * 26}Z`, fill: 'var(--at)', 'fill-opacity': .1 }, gS);
+  el('path', { d: `M${listaX + 22} ${vY(0) - 6} C${sX - 120} ${vY(0) - 6} ${sX - 120} ${my(n - 1) + 8} ${sX} ${my(n - 1) + 8} C${sX - 80} ${vY(n - 1) + 6} ${sX - 160} ${vY(n - 1) + 6} ${listaX + 22} ${vY(n - 1) + 6}Z`, fill: 'var(--v)', 'fill-opacity': .14 }, gS);
+  toks.forEach((t, j) => {
+    tk(el('path', { d: `M402 ${qy(j) + 61} C480 ${qy(j) + 61} 560 ${vY(j)} ${listaX - 40} ${vY(j)}`, fill: 'none', stroke: 'var(--v)', 'stroke-opacity': .45, 'stroke-width': 1.6 }, gS), j);
+    tk(el('line', { x1: sX, x2: sX + 24, y1: my(j), y2: my(j), stroke: 'var(--at)', 'stroke-width': 2 }, gS), j);
+  });
+  lista(gS, 'Valor', 'var(--v)', vY);
+  tx(gS, sX + 12, my(0) - 30, 'Saída', 'd-rot', 'middle', { fill: 'var(--at)' });
+  const cab = el('g', {}, gS);
+  const cy = cTop + cH - 30;
+  tx(cab, cX + cW - 84, cy, `Cabeça ${MQ.cabeca} de 12`, 'd-txt');
+  [['‹', -1, cX + cW - 66], ['›', 1, cX + cW - 34]].forEach(([s, d, x]) => {
+    const b = el('g', { class: 'd-cab', role: 'button', 'aria-label': d < 0 ? 'Cabeça anterior' : 'Próxima cabeça' }, cab);
+    el('rect', { x: x - 13, y: cy - 13, width: 26, height: 26, rx: 6 }, b);
+    tx(b, x, cy + 1, s, 'd-txt', 'middle');
+    b.addEventListener('click', e => { e.stopPropagation(); MQ.cabeca = (MQ.cabeca + d + 11) % 12 + 1; desenharDiagrama(); marcarRegiao(); });
+    b.addEventListener('pointerdown', e => e.stopPropagation());
+  });
+
+  // MLP
+  const gM = reg('mlp');
+  tx(gM, 1470, 108, 'MLP', 'd-tit', 'middle');
+  const mid = (ey(0) + ey(n - 1)) / 2, H = Math.max(n * DY * 1.7, 120), top = mid - H / 2, fh = H / n;
+  el('rect', { x: 1460, y: top, width: 30, height: H, rx: 4, fill: 'var(--at)', 'fill-opacity': .22 }, gM);
+  toks.forEach((t, i) => {
+    tk(el('path', { d: `M${sX + 24} ${my(i)} C1220 ${my(i)} 1220 ${ey(i)} 1290 ${ey(i)}`, fill: 'none', stroke: 'var(--at)', 'stroke-opacity': .55, 'stroke-width': 1.8 }, gM), i);
+    tk(tx(gM, 1352, ey(i), t.t, 'd-txt'), i);
+    tk(el('rect', { x: 1360, y: ey(i) - 13, width: 18, height: 26, rx: 3, fill: 'var(--at)', 'fill-opacity': .35 }, gM), i);
+    tk(el('path', { d: `M1378 ${ey(i) - 10} C1420 ${ey(i) - 10} 1420 ${top + i * fh} 1460 ${top + i * fh} V${top + (i + 1) * fh} C1420 ${top + (i + 1) * fh} 1420 ${ey(i) + 10} 1378 ${ey(i) + 10}Z`, fill: 'var(--at)', 'fill-opacity': .12 }, gM), i);
+    tk(el('path', { d: `M1490 ${top + i * fh} C1530 ${top + i * fh} 1530 ${ey(i) - 10} 1580 ${ey(i) - 10} V${ey(i) + 10} C1530 ${ey(i) + 10} 1530 ${top + (i + 1) * fh} 1490 ${top + (i + 1) * fh}Z`, fill: 'var(--at)', 'fill-opacity': .12 }, gM), i);
+    tk(el('rect', { x: 1580, y: ey(i) - 13, width: 18, height: 26, rx: 3, fill: 'var(--at)', 'fill-opacity': .35 }, gM), i);
+  });
+  tx(gM, 1475, top - 16, '768 → 3.072 → 768', 'd-mini', 'middle');
+
+  // BLOCOS
+  const gB = reg('blocos');
+  toks.forEach((t, i) => tk(el('line', { x1: 1598, x2: 1760, y1: ey(i), y2: ey(i), stroke: 'var(--at)', 'stroke-opacity': .35, 'stroke-width': 2 }, gB), i));
+  for (let k = 0; k < 11; k++) el('rect', { x: 1640 + k * 8, y: ey(0) - 22, width: 5, height: ey(n - 1) - ey(0) + 44, rx: 2, fill: 'var(--at)', 'fill-opacity': .18 + k * .02 }, gB);
+  linhas(gB, 1684, 92, ['mais 11 blocos', 'Transformer', 'idênticos'], 'd-mini');
+  el('path', { d: `M1684 140 V${ey(0) - 30} M1678 ${ey(0) - 37} L1684 ${ey(0) - 30} L1690 ${ey(0) - 37}`, stroke: 'var(--tinta-2)', 'stroke-width': 1.2, fill: 'none' }, gB);
+
+  // PROBABILIDADES
+  const gP = reg('prob');
+  tx(gP, 2090, 108, 'Probabilidades', 'd-tit', 'middle');
+  lupa(gP, 2222, 106, 'prob');
+  tk(tx(gP, 1774, ey(n - 1), nomes[n - 1], 'd-txt', 'start', { 'font-weight': 700 }), n - 1);
+  const ps = probsMapa(); const py = j => cTop + 30 + j * 44; const ox = 1774 + Math.max(30, nomes[n - 1].length * 9) + 10;
+  ps.forEach((o, j) => {
+    el('path', { d: `M${ox} ${ey(n - 1)} C${ox + 70} ${ey(n - 1)} ${ox + 60} ${py(j)} 1960 ${py(j)}`, fill: 'none', stroke: 'var(--at)', 'stroke-opacity': (.08 + o.p * .9).toFixed(2), 'stroke-width': (1 + o.p * 8).toFixed(1) }, gP);
+    const linha = el('g', { class: 'd-prob' + (MQ.escolhida === o.w ? ' escolhida' : ''), opacity: o.p > 0 ? 1 : .35 }, gP);
+    tx(linha, 2060, py(j), o.w, 'd-txt', 'end', { 'font-weight': j === 0 ? 700 : 400, fill: j === 0 ? 'var(--at)' : 'var(--tinta)' });
+    el('rect', { x: 2072, y: py(j) - 4, width: Math.max(2, o.p * 220), height: 8, rx: 4, fill: j === 0 ? 'var(--at)' : 'var(--tinta-2)', 'fill-opacity': j === 0 ? 1 : .55 }, linha);
+    tx(linha, 2080 + Math.max(2, o.p * 220), py(j), fmt(o.p * 100, 2) + '%', 'd-mini', 'start', { fill: j === 0 ? 'var(--at)' : 'var(--tinta-2)' });
+  });
+  tx(gP, 2072, py(ps.length - 1) + 40, 'de 50.257 possibilidades', 'd-mini', 'start');
+
+  /* ---------- detalhes abertos pela lupa + (desenhados por cima) ---------- */
+  if (MQ.exp === 'emb') {
+    const d = el('g', { class: 'reg det', 'data-reg': 'emb' }, g); MQ.R.emb = d;
+    const fim = Math.max(ey(n - 1) + 40, qy(n - 1) + 90);
+    el('rect', { x: 10, y: 70, width: 545, height: fim - 70, class: 'd-fundo-det' }, d);
+    tx(d, 150, 108, 'Embedding', 'd-tit', 'middle'); lupa(d, 258, 106, 'emb');
+    const hy = ey(0) - 52;
+    linhas(d, 130, hy, ['Tokenização'], 'd-mini');
+    linhas(d, 232, hy - 8, ['Embedding', 'do token'], 'd-mini');
+    linhas(d, 372, hy - 8, ['Codificação', 'de posição'], 'd-mini');
+    linhas(d, 500, hy, ['Soma'], 'd-mini');
+    toks.forEach((t, i) => {
+      const y = ey(i);
+      tk(tx(d, 150, y, t.t, 'd-txt'), i);
+      el('path', { d: `M160 ${y} H196 M190 ${y - 5} L196 ${y} L190 ${y + 5}`, stroke: 'var(--tinta-2)', 'stroke-width': 1.3, fill: 'none' }, d);
+      const vt = vetorDe(t.t), vp = posVet(i + 1);
+      const gt = el('g', {}, d); tk(gt, i); listras(gt, 206, y, vt, 'tok');
+      tx(d, 228, y - 7, 'id', 'd-mini', 'start'); tx(d, 228, y + 8, String(t.id), 'd-num', 'start');
+      tx(d, 318, y, '+', 'd-txt', 'middle');
+      const gp = el('g', {}, d); tk(gp, i); listras(gp, 336, y, vp, 'pos');
+      tx(d, 358, y, 'posição ' + i, 'd-num', 'start');
+      tx(d, 462, y, '=', 'd-txt', 'middle');
+      const gs = el('g', {}, d); tk(gs, i); listras(gs, 490, y, vt.map((v, k) => (v + vp[k]) / 1.5), 'soma');
+    });
+  }
+  if (MQ.exp === 'atencao') {
+    const d = el('g', { class: 'reg det', 'data-reg': 'atencao' }, g); MQ.R.atencao = d;
+    const c = Math.min(26, 210 / n), larg = 300, oy0 = cTop + 140, altLinha = n * c + 86;
+    const precisa = oy0 - cTop + 2 * altLinha + 5 * 26 + 30;
+    el('rect', { x: cX, y: cTop, width: cW, height: Math.max(cH, precisa), rx: 6, class: 'd-cartao' }, d);
+    tx(d, cX + 30, cTop + 42, 'Atenção mascarada, passo a passo', 'd-rot', 'start', { fill: 'var(--tinta)' });
+    lupa(d, cX + cW - 34, cTop + 40, 'atencao');
+    const maxAbs = Math.max(...sc.flat().map(Math.abs));
+    const etapas = [
+      { t: ['1 · Q × Kᵀ', '(comparar)'], v: (i, j) => sc[i][j] * 8 },
+      { t: ['2 · ÷ √64', '(escala)'], v: (i, j) => sc[i][j] },
+      { t: ['3 · máscara', '(sem futuro)'], v: (i, j) => j > i ? null : sc[i][j] },
+      { t: ['4 · softmax', '(% por linha)'], v: (i, j) => W[i][j], prob: true },
+    ];
+    etapas.forEach((E, m) => {
+      const ox = cX + 70 + (m % 2) * larg + (larg - n * c) / 2, oy = oy0 + Math.floor(m / 2) * altLinha;
+      linhas(d, ox + n * c / 2, oy - 40, E.t, 'd-txt', 'middle', 18);
+      if (m % 2) tx(d, ox - 34, oy + n * c / 2, '→', 'd-txt', 'middle');
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        const v = E.v(i, j); const x = ox + j * c, y = oy + i * c;
+        let cor, op;
+        if (v === null) { cor = 'var(--papel-2)'; op = 1; }
+        else if (E.prob) { cor = 'var(--at)'; op = j > i ? 0 : .1 + .9 * v / Math.max(...W[i]); if (j > i) { cor = 'var(--papel-2)'; op = 1; } }
+        else { cor = v >= 0 ? 'var(--at)' : 'var(--k)'; op = .12 + .85 * Math.abs(m === 0 ? v / 8 : v) / maxAbs; }
+        const r = el('rect', { x: x + .5, y: y + .5, width: c - 1, height: c - 1, rx: 2, fill: cor, 'fill-opacity': op.toFixed(2) }, d);
+        tk(r, i, j);
+        el('title', {}, r).textContent = v === null ? 'futuro: bloqueado (−∞)' : `${nomes[i]} → ${nomes[j]}: ${E.prob ? Math.round(v * 100) + '%' : fmt(v, 2)}`;
+      }
+      if (m % 2 === 0) toks.forEach((t, i) => tk(tx(d, ox - 6, oy + i * c + c / 2, t.t, 'd-mini'), i));
+    });
+    const ty0 = oy0 + 2 * altLinha - 20;
+    ['1. Cada célula compara a consulta da linha com a chave da coluna.', '2. Dividimos por √64 = 8 para os números não ficarem grandes demais.', '3. A máscara apaga o futuro: um token não vê o que vem depois.', '4. O softmax transforma cada linha em porcentagens que somam 100%.', '5. Essas porcentagens misturam os Valores e formam a Saída.']
+      .forEach((s, k) => tx(d, cX + 30, ty0 + k * 26, s, 'd-txt', 'start'));
+  }
+  if (MQ.exp === 'prob') {
+    const d = el('g', { class: 'reg det', 'data-reg': 'prob' }, g); MQ.R.prob = d;
+    const fim = py(ps.length - 1) + 80;
+    el('rect', { x: 1755, y: 70, width: 690, height: fim - 70, class: 'd-fundo-det' }, d);
+    tx(d, 2090, 108, 'Probabilidades', 'd-tit', 'middle'); lupa(d, 2222, 106, 'prob');
+    const hy = py(0) - 40;
+    const cols = [[1870, ['palavra']], [1950, ['logit', '(nota)']], [2040, ['÷ temperatura', `(${fmt(MQ.T, 2)})`]], [2160, ['softmax']], [2265, ['top‑k', `(k = ${MQ.k})`]], [2360, ['chance', 'final']]];
+    cols.forEach(([x, t]) => linhas(d, x, hy - (t.length > 1 ? 8 : 0), t, 'd-mini'));
+    ps.forEach((o, j) => {
+      const y = py(j); const fora = j >= MQ.k;
+      tx(d, 1895, y, o.w, 'd-txt', 'end', { 'font-weight': j === 0 ? 700 : 400 });
+      tx(d, 1950, y, fmt(o.l, 2), 'd-num', 'middle');
+      tx(d, 1995, y, '→', 'd-mini', 'middle');
+      tx(d, 2040, y, fmt(o.l / MQ.T, 2), 'd-num', 'middle');
+      tx(d, 2088, y, '→', 'd-mini', 'middle');
+      el('rect', { x: 2110, y: y - 4, width: Math.max(2, o.sm * 90), height: 8, rx: 4, fill: 'var(--tinta-2)', 'fill-opacity': .6 }, d);
+      tx(d, 2116 + Math.max(2, o.sm * 90), y, fmt(o.sm * 100, 1) + '%', 'd-num', 'start');
+      tx(d, 2265, y, fora ? '✕' : '✓', 'd-txt', 'middle', { fill: fora ? 'var(--k)' : 'var(--q)' });
+      el('rect', { x: 2310, y: y - 4, width: Math.max(2, o.p * 90), height: 8, rx: 4, fill: 'var(--at)', 'fill-opacity': fora ? .2 : 1 }, d);
+      tx(d, 2316 + Math.max(2, o.p * 90), y, fmt(o.p * 100, 1) + '%', 'd-num', 'start', { fill: 'var(--at)' });
+    });
+  }
+}
+
+/* câmera: enquadra o diagrama inteiro ou a etapa atual */
+const quadro = $('#quadro');
+function aplicarCam() { const c = MQ.cam; $('#mundo').setAttribute('transform', `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) scale(${c.s.toFixed(4)})`); }
+function areaLivre(geral) {
+  const W = innerWidth, H = innerHeight;
+  const topo = $('.q-topo').getBoundingClientRect().bottom + 14;
+  const guia = $('#qGuia').getBoundingClientRect();
+  if (W <= 860) return { l: 8, t: topo, r: W - 8, b: guia.top - 8 };
+  return geral ? { l: 20, t: topo, r: W - 20, b: H - 60 } : { l: 20, t: topo, r: guia.left - 16, b: H - 60 };
+}
+let voo = 0;
+function voar(bb, geral, instant = false) {
+  const a = areaLivre(geral); const aw = Math.max(80, a.r - a.l), ah = Math.max(80, a.b - a.t);
+  const s = Math.max(.12, Math.min(2, Math.min(aw / bb.width, ah / bb.height) * .94));
+  const alvo = { s, x: a.l + aw / 2 - (bb.x + bb.width / 2) * s, y: a.t + ah / 2 - (bb.y + bb.height / 2) * s };
+  const ini = { ...MQ.cam }; const meu = ++voo; const dur = instant || calmo ? 0 : 950; const t0 = performance.now();
+  const passo = now => {
+    if (meu !== voo) return;
+    const p = dur ? Math.min(1, (now - t0) / dur) : 1; const e = 1 - Math.pow(1 - p, 4);
+    const s = Math.exp(Math.log(ini.s) + (Math.log(alvo.s) - Math.log(ini.s)) * e);
+    MQ.cam = { s, x: ini.x + (alvo.x - ini.x) * e, y: ini.y + (alvo.y - ini.y) * e };
+    aplicarCam(); if (p < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+function focar(nome, instant) {
+  const geral = nome === 'geral';
+  const bb = geral ? $('#diagrama').getBBox() : MQ.R[nome].getBBox(); const pad = geral ? 20 : 50;
+  voar({ x: bb.x - pad, y: bb.y - pad, width: bb.width + pad * 2, height: bb.height + pad * 2 }, geral, instant);
+}
+function zoomEm(fator, px, py) {
+  voo++; const c = MQ.cam; const s = Math.max(.1, Math.min(5, c.s * fator)); const k = s / c.s;
+  MQ.cam = { s, x: px - (px - c.x) * k, y: py - (py - c.y) * k }; aplicarCam();
+}
+function marcarRegiao() {
+  const d = $('#diagrama'); const r = MQ.exp || ETAPAS[MQ.etapa].r;
+  d.classList.toggle('foco-reg', r !== 'geral');
+  Object.entries(MQ.R).forEach(([k, g]) => g.classList.toggle('ativo', k === r));
+}
+function irEtapa(i, instant = false) {
+  MQ.etapa = Math.max(0, Math.min(ETAPAS.length - 1, i));
+  const E = ETAPAS[MQ.etapa];
+  MQ.exp = E.exp || null;
+  desenharDiagrama(); marcarRegiao();
+  $('#qTit').textContent = E.tit; $('#qTxt').textContent = E.txt;
+  [$('#qTit'), $('#qTxt')].forEach(x => { x.classList.remove('anima'); void x.offsetWidth; x.classList.add('anima'); });
+  $('#qCont').textContent = `${MQ.etapa + 1} / ${ETAPAS.length}`;
+  $('#qBarra').style.width = ((MQ.etapa + 1) / ETAPAS.length * 100) + '%';
+  $('#qAnt').disabled = MQ.etapa === 0; $('#qProx').disabled = MQ.etapa === ETAPAS.length - 1;
+  $$('.brilha').forEach(x => x.classList.remove('brilha'));
+  if (E.brilho) { const b = $(E.brilho); void b.offsetWidth; b.classList.add('brilha'); }
+  focar(E.r, instant);
+}
+
+/* frase, exemplos e geração */
+function pintarFrase() {
+  const f = $('#qFrase'); f.innerHTML = '';
+  const b = document.createElement('span'); b.textContent = MQ.base; f.append(b);
+  MQ.gerados.forEach(w => { const s = document.createElement('span'); s.className = 'ger nova'; s.textContent = w.trim(); if (/^[.,!?;:]/.test(w.trim())) s.style.marginLeft = '-.3em'; f.append(s); });
+}
+function sortearMapa() { const ps = probsMapa(); let r = Math.random(), i = 0; while (i < ps.length - 1 && (r -= ps[i].p) > 0) i++; return ps[i].w; }
+async function gerarMapa() {
+  if (MQ.ocupado) return; MQ.ocupado = true; $('#qGerar').disabled = true;
+  if (MQ.exp) { MQ.exp = null; desenharDiagrama(); }
+  $('#diagrama').classList.remove('foco-reg');
+  // o sinal atravessa o modelo, região por região
+  for (const r of ['emb', 'qkv', 'atencao', 'saida', 'mlp', 'blocos', 'prob']) { MQ.R[r].classList.add('pulsa'); await espera(200); MQ.R[r].classList.remove('pulsa'); }
+  MQ.escolhida = sortearMapa(); desenharDiagrama();
+  await espera(900);
+  MQ.gerados.push((/^[.,!?;:]$/.test(MQ.escolhida) ? '' : ' ') + MQ.escolhida);
+  MQ.escolhida = null; desenharDiagrama(); marcarRegiao(); pintarFrase();
+  MQ.ocupado = false; $('#qGerar').disabled = false;
+}
+function definirBase(t) { MQ.base = t.trim() || EXEMPLOS[0].txt; MQ.gerados = []; MQ.escolhida = null; pintarFrase(); desenharDiagrama(); marcarRegiao(); }
+
+/* arrastar, zoom e passar o mouse */
+const ponteiros = new Map(); let gesto = null;
+quadro.addEventListener('pointerdown', e => {
+  quadro.setPointerCapture(e.pointerId);
+  ponteiros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ponteiros.size === 2) { const [a, b] = [...ponteiros.values()]; gesto = { tipo: 'pinca', d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; return; }
+  voo++; gesto = { tipo: 'pan', x: e.clientX, y: e.clientY, mov: 0 }; quadro.classList.add('arrastando');
+});
+quadro.addEventListener('pointermove', e => {
+  if (!ponteiros.has(e.pointerId)) {
+    const t = e.target.closest && e.target.closest('[data-t]'); const d = $('#diagrama');
+    const i = t ? t.dataset.t : null;
+    if (d.dataset.foco !== String(i)) {
+      d.dataset.foco = String(i); d.classList.toggle('foco-tk', i !== null);
+      if (i !== null) $$('[data-t]', d).forEach(x => x.classList.toggle('on', x.dataset.t === i || x.dataset.t2 === i));
+    }
+    return;
+  }
+  ponteiros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (!gesto) return;
+  if (gesto.tipo === 'pinca' && ponteiros.size >= 2) {
+    const [a, b] = [...ponteiros.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    MQ.cam.x += mx - gesto.mx; MQ.cam.y += my - gesto.my; zoomEm(d / gesto.d, mx, my);
+    gesto.d = d; gesto.mx = mx; gesto.my = my;
+  } else if (gesto.tipo === 'pan') {
+    const dx = e.clientX - gesto.x, dy = e.clientY - gesto.y; gesto.mov += Math.abs(dx) + Math.abs(dy);
+    MQ.cam.x += dx; MQ.cam.y += dy; gesto.x = e.clientX; gesto.y = e.clientY; aplicarCam();
+  }
+});
+function fimPonteiro(e) {
+  if (!ponteiros.has(e.pointerId)) return;
+  ponteiros.delete(e.pointerId);
+  if (!gesto) return;
+  if (gesto.tipo === 'pinca') { if (ponteiros.size === 0) gesto = null; return; }
+  quadro.classList.remove('arrastando');
+  // clique (sem arrastar) numa região leva à etapa correspondente do tour
+  if (gesto.mov < 6) {
+    const alvo = document.elementFromPoint(e.clientX, e.clientY);
+    const r = alvo && alvo.closest('[data-reg]');
+    if (r && r.dataset.reg !== (MQ.exp || ETAPAS[MQ.etapa].r)) { const k = ETAPAS.findIndex(E => E.r === r.dataset.reg); if (k >= 0) irEtapa(k); }
+  }
+  gesto = null;
+}
+quadro.addEventListener('pointerup', fimPonteiro);
+quadro.addEventListener('pointercancel', fimPonteiro);
+quadro.addEventListener('pointerleave', () => { const d = $('#diagrama'); if (!ponteiros.size) { d.classList.remove('foco-tk'); d.dataset.foco = 'null'; } });
+quadro.addEventListener('wheel', e => { e.preventDefault(); zoomEm(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), e.clientX, e.clientY); }, { passive: false });
+
+/* teclado: setas andam no tour, + e − dão zoom, Esc fecha os detalhes */
+addEventListener('keydown', e => {
+  const t = e.target; if (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName || '')) return;
+  const k = e.key;
+  if ((k === 'ArrowRight' || k === 'PageDown') && MQ.etapa < ETAPAS.length - 1) { e.preventDefault(); irEtapa(MQ.etapa + 1); }
+  else if ((k === 'ArrowLeft' || k === 'PageUp') && MQ.etapa > 0) { e.preventDefault(); irEtapa(MQ.etapa - 1); }
+  else if (k === 'Escape' && MQ.exp) { MQ.exp = null; desenharDiagrama(); marcarRegiao(); focar(ETAPAS[MQ.etapa].r); }
+  else if (k === '+' || k === '=') zoomEm(1.25, innerWidth / 2, innerHeight / 2);
+  else if (k === '-') zoomEm(.8, innerWidth / 2, innerHeight / 2);
+});
+
+/* tema (mesma chave do site) */
+$('#tema').addEventListener('click', () => {
+  const escuro = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const novo = escuro ? 'light' : 'dark';
+  const aplicar = () => { document.documentElement.dataset.theme = novo; try { localStorage.setItem('tema', novo === 'dark' ? 'escuro' : 'claro'); } catch (e) {} };
+  if (document.startViewTransition && !calmo) document.startViewTransition(aplicar); else aplicar();
+});
+
+/* início */
+const sel = $('#qEx');
+sel.innerHTML = EXEMPLOS.map((e, i) => `<option value="${i}">Exemplo ${i + 1}</option>`).join('');
+sel.addEventListener('change', () => { definirBase(EXEMPLOS[+sel.value].txt); focar(MQ.exp || ETAPAS[MQ.etapa].r); });
+$('#qAnt').addEventListener('click', () => irEtapa(MQ.etapa - 1));
+$('#qProx').addEventListener('click', () => irEtapa(MQ.etapa + 1));
+$('#qMin').addEventListener('click', e => { const m = $('#qGuia').classList.toggle('min'); e.currentTarget.textContent = m ? '+' : '–'; e.currentTarget.setAttribute('aria-expanded', String(!m)); setTimeout(() => focar(MQ.exp || ETAPAS[MQ.etapa].r), 50); });
+$('#qGerar').addEventListener('click', gerarMapa);
+$('#qReset').addEventListener('click', () => definirBase(MQ.base));
+$('#qT').addEventListener('input', e => { MQ.T = +e.target.value; $('#qTo').textContent = fmt(MQ.T, 2); desenharDiagrama(); marcarRegiao(); });
+$('#qK').addEventListener('input', e => { MQ.k = +e.target.value; $('#qKo').textContent = MQ.k; desenharDiagrama(); marcarRegiao(); });
+addEventListener('resize', () => focar(MQ.exp || ETAPAS[MQ.etapa].r, true));
+definirBase(EXEMPLOS[0].txt);
+irEtapa(0, true);
+})();
+</script>
+</body>
+</html>
