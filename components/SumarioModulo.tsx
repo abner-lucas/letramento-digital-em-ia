@@ -14,11 +14,11 @@ export default function SumarioModulo({ secoes }: { secoes: { id: string; title:
 
   return (
     <nav aria-label="Tópicos desta aula" className="space-y-3">
-      <div className="h-1 w-full overflow-hidden rounded-full bg-slate-100" aria-hidden>
+      <div className="h-1 w-full overflow-hidden rounded-full bg-cartao-2" aria-hidden>
         <motion.div
-          className="h-full rounded-full bg-emerald-500"
+          className="h-full rounded-full bg-tucupi"
           animate={{ width: `${progresso}%` }}
-          transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         />
       </div>
       <ol className="space-y-1">
@@ -29,15 +29,15 @@ export default function SumarioModulo({ secoes }: { secoes: { id: string; title:
               {atual && (
                 <motion.span
                   layoutId="sumario-ativo"
-                  className="absolute inset-0 rounded-md bg-emerald-50 border-l-2 border-emerald-600"
+                  className="absolute inset-0 rounded-md bg-destaque/10 border-l-2 border-destaque/50"
                   transition={{ type: 'spring', stiffness: 380, damping: 34 }}
                 />
               )}
               <a
                 href={`#${s.id}`}
                 aria-current={atual ? 'location' : undefined}
-                className={`relative block min-h-9 text-xs p-2 rounded-md transition-colors leading-snug ${
-                  atual ? 'text-emerald-800 font-semibold' : 'text-slate-600 hover:text-emerald-700'
+                className={`relative block min-h-9 text-sm py-2 px-2.5 rounded-md transition-colors leading-snug ${
+                  atual ? 'text-destaque font-semibold' : 'text-tinta-2 hover:text-destaque'
                 }`}
               >
                 {s.title}

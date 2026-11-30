@@ -15,7 +15,7 @@ export default async function QRCode({ url, rotulo, tamanho = 132 }: { url: stri
         style={{ width: tamanho, height: tamanho }}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
-      <figcaption className="max-w-[10rem] text-center text-[11px] leading-snug text-slate-400">{rotulo}</figcaption>
+      <figcaption className="max-w-[11rem] text-center text-xs leading-snug text-tinta-2">{rotulo}</figcaption>
     </figure>
   );
 }

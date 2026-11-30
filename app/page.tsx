@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import TaglineReveal from '@/components/TaglineReveal';
@@ -7,65 +9,55 @@ import Footer from '@/components/Footer';
 import PerguntasFrequentes from '@/components/PerguntasFrequentes';
 import { Cascata, ItemCascata, Revelar } from '@/components/movimento/Revelar';
 import { IndicadorSecoes } from '@/components/movimento/Navegacao';
+import { CantosDeCorte, Correnteza, Meandro, Secao, TituloSecao } from '@/components/rio/Rio';
+import { COR_MODULO } from '@/components/rio/cores';
 import { COURSE_INFO, COURSE_MODULES } from '@/data/courseData';
-import { ArrowRight, FileText, CheckCircle2, ShieldCheck, Brain, Search, Cpu } from 'lucide-react';
-import Link from 'next/link';
 
 const SECOES = [
   { id: 'inicio', rotulo: 'Início' },
   { id: 'beneficios', rotulo: 'Problema e solução' },
-  { id: 'metodologia', rotulo: 'Metodologia' },
+  { id: 'metodologia', rotulo: 'Método' },
   { id: 'modulos', rotulo: 'Módulos' },
   { id: 'apostilas', rotulo: 'Apostilas' },
   { id: 'regras', rotulo: 'Regras de ouro' },
-  { id: 'faq', rotulo: 'Perguntas' },
+  { id: 'faq', rotulo: 'Dúvidas' },
   { id: 'sobre', rotulo: 'Sobre' },
 ];
 
 // Benefícios reescritos a partir do que as apostilas prometem (sem números sem fonte).
 const BENEFICIOS = [
   {
-    icone: Brain,
-    cor: 'emerald',
     titulo: 'Autonomia sem dependência técnica',
     destaque: 'Comandos estruturados com a matriz PACIF',
     texto: 'aprenda a formular instruções claras no celular, sem precisar de programação ou computador potente.',
   },
   {
-    icone: ShieldCheck,
-    cor: 'blue',
     titulo: 'Menos alucinações, mais conferência',
     destaque: 'A regra do “confia, mas confere”',
     texto: 'entenda como a IA calcula a palavra mais provável e por que números, datas e citações sempre precisam de verificação.',
   },
   {
-    icone: Search,
-    cor: 'amber',
     titulo: 'Auditoria de vieses regionais',
     destaque: 'Proteção aos saberes amazônicos',
     texto: 'perceba quando a resposta apaga cidades, ciência e saberes tradicionais da Amazônia — e corrija com o seu prompt.',
   },
   {
-    icone: Cpu,
-    cor: 'purple',
     titulo: 'Construção de assistentes comunitários',
     destaque: 'Árvores de decisão com salvaguarda',
     texto: 'planeje um chatbot que resolve um problema real do bairro e sabe quando encaminhar para ajuda humana.',
   },
-] as const;
-
-const COR_ICONE: Record<string, string> = {
-  emerald: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400',
-  blue: 'bg-blue-500/10 border-blue-500/20 text-blue-400',
-  amber: 'bg-amber-500/10 border-amber-500/20 text-amber-400',
-  purple: 'bg-purple-500/10 border-purple-500/20 text-purple-400',
-};
+];
 
 const PASSOS = [
-  { n: '01', titulo: 'Desmistificar', cor: 'text-emerald-400', texto: 'Compreenda tokens, probabilidade de palavras e por que a máquina não possui sentimentos nem consciência.' },
-  { n: '02', titulo: 'Comandar', cor: 'text-blue-400', texto: 'Aplique a matriz PACIF para estruturar papel, ação, contexto, instruções e formato, com respostas sob medida.' },
-  { n: '03', titulo: 'Auditar', cor: 'text-amber-400', texto: 'Questione as respostas, cace vieses e use frases que valorizam os saberes dos povos da floresta.' },
-  { n: '04', titulo: 'Construir', cor: 'text-purple-400', texto: 'Planeje persona, árvore de decisão e prompt de sistema, e apresente seu projeto em 5 minutos.' },
+  { verbo: 'Desmistificar', texto: 'Compreenda tokens, probabilidade de palavras e por que a máquina não possui sentimentos nem consciência.' },
+  { verbo: 'Comandar', texto: 'Aplique a matriz PACIF para estruturar papel, ação, contexto, instruções e formato, com respostas sob medida.' },
+  { verbo: 'Auditar', texto: 'Questione as respostas, cace vieses e use frases que valorizam os saberes dos povos da floresta.' },
+  { verbo: 'Construir', texto: 'Planeje persona, árvore de decisão e prompt de sistema, e apresente seu projeto em 5 minutos.' },
+];
+
+const TERMOS = [
+  'tokens', 'mandioca ralada', 'embeddings', 'probabilidade', 'alucinação', 'confia, mas confere', 'zero-shot', 'few-shot',
+  'matriz PACIF', 'persona', 'viés regional', 'frases mágicas', 'árvore de decisão', 'prompt de sistema', 'salvaguarda',
 ];
 
 const FAQS = [
@@ -103,187 +95,173 @@ const FAQS = [
   },
 ];
 
-/** Cabeçalho de seção no estilo já usado no site. */
-function Cabecalho({ rotulo, titulo, texto, centro = false }: { rotulo: string; titulo: string; texto?: string; centro?: boolean }) {
-  return (
-    <Revelar className={centro ? 'text-center max-w-[680px] mx-auto' : 'max-w-[680px]'}>
-      <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider block mb-2">{rotulo}</span>
-      <h2 className="text-2xl sm:text-4xl font-bold font-sans text-white [text-wrap:balance]">{titulo}</h2>
-      {texto && <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed [text-wrap:pretty]">{texto}</p>}
-    </Revelar>
-  );
-}
-
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#181818] text-slate-100 selection:bg-emerald-500/20 selection:text-emerald-300">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
       <IndicadorSecoes secoes={SECOES} />
 
       <main id="conteudo-principal" className="flex-1">
         <HeroSection />
-
         <TaglineReveal />
 
-        {/* Problema e solução */}
-        <section id="beneficios" className="py-16 px-4 sm:px-6 lg:px-8 border-t border-[#272727] bg-[#1F1F1F]">
-          <div className="max-w-6xl mx-auto space-y-12">
-            <Cabecalho
-              rotulo="Problema e solução"
-              titulo="Da caixa preta passiva ao domínio prático da ferramenta"
-              texto="Muita gente usa inteligência artificial recebendo respostas genéricas ou acreditando em fatos inventados. Nosso método transforma curiosidade em competência analítica."
-            />
-            <Cascata className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {BENEFICIOS.map((b) => {
-                const Icone = b.icone;
-                return (
-                  <ItemCascata
-                    key={b.titulo}
-                    className="group p-6 bg-[#272727] border border-[#313131] hover:border-slate-600 rounded-2xl flex gap-4 items-start transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1"
-                  >
-                    <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:rotate-6 ${COR_ICONE[b.cor]}`}>
-                      <Icone className="w-5 h-5" />
-                    </div>
-                    <div className="space-y-1">
-                      <h3 className="text-base font-bold text-white">{b.titulo}</h3>
-                      <p className="text-sm text-slate-300 leading-relaxed [text-wrap:pretty]">
-                        <strong>{b.destaque}</strong> — {b.texto}
-                      </p>
-                    </div>
-                  </ItemCascata>
-                );
-              })}
-            </Cascata>
-          </div>
-        </section>
-
-        {/* Metodologia em 4 passos */}
-        <section id="metodologia" className="py-16 px-4 sm:px-6 lg:px-8 border-t border-[#272727] bg-[#181818]">
-          <div className="max-w-6xl mx-auto space-y-10">
-            <Cabecalho
-              rotulo="Passo a passo formativo"
-              titulo="Quatro passos para dominar a inteligência artificial"
-              texto="Entender, comandar, questionar e criar: o caminho de quem produz tecnologia em vez de apenas consumi-la."
-            />
-            <Cascata className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {COURSE_MODULES.map((m, i) => {
-                const p = PASSOS[i];
-                return (
-                  <ItemCascata
-                    key={m.id}
-                    className="p-5 rounded-2xl bg-[#1F1F1F] border border-[#313131] hover:border-slate-600 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1"
-                  >
-                    <div>
-                      <div className={`w-8 h-8 rounded-lg bg-[#272727] border border-[#313131] flex items-center justify-center font-mono font-bold text-xs mb-4 ${p.cor}`}>
-                        {p.n}
-                      </div>
-                      <h3 className="text-base font-bold text-white mb-2">{p.titulo}</h3>
-                      <p className="text-sm text-slate-300 leading-relaxed [text-wrap:pretty]">{p.texto}</p>
-                    </div>
-                    <Link href={`/modulo/${m.id}`} className={`group mt-6 pt-3 border-t border-[#313131] text-xs font-mono flex items-center justify-between ${p.cor}`}>
-                      <span>Módulo {m.id} · {m.hours} horas</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </ItemCascata>
-                );
-              })}
-            </Cascata>
-          </div>
-        </section>
-
-        {/* Os 4 módulos */}
-        <section id="modulos" className="py-16 px-4 sm:px-6 lg:px-8 border-t border-[#272727] bg-[#1F1F1F]">
-          <div className="max-w-6xl mx-auto space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <Cabecalho
-                rotulo="Estrutura curricular"
-                titulo="Os quatro módulos de aprendizado"
-                texto="Cada etapa combina laboratório interativo no navegador com a apostila oficial para estudo individual."
+        {/* Problema e solução: título fixo à esquerda, lista editorial à direita */}
+        <Secao id="beneficios">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <TituloSecao
+                numero="02"
+                rotulo="Problema e solução"
+                titulo="Da caixa-preta passiva ao domínio da ferramenta"
+                texto="Muita gente usa inteligência artificial recebendo respostas genéricas ou acreditando em fatos inventados. O método transforma curiosidade em competência analítica."
               />
-              <Revelar className="shrink-0">
-                <Link href="/#apostilas" className="min-h-10 text-sm font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5">
-                  <FileText className="w-4 h-4" />
-                  <span>Ver apostilas oficiais</span>
-                </Link>
-              </Revelar>
             </div>
-            <Cascata className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {COURSE_MODULES.map((module) => (
-                <ItemCascata key={module.id} className="h-full">
-                  <ModuleCard module={module} />
-                </ItemCascata>
-              ))}
-            </Cascata>
-          </div>
-        </section>
-
-        {/* Apostilas */}
-        <section id="apostilas" className="py-16 px-4 sm:px-6 lg:px-8 border-t border-[#272727] bg-[#181818]">
-          <Revelar className="max-w-6xl mx-auto">
-            <PdfDownloadHub />
-          </Revelar>
-        </section>
-
-        {/* Regras de ouro — conteúdo das apostilas no lugar de depoimentos */}
-        <section id="regras" className="py-16 px-4 sm:px-6 lg:px-8 border-t border-[#272727] bg-[#1F1F1F]">
-          <div className="max-w-6xl mx-auto space-y-10">
-            <Cabecalho
-              rotulo="Uso ético e responsável"
-              titulo="As 4 regras de ouro repetidas em todas as aulas"
-              texto="Uma ferramenta poderosa exige responsabilidade. Um facão bem afiado ajuda muito na roça, mas precisa ser usado com cuidado."
-            />
-            <Cascata como="ol" className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {COURSE_INFO.goldenRules.map((r) => (
-                <ItemCascata
-                  key={r.num}
-                  como="li"
-                  className="group p-6 bg-[#272727] border border-[#313131] hover:border-slate-600 rounded-2xl flex gap-4 items-start transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1"
-                >
-                  <span className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-mono font-bold text-sm shrink-0 transition-transform duration-500 group-hover:scale-110">
-                    {String(r.num).padStart(2, '0')}
+            <Cascata como="ol" className="border-t border-linha">
+              {BENEFICIOS.map((b, i) => (
+                <ItemCascata key={b.titulo} como="li" className="group grid grid-cols-[3rem_1fr] gap-4 border-b border-linha py-7 sm:grid-cols-[4.5rem_1fr]">
+                  <span className="font-mono text-sm font-bold text-destaque transition-transform duration-500 ease-fluid group-hover:translate-x-1">
+                    /{String(i + 1).padStart(2, '0')}
                   </span>
-                  <div className="space-y-1">
-                    <h3 className="text-base font-bold text-white">{r.title}</h3>
-                    <p className="text-sm text-slate-300 leading-relaxed [text-wrap:pretty]">{r.desc}</p>
+                  <div>
+                    <h3 className="font-display text-2xl font-extrabold tracking-tight text-tinta">{b.titulo}</h3>
+                    <p className="mt-2 text-base leading-relaxed text-tinta-2">
+                      <strong className="font-semibold text-tinta">{b.destaque}</strong> — {b.texto}
+                    </p>
                   </div>
                 </ItemCascata>
               ))}
             </Cascata>
           </div>
-        </section>
+        </Secao>
+
+        {/* Método: quatro paradas ao longo do rio */}
+        <Secao id="metodologia" palco>
+          <TituloSecao
+            numero="03"
+            rotulo="Passo a passo formativo"
+            titulo="Quatro paradas para dominar a inteligência artificial"
+            texto="Entender, comandar, questionar e criar: o caminho de quem produz tecnologia em vez de apenas consumi-la."
+          />
+          <div className="relative mt-14">
+            <svg aria-hidden viewBox="0 0 1000 60" preserveAspectRatio="none" className="absolute inset-x-0 top-6 hidden h-14 w-full text-linha-forte lg:block">
+              <path d="M0 30 C 125 0, 125 60, 250 30 S 375 0, 500 30 S 625 60, 750 30 S 875 0, 1000 30" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="6 8" />
+            </svg>
+            <Cascata como="ol" className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {COURSE_MODULES.map((m, i) => {
+                const cor = COR_MODULO[m.id];
+                return (
+                  <ItemCascata key={m.id} como="li" className="group relative flex flex-col">
+                    <span className={`relative z-10 grid h-14 w-14 place-items-center rounded-2xl font-display text-xl font-extrabold ${cor.preenche} ${cor.sobre} transition-transform duration-500 ease-fluid group-hover:-rotate-6`}>
+                      0{m.id}
+                    </span>
+                    <div className="mt-5 flex flex-1 flex-col rounded-3xl border border-linha bg-cartao p-6">
+                      <h3 className="font-display text-3xl font-extrabold tracking-tight text-tinta">{PASSOS[i].verbo}</h3>
+                      <p className="mt-3 flex-1 text-[15px] leading-relaxed text-tinta-2">{PASSOS[i].texto}</p>
+                      <Link href={`/modulo/${m.id}`} className={`group/l mt-6 inline-flex items-center justify-between border-t border-linha pt-4 font-mono text-sm font-medium ${cor.texto}`}>
+                        Módulo {m.id} · {m.hours} h
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/l:rotate-45" />
+                      </Link>
+                    </div>
+                  </ItemCascata>
+                );
+              })}
+            </Cascata>
+          </div>
+        </Secao>
+
+        <div className="py-10" aria-label="Termos do curso">
+          <Correnteza termos={TERMOS} />
+        </div>
+
+        {/* Módulos */}
+        <Secao id="modulos">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <TituloSecao
+              numero="04"
+              rotulo="Estrutura curricular"
+              titulo="Os quatro módulos, cada um com sua cor da várzea"
+              texto="Cada etapa combina laboratório interativo no navegador com a apostila oficial para estudo individual."
+            />
+            <Revelar className="shrink-0">
+              <Link href="/#apostilas" className="group inline-flex items-center gap-2 font-mono text-sm font-medium text-destaque">
+                ver apostilas oficiais
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
+              </Link>
+            </Revelar>
+          </div>
+          <Cascata className="mt-12 grid gap-6 md:grid-cols-2">
+            {COURSE_MODULES.map((module) => (
+              <ItemCascata key={module.id} className="h-full">
+                <ModuleCard module={module} />
+              </ItemCascata>
+            ))}
+          </Cascata>
+        </Secao>
+
+        {/* Apostilas */}
+        <Secao id="apostilas" className="bg-painel">
+          <PdfDownloadHub />
+        </Secao>
+
+        {/* Regras de ouro */}
+        <Secao id="regras" palco>
+          <TituloSecao
+            numero="06"
+            rotulo="Uso ético e responsável"
+            titulo="As 4 regras de ouro repetidas em todas as aulas"
+            texto="Uma ferramenta poderosa exige responsabilidade. Um facão bem afiado ajuda muito na roça, mas precisa ser usado com cuidado."
+          />
+          <Cascata como="ol" className="mt-12 grid gap-4 md:grid-cols-2">
+            {COURSE_INFO.goldenRules.map((r) => (
+              <ItemCascata key={r.num} como="li" className="group relative overflow-hidden rounded-3xl border border-linha bg-cartao p-7">
+                <CantosDeCorte />
+                <span aria-hidden className="pointer-events-none absolute -right-3 -top-8 font-display text-[8rem] font-extrabold leading-none text-tinta/5 transition-transform duration-700 ease-fluid group-hover:-translate-y-2">
+                  {r.num}
+                </span>
+                <span className="font-mono text-sm font-bold text-destaque">regra {String(r.num).padStart(2, '0')}</span>
+                <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-tinta">{r.title}</h3>
+                <p className="relative mt-2 text-[15px] leading-relaxed text-tinta-2">{r.desc}</p>
+              </ItemCascata>
+            ))}
+          </Cascata>
+        </Secao>
 
         {/* Perguntas frequentes */}
-        <section id="faq" className="py-16 px-4 sm:px-6 lg:px-8 border-t border-[#272727] bg-[#181818]">
-          <div className="max-w-4xl mx-auto space-y-10">
-            <Cabecalho centro rotulo="Tire suas dúvidas" titulo="Perguntas frequentes" texto="Tudo o que você precisa saber para começar a estudar hoje mesmo." />
+        <Secao id="faq">
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <TituloSecao numero="07" rotulo="Tire suas dúvidas" titulo="Perguntas frequentes" texto="Tudo o que você precisa saber para começar a estudar hoje mesmo." />
+              <Meandro className="mt-8" />
+            </div>
             <PerguntasFrequentes itens={FAQS} />
           </div>
-        </section>
+        </Secao>
 
-        {/* Garantia de acesso e realização */}
-        <section id="sobre" className="py-16 px-4 sm:px-6 lg:px-8 border-t border-[#272727] bg-[#1F1F1F]">
-          <Revelar className="max-w-6xl mx-auto p-8 bg-[#272727] border border-[#313131] rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="space-y-3 max-w-xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1F1F1F] border border-[#313131] text-xs font-semibold text-emerald-400">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Acesso público e gratuito</span>
+        {/* Chamada final */}
+        <section id="sobre" aria-labelledby="sobre-titulo" className="px-2 pb-3 sm:px-3">
+          <Revelar className="grao relative overflow-hidden rounded-[2.25rem] bg-tucupi px-6 py-16 text-sobre-destaque sm:px-12 sm:py-20">
+            <svg aria-hidden viewBox="0 0 1200 400" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full text-sobre-destaque/15">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <path key={i} d={`M-20 ${90 + i * 60} C 300 ${20 + i * 60}, 500 ${200 + i * 50}, 800 ${100 + i * 60} S 1100 ${40 + i * 60}, 1240 ${140 + i * 55}`} fill="none" stroke="currentColor" strokeWidth="1.5" />
+              ))}
+            </svg>
+            <div className="relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <span className="font-mono text-sm font-bold">acesso público e gratuito</span>
+                <h2 id="sobre-titulo" className="mt-3 font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
+                  Sem custo, sem cartão e sem pegadinha.
+                </h2>
+                <p className="mt-4 text-base leading-relaxed sm:text-lg">
+                  Curso promovido por PRODEPA, iSACI e IFPA, com apoio do Governo do Pará. Material didático de autoria de {COURSE_INFO.author} (
+                  {COURSE_INFO.institution}), tutor do curso.
+                </p>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold font-sans text-white [text-wrap:balance]">
-                Sem custos, sem cartão de crédito e sem pegadinhas
-              </h2>
-              <p className="text-sm text-slate-300 leading-relaxed [text-wrap:pretty]">
-                Curso promovido por PRODEPA, iSACI e IFPA, com apoio do Governo do Pará. Material didático de autoria do{' '}
-                {COURSE_INFO.author} ({COURSE_INFO.institution}), tutor do curso.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
               <Link
                 href="/modulo/1"
-                className="group w-full sm:w-auto py-2 px-3 text-base font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg text-center transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-sobre-destaque px-7 py-4 text-base font-bold text-farinha transition-transform duration-300 ease-fluid hover:-translate-y-0.5 active:scale-[0.97]"
               >
-                <span>Começar o curso agora</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                Começar o curso agora
+                <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
               </Link>
             </div>
           </Revelar>

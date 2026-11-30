@@ -72,18 +72,18 @@ export default function ChatbotSimulator() {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+    <div className="bg-cartao rounded-xl border border-linha shadow-xs overflow-hidden">
       {/* Header */}
-      <div className="p-6 border-b border-slate-200 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
+      <div className="p-6 border-b border-linha palco grao bg-fundo text-tinta flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-semibold text-destaque uppercase tracking-wider mb-1">
             <Bot className="w-4 h-4" />
             <span>Simulador Interativo do Módulo 4</span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold font-display text-white">
+          <h3 className="text-xl sm:text-2xl font-bold font-display text-tinta">
             Protótipo ao Vivo: &ldquo;Guia Saúde Guamá&rdquo;
           </h3>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1">
+          <p className="text-sm text-tinta-2 mt-1">
             Teste na prática o bot projetado com a Matriz PACIF, árvore com prioridade de emergência e base conferida.
           </p>
         </div>
@@ -91,16 +91,16 @@ export default function ChatbotSimulator() {
         <button
           type="button"
           onClick={handleReset}
-          className="px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors flex items-center gap-1.5"
+          className="px-4 py-2 text-sm font-semibold text-tinta-2 hover:text-tinta palco bg-painel hover:bg-cartao-2 rounded-lg transition-colors flex items-center gap-1.5"
         >
-          <RefreshCw className="w-3.5 h-3.5" />
+          <RefreshCw className="w-4 h-4" />
           <span>Reiniciar Conversa</span>
         </button>
       </div>
 
       {/* Quick Test Scenarios Bar */}
-      <div className="p-4 bg-slate-50 border-b border-slate-200">
-        <span className="text-xs font-semibold text-slate-700 block mb-2">
+      <div className="p-4 sm:p-5 bg-painel border-b border-linha">
+        <span className="text-sm font-semibold text-tinta-2 block mb-2.5">
           Testes Obrigatórios de Estresse (Clique para simular):
         </span>
         <div className="flex flex-wrap gap-2">
@@ -109,7 +109,7 @@ export default function ChatbotSimulator() {
               key={i}
               type="button"
               onClick={() => handleSend(test.text)}
-              className="min-h-9 px-3 py-1.5 text-xs font-medium rounded-lg bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 transition-colors shadow-2xs text-left"
+              className="min-h-10 px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-cartao hover:bg-destaque/10 text-tinta-2 hover:text-destaque border border-linha transition-colors shadow-2xs text-left"
             >
               {test.label}
             </button>
@@ -123,7 +123,7 @@ export default function ChatbotSimulator() {
         role="log"
         aria-live="polite"
         aria-label="Conversa com o Guia Saúde Guamá"
-        className="p-6 h-[400px] overflow-y-auto space-y-4 bg-slate-50/40"
+        className="p-6 h-[420px] overflow-y-auto space-y-4 bg-painel/40"
       >
         {messages.map((m, idx) => (
           <div
@@ -135,8 +135,8 @@ export default function ChatbotSimulator() {
             <div className="flex items-start gap-2.5 max-w-[85%] sm:max-w-[75%]">
               {m.sender === 'bot' && (
                 <div
-                  className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-white font-bold text-xs ${
-                    m.isEmergency ? 'bg-red-600' : 'bg-emerald-700'
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-white font-bold text-xs ${
+                    m.isEmergency ? 'bg-red-600' : 'bg-igarape'
                   }`}
                 >
                   {m.isEmergency ? <AlertOctagon className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
@@ -144,27 +144,27 @@ export default function ChatbotSimulator() {
               )}
 
               <div
-                className={`p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${
+                className={`p-4 rounded-xl text-sm sm:text-[15px] leading-relaxed whitespace-pre-wrap ${
                   m.sender === 'user'
-                    ? 'bg-slate-900 text-white rounded-tr-xs'
+                    ? 'palco bg-fundo text-tinta rounded-tr-xs'
                     : m.isEmergency
-                    ? 'bg-red-50 text-red-950 border border-red-200 rounded-tl-xs font-medium'
-                    : 'bg-white text-slate-800 border border-slate-200 shadow-2xs rounded-tl-xs'
+                    ? 'bg-red-500/10 text-red-800 dark:text-red-200 border border-red-500/30 rounded-tl-xs font-medium'
+                    : 'bg-cartao text-tinta border border-linha shadow-2xs rounded-tl-xs'
                 }`}
               >
                 {m.text}
 
                 {/* Pedagogical Rule Badge if applicable */}
                 {m.isRuleApplied && (
-                  <div className="mt-2.5 pt-2 border-t border-slate-100 text-[11px] font-medium text-emerald-700 flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5" />
+                  <div className="mt-2.5 pt-2 border-t border-linha-suave text-xs font-medium text-destaque flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4" />
                     <span>Engenharia do Bot: {m.isRuleApplied}</span>
                   </div>
                 )}
               </div>
 
               {m.sender === 'user' && (
-                <div className="w-7 h-7 rounded-lg bg-slate-200 flex items-center justify-center shrink-0 text-slate-700 text-xs font-semibold">
+                <div className="w-8 h-8 rounded-lg bg-cartao-2 flex items-center justify-center shrink-0 text-tinta-2 text-xs font-semibold">
                   <User className="w-4 h-4" />
                 </div>
               )}
@@ -174,7 +174,7 @@ export default function ChatbotSimulator() {
       </div>
 
       {/* Input area */}
-      <div className="p-4 bg-white border-t border-slate-200 flex items-center gap-2">
+      <div className="p-4 bg-cartao border-t border-linha flex items-center gap-2">
         <label htmlFor="mensagem-guia" className="sr-only">
           Mensagem para o Guia Saúde Guamá
         </label>
@@ -185,15 +185,15 @@ export default function ChatbotSimulator() {
           onChange={(e) => setInputText(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSend()}
           placeholder="Digite como um morador (ex: 'o posto abre sabado?', 'precisa levar o que?')..."
-          className="flex-1 px-3.5 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-900"
+          className="flex-1 px-3.5 py-2.5 text-sm bg-painel border border-linha rounded-lg focus:outline-none focus:ring-1 focus:ring-destaque text-tinta"
         />
         <button
           type="button"
           onClick={() => handleSend()}
-          className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5"
+          className="px-5 py-2.5 bg-igarape hover:bg-igarape/90 text-white rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5"
         >
           <span>Enviar</span>
-          <Send className="w-3.5 h-3.5" />
+          <Send className="w-4 h-4" />
         </button>
       </div>
     </div>

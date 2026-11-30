@@ -24,7 +24,7 @@ export default function PerguntasFrequentes({ itens }: { itens: Pergunta[] }) {
         return (
           <ItemCascata
             key={faq.q}
-            className={`bg-[#1F1F1F] border rounded-2xl transition-colors duration-300 ${ativa ? 'border-emerald-500/30' : 'border-[#313131] hover:border-slate-600'}`}
+            className={`bg-painel border rounded-2xl transition-colors duration-300 ${ativa ? 'border-destaque/30' : 'border-linha hover:border-linha-forte'}`}
           >
             <h3>
               <button
@@ -33,13 +33,13 @@ export default function PerguntasFrequentes({ itens }: { itens: Pergunta[] }) {
                 aria-expanded={ativa}
                 aria-controls={idPainel}
                 onClick={() => setAberta(ativa ? null : idx)}
-                className="w-full p-6 text-left text-base font-bold text-white flex items-start gap-2 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                className="w-full p-6 text-left text-base font-bold text-tinta flex items-start gap-2 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destaque"
               >
-                <HelpCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
+                <HelpCircle className="w-4 h-4 text-destaque shrink-0 mt-1" />
                 <span className="flex-1">{faq.q}</span>
                 <Plus
                   aria-hidden
-                  className={`w-5 h-5 shrink-0 text-slate-400 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${ativa ? 'rotate-45 text-emerald-400' : ''}`}
+                  className={`w-5 h-5 shrink-0 text-tinta-3 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${ativa ? 'rotate-45 text-destaque' : ''}`}
                 />
               </button>
             </h3>
@@ -55,7 +55,7 @@ export default function PerguntasFrequentes({ itens }: { itens: Pergunta[] }) {
                   transition={{ duration: 0.4, ease: EASE }}
                   className="overflow-hidden"
                 >
-                  <p className="text-sm text-slate-300 leading-relaxed px-6 pb-6 pl-12 [text-wrap:pretty]">{faq.a}</p>
+                  <p className="text-[15px] text-tinta-2 leading-relaxed px-6 pb-6 pl-12 [text-wrap:pretty]">{faq.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

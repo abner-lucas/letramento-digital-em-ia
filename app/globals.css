@@ -1,49 +1,209 @@
 @import "tailwindcss";
 
+/*
+ * Identidade "Rio de tokens".
+ * Paleta da várzea: papel de farinha, breu de rio, tucupi, igarapé, açaí e urucum.
+ * Os tons neutros e o destaque mudam com o tema (.dark) e dentro de painéis
+ * escuros (.palco), que ficam escuros nos dois temas.
+ */
+@custom-variant dark (&:where(.dark, .dark *, .palco, .palco *));
+
+@theme inline {
+  --font-sans: var(--fonte-corpo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--fonte-titulo), var(--fonte-corpo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--fonte-mono), ui-monospace, monospace;
+
+  --color-fundo: var(--c-fundo);
+  --color-painel: var(--c-painel);
+  --color-cartao: var(--c-cartao);
+  --color-cartao-2: var(--c-cartao-2);
+  --color-linha: var(--c-linha);
+  --color-linha-suave: var(--c-linha-suave);
+  --color-linha-forte: var(--c-linha-forte);
+  --color-tinta: var(--c-tinta);
+  --color-tinta-2: var(--c-tinta-2);
+  --color-tinta-3: var(--c-tinta-3);
+  --color-destaque: var(--c-destaque);
+  --color-igarape-texto: var(--c-igarape-texto);
+  --color-acai-texto: var(--c-acai-texto);
+  --color-urucum-texto: var(--c-urucum-texto);
+
+  /* Cores de preenchimento: iguais nos dois temas */
+  --color-tucupi: #f2a71b;
+  --color-tucupi-claro: #f7c25a;
+  --color-sobre-destaque: #1d1812;
+  --color-igarape: #0e6b5b;
+  --color-acai: #7a1f52;
+  --color-urucum: #b3361a;
+  --color-breu: #14120f;
+  --color-farinha: #f3ecdf;
+}
+
+/* Escala de texto um degrau acima do padrão do Tailwind: texto-sm (14px) e texto-xs (12px)
+   ficavam pequenos na leitura em sala; o corpo segue o tamanho do rodapé (15–17px). */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+}
+
+:root {
+  --c-fundo: #f3ecdf;
+  --c-painel: #ebe2d1;
+  --c-cartao: #fbf7ee;
+  --c-cartao-2: #e2d7c2;
+  --c-linha: #d3c5ab;
+  --c-linha-suave: #e2d7c3;
+  --c-linha-forte: #a89a80;
+  --c-tinta: #1d1812;
+  --c-tinta-2: #3f372c;
+  --c-tinta-3: #685e4f;
+  --c-destaque: #8f5300;
+  --c-igarape-texto: #0b5c4e;
+  --c-acai-texto: #7a1f52;
+  --c-urucum-texto: #9c2d13;
+  --grao: 0.05;
+  color-scheme: light;
+}
+
+.dark,
+.palco {
+  --c-fundo: #11100d;
+  --c-painel: #191713;
+  --c-cartao: #211e19;
+  --c-cartao-2: #2c2822;
+  --c-linha: #3a352d;
+  --c-linha-suave: #2a2620;
+  --c-linha-forte: #5a5246;
+  --c-tinta: #f3ecdf;
+  --c-tinta-2: #d8cebb;
+  --c-tinta-3: #a99e8b;
+  --c-destaque: #f4b740;
+  --c-igarape-texto: #5fd3b8;
+  --c-acai-texto: #ef8fc1;
+  --c-urucum-texto: #ff8a65;
+  --grao: 0.07;
+  color-scheme: dark;
+}
+
+/* Palco: painel escuro com grão, nos dois temas */
+.palco {
+  --c-fundo: #14120f;
+}
+.dark .palco {
+  --c-fundo: #1a1814;
+  --c-painel: #211e19;
+  --c-cartao: #28241e;
+}
+
+@layer components {
+  .palco { color: var(--c-tinta); }
+  .grao { isolation: isolate; }
+  .grao:not(.absolute):not(.fixed):not(.sticky) { position: relative; }
+}
+.grao::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--grao);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
 @layer base {
-  :root {
-    --font-sans: var(--font-sans), sans-serif;
-    --font-mono: var(--font-mono), monospace;
+  html {
+    overflow-x: clip;
+    scroll-padding-top: 6rem;
+    background-color: var(--c-fundo);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #181818;
-    color: #f1f5f9;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    background-color: var(--c-fundo);
+    color: var(--c-tinta);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     text-wrap: balance;
+    letter-spacing: -0.015em;
   }
 
   p, li, dd {
     text-wrap: pretty;
   }
+
+  ::selection {
+    background: color-mix(in oklab, #f2a71b 40%, transparent);
+    color: var(--c-tinta);
+  }
 }
 
-/* Custom easing curve from landing-page-design skill */
+/* Curva de movimento do site */
 .ease-fluid {
-  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Barra de rolagem no tom da página */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--c-fundo); }
+::-webkit-scrollbar-thumb { background: var(--c-linha); border-radius: 999px; border: 2px solid var(--c-fundo); }
+::-webkit-scrollbar-thumb:hover { background: var(--c-linha-forte); }
+
+/* Faixa infinita de termos */
+@keyframes correnteza { to { transform: translateX(-50%); } }
+.correnteza { animation: correnteza 38s linear infinite; }
+.faixa:hover .correnteza,
+.faixa:focus-within .correnteza { animation-play-state: paused; }
+
+/* Curvas de nível que derivam devagar no fundo */
+@keyframes deriva { 50% { transform: translate3d(-1.5%, 1%, 0) scale(1.02); } }
+.deriva { animation: deriva 26s ease-in-out infinite; }
+
+/* Cursor de digitação das etiquetas */
+@keyframes pisca { 50% { opacity: 0; } }
+.pisca { animation: pisca 1.1s steps(1) infinite; }
+
+/* Cortina de abertura: só na primeira visita da sessão */
+.cortina {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #14120f;
+  color: #f3ecdf;
+  animation: cortina-sai 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.35s forwards;
 }
-::-webkit-scrollbar-track {
-  background: #181818;
+.cortina .ficha {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: ficha-entra 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-::-webkit-scrollbar-thumb {
-  background: #313131;
-  border-radius: 4px;
+.cortina .ficha.corte {
+  animation: ficha-entra 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards, corte 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #4a4a4a;
+html[data-visitado] .cortina { display: none; }
+@keyframes cortina-sai { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+@keyframes ficha-entra { to { opacity: 1; transform: none; } }
+@keyframes corte { to { margin-inline: 0.35rem; } }
+
+/* Transição circular do tema */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-/* Respeita "reduzir movimento" do sistema também nas transições em CSS */
+/* Respeita "reduzir movimento" do sistema também nas animações em CSS */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -51,13 +211,15 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .cortina { display: none; }
 }
 
-/* Âncoras não ficam escondidas atrás do cabeçalho flutuante */
-html { scroll-padding-top: 6rem; }
-
-:focus-visible { outline: 2px solid #34d399; outline-offset: 3px; }
+:focus-visible {
+  outline: 2px solid var(--c-destaque);
+  outline-offset: 3px;
+}
 
 @media print {
-  html, body { background: #fff !important; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .cortina, .grao::after { display: none !important; }
 }

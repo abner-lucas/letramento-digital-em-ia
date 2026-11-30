@@ -13,6 +13,8 @@ import BiasHunter from '@/components/BiasHunter';
 import ChatbotSimulator from '@/components/ChatbotSimulator';
 import DecisionTreeViewer from '@/components/DecisionTreeViewer';
 import { COURSE_MODULES, CourseModule } from '@/data/courseData';
+import { CurvasDeNivel, Palavras } from '@/components/rio/Rio';
+import { COR_MODULO } from '@/components/rio/cores';
 import { 
   ArrowLeft, 
   ArrowRight, 
@@ -63,90 +65,82 @@ export default async function ModulePage({ params }: Props) {
     notFound();
   }
 
+  const cor = COR_MODULO[currentModule.id];
   const prevModule = COURSE_MODULES.find((m) => m.id === moduleId - 1);
   const nextModule = COURSE_MODULES.find((m) => m.id === moduleId + 1);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-fundo">
       <Navbar />
 
       <main id="conteudo-principal" className="flex-1 flex flex-col">
-      {/* Module Hero Banner */}
-      <section className={`bg-gradient-to-r ${currentModule.color.primary} text-white pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800`}>
-        <div className="max-w-6xl mx-auto">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-medium text-white/80 mb-4">
-            <Link href="/" className="hover:text-white transition-colors">
-              Página Inicial
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span>Módulos</span>
-            <span aria-hidden="true">/</span>
-            <span className="text-white font-semibold">Módulo {currentModule.id}</span>
-          </div>
+      {/* Topo do módulo: painel escuro com a cor da várzea do módulo */}
+      <section className="px-2 pt-20 sm:px-3 sm:pt-24">
+        <div className="palco grao relative overflow-hidden rounded-[2.25rem] bg-fundo px-5 pb-10 pt-10 sm:px-10 sm:pt-14">
+          <CurvasDeNivel className={`absolute inset-0 h-full w-full opacity-60 ${cor.texto}`} />
+          <span aria-hidden className={`pointer-events-none absolute -right-6 -top-10 font-display text-[11rem] font-extrabold leading-none tracking-tighter opacity-20 sm:text-[16rem] ${cor.texto}`}>
+            0{currentModule.id}
+          </span>
+          <div className="relative mx-auto max-w-6xl">
+            <nav aria-label="Trilha" className="flex flex-wrap items-center gap-2 font-mono text-xs text-tinta-3">
+              <Link href="/" className="hover:text-tinta">início</Link>
+              <span aria-hidden>/</span>
+              <Link href="/#modulos" className="hover:text-tinta">módulos</Link>
+              <span aria-hidden>/</span>
+              <span aria-current="page" className="text-tinta">módulo {currentModule.id}</span>
+            </nav>
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-3xl">
-              <span className="text-xs uppercase tracking-widest font-bold text-white/90 bg-black/20 px-3 py-1 rounded-md">
-                {currentModule.badge}
-              </span>
-              <h1 className="text-2xl sm:text-4xl font-extrabold font-display text-white mt-3 [text-wrap:balance]">
-                {currentModule.title}: {currentModule.subtitle}
-              </h1>
-              <p className="mt-3 text-sm sm:text-base text-white/90 leading-relaxed max-w-2xl">
-                {currentModule.shortDescription}
-              </p>
+            <div className="mt-8 grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+              <div>
+                <span className={`inline-flex rounded-lg px-3 py-1 font-mono text-xs font-bold ${cor.preenche} ${cor.sobre}`}>
+                  {cor.nome} · {currentModule.badge}
+                </span>
+                <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-tinta sm:text-6xl">
+                  <Palavras texto={currentModule.subtitle} />
+                </h1>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-tinta-2 sm:text-lg">{currentModule.shortDescription}</p>
+              </div>
+
+              <div className="rounded-3xl border border-linha bg-painel/80 p-5 backdrop-blur">
+                <dl className="grid grid-cols-3 gap-3 text-center">
+                  <div><dt className="text-xs text-tinta-3">carga</dt><dd className="font-display text-2xl font-extrabold text-tinta">{currentModule.hours}h</dd></div>
+                  <div><dt className="text-xs text-tinta-3">seções</dt><dd className="font-display text-2xl font-extrabold text-tinta">{currentModule.sections.length}</dd></div>
+                  <div><dt className="text-xs text-tinta-3">quiz</dt><dd className="font-display text-2xl font-extrabold text-tinta">1</dd></div>
+                </dl>
+                <div className="mt-4 grid gap-2">
+                  <Link
+                    href={`/apostila/${currentModule.id}`}
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-tucupi px-4 text-sm font-bold text-sobre-destaque transition-transform duration-300 ease-fluid active:scale-[0.97]"
+                  >
+                    <FileText className="h-4 w-4" />
+                    Apostila (ler na tela / imprimir)
+                  </Link>
+                  <a
+                    href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/apostilas/${PDFS[currentModule.id]}`}
+                    download
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-linha-forte px-4 text-sm font-bold text-tinta transition-colors hover:bg-cartao"
+                  >
+                    <Download className="h-4 w-4" />
+                    {currentModule.id === 2 ? 'PDF oficial (complemento)' : 'Baixar PDF oficial'}
+                  </a>
+                </div>
+              </div>
             </div>
 
-            <div className="bg-black/25 backdrop-blur-xs p-5 rounded-xl border border-white/10 shrink-0 text-xs space-y-2">
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-emerald-300" />
-                <span>Carga Horária: <strong>{currentModule.hours} horas</strong></span>
-              </div>
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-emerald-300" />
-                <span>Capítulos: <strong>{currentModule.sections.length} seções</strong></span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-300" />
-                <span>Avaliação: <strong>Quiz formativo incluído</strong></span>
-              </div>
-              <div className="pt-2">
+            <nav aria-label="Módulos do curso" className="mt-10 flex flex-wrap gap-2 border-t border-linha pt-6">
+              {COURSE_MODULES.map((m) => (
                 <Link
-                  href={`/apostila/${currentModule.id}`}
-                  className="w-full py-2 px-3 text-xs font-semibold rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                  key={m.id}
+                  href={`/modulo/${m.id}`}
+                  aria-current={m.id === currentModule.id ? 'page' : undefined}
+                  className={`rounded-full px-4 py-2 font-mono text-xs font-bold transition-colors ${
+                    m.id === currentModule.id ? `${COR_MODULO[m.id].preenche} ${COR_MODULO[m.id].sobre}` : 'border border-linha text-tinta-2 hover:bg-cartao'
+                  }`}
                 >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Apostila (ler na tela / imprimir)</span>
+                  módulo {m.id}
                 </Link>
-                <a
-                  href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/apostilas/${PDFS[currentModule.id]}`}
-                  download
-                  className="mt-2 w-full min-h-9 py-2 px-3 text-xs font-semibold rounded-lg bg-black/30 hover:bg-black/45 text-white border border-white/15 transition-colors flex items-center justify-center gap-1.5"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>{currentModule.id === 2 ? 'PDF oficial (complemento)' : 'Baixar PDF oficial'}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Module Switcher Bar */}
-          <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap gap-2">
-            <span className="text-xs text-white/70 py-1.5 mr-1 font-medium">Navegar pelos Módulos:</span>
-            {COURSE_MODULES.map((m) => (
-              <Link
-                key={m.id}
-                href={`/modulo/${m.id}`}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                  m.id === currentModule.id
-                    ? 'bg-white text-slate-950 shadow-xs'
-                    : 'bg-black/20 hover:bg-black/35 text-white'
-                }`}
-              >
-                Módulo {m.id}
-              </Link>
-            ))}
+              ))}
+            </nav>
           </div>
         </div>
       </section>
@@ -164,27 +158,27 @@ export default async function ModulePage({ params }: Props) {
                 como="article"
                 key={section.id}
                 id={section.id}
-                className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs scroll-mt-24 space-y-6"
+                className="bg-cartao rounded-2xl p-6 sm:p-8 border border-linha shadow-xs scroll-mt-24 space-y-6"
               >
                 {/* Section Header */}
                 <div>
                   {section.tag && (
-                    <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-bold text-destaque uppercase tracking-wider block mb-1.5">
                       {section.tag}
                     </span>
                   )}
-                  <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900">
+                  <h2 className="text-2xl sm:text-3xl font-bold font-display text-tinta">
                     {section.title}
                   </h2>
                   {section.subtitle && (
-                    <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    <p className="text-sm sm:text-base text-tinta-3 mt-1">
                       {section.subtitle}
                     </p>
                   )}
                 </div>
 
                 {/* Section Paragraphs */}
-                <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
+                <div className="space-y-4 text-[15px] sm:text-base text-tinta-2 leading-relaxed">
                   {section.content.map((p, pIdx) => (
                     <p key={pIdx}>{p}</p>
                   ))}
@@ -192,12 +186,12 @@ export default async function ModulePage({ params }: Props) {
 
                 {/* Pedagogical Analogy Box (Signature feature from the slides) */}
                 {section.analogy && (
-                  <div className="p-4 sm:p-5 bg-emerald-50/80 rounded-xl border border-emerald-200 text-xs sm:text-sm">
-                    <div className="flex items-center gap-2 font-bold text-emerald-950 mb-1.5">
-                      <Lightbulb className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <div className="p-5 bg-destaque/10 rounded-xl border border-destaque/25 text-sm sm:text-[15px]">
+                    <div className="flex items-center gap-2 font-bold text-tinta mb-1.5">
+                      <Lightbulb className="w-4 h-4 text-destaque shrink-0" />
                       <span>{section.analogy.title}</span>
                     </div>
-                    <p className="text-emerald-900 leading-relaxed">
+                    <p className="text-tinta-2 leading-relaxed">
                       {section.analogy.description}
                     </p>
                   </div>
@@ -205,7 +199,7 @@ export default async function ModulePage({ params }: Props) {
 
                 {/* Highlight Callout */}
                 {section.highlight && (
-                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-900 leading-relaxed">
+                  <div className="p-4 sm:p-5 bg-painel rounded-xl border border-linha text-sm sm:text-[15px] font-medium text-tinta leading-relaxed">
                     {section.highlight}
                   </div>
                 )}
@@ -213,40 +207,40 @@ export default async function ModulePage({ params }: Props) {
                 {/* Comparison or Code / Prompt Box */}
                 {section.codeOrPrompt && (
                   <div className="space-y-3">
-                    <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                    <h4 className="text-xs sm:text-sm font-bold text-tinta uppercase tracking-wide">
                       {section.codeOrPrompt.title}
                     </h4>
 
                     {section.codeOrPrompt.badExample && (
-                      <div className="p-3.5 bg-red-50/70 border border-red-200 rounded-lg text-xs">
-                        <span className="font-bold text-red-900 block mb-1">
+                      <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-sm">
+                        <span className="font-bold text-red-800 dark:text-red-200 block mb-1">
                           ✕ Antes do Refino (Comando Fraco / Alucinação Provável):
                         </span>
-                        <p className="text-red-950 font-mono whitespace-pre-wrap leading-relaxed">
+                        <p className="text-red-800 dark:text-red-200 font-mono whitespace-pre-wrap leading-relaxed">
                           {section.codeOrPrompt.badExample}
                         </p>
                       </div>
                     )}
 
                     {section.codeOrPrompt.goodExample && (
-                      <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-lg text-xs">
-                        <span className="font-bold text-emerald-900 block mb-1">
+                      <div className="p-4 bg-destaque/10 border border-destaque/25 rounded-lg text-sm">
+                        <span className="font-bold text-destaque block mb-1">
                           ✓ Depois do Refino (Comando Blindado):
                         </span>
-                        <p className="text-emerald-950 font-mono whitespace-pre-wrap leading-relaxed">
+                        <p className="text-tinta font-mono whitespace-pre-wrap leading-relaxed">
                           {section.codeOrPrompt.goodExample}
                         </p>
                       </div>
                     )}
 
                     {section.codeOrPrompt.raw && (
-                      <div className="p-4 bg-slate-900 text-slate-100 rounded-lg border border-slate-800 text-xs font-mono whitespace-pre-wrap leading-relaxed">
+                      <div className="p-4 palco grao bg-fundo text-tinta rounded-lg border border-linha text-sm font-mono whitespace-pre-wrap leading-relaxed">
                         {section.codeOrPrompt.raw}
                       </div>
                     )}
 
                     {section.codeOrPrompt.explanation && (
-                      <p className="text-xs text-slate-500 italic">
+                      <p className="text-sm text-tinta-3 italic">
                         {section.codeOrPrompt.explanation}
                       </p>
                     )}
@@ -256,24 +250,24 @@ export default async function ModulePage({ params }: Props) {
                 {/* Data Table */}
                 {section.table && (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-slate-200 rounded-lg overflow-hidden">
-                      <thead className="bg-slate-100 text-slate-900 font-semibold uppercase text-[11px] border-b border-slate-200">
+                    <table className="w-full text-left text-sm border border-linha rounded-lg overflow-hidden">
+                      <thead className="bg-cartao-2 text-tinta font-semibold uppercase text-xs border-b border-linha">
                         <tr>
                           {section.table.headers.map((h, hIdx) => (
-                            <th key={hIdx} className="py-2.5 px-3.5">
+                            <th key={hIdx} className="py-3 px-4">
                               {h}
                             </th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-linha-suave">
                         {section.table.rows.map((row, rIdx) => (
-                          <tr key={rIdx} className="hover:bg-slate-50/70">
+                          <tr key={rIdx} className="hover:bg-painel/70">
                             {row.map((cell, cIdx) => (
                               <td
                                 key={cIdx}
-                                className={`py-2.5 px-3.5 ${
-                                  cIdx === 0 ? 'font-semibold text-slate-900 whitespace-nowrap' : 'text-slate-600'
+                                className={`py-3 px-4 leading-relaxed ${
+                                  cIdx === 0 ? 'font-semibold text-tinta whitespace-nowrap' : 'text-tinta-2'
                                 }`}
                               >
                                 {cell}
@@ -288,15 +282,15 @@ export default async function ModulePage({ params }: Props) {
 
                 {/* Tips bullet list */}
                 {section.tips && (
-                  <div className="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
-                    <span className="text-xs font-bold text-slate-900 block">
+                  <div className="p-4 sm:p-5 bg-painel rounded-lg border border-linha space-y-2.5">
+                    <span className="text-sm font-bold text-tinta block">
                       Diretrizes Práticas:
                     </span>
-                    <ul className="space-y-1.5 text-xs text-slate-700">
+                    <ul className="space-y-2 text-sm sm:text-[15px] text-tinta-2">
                       {section.tips.map((tip, tIdx) => (
-                        <li key={tIdx} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                          <span>{tip}</span>
+                        <li key={tIdx} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-destaque shrink-0 mt-0.5" />
+                          <span className="leading-relaxed">{tip}</span>
                         </li>
                       ))}
                     </ul>
@@ -307,8 +301,8 @@ export default async function ModulePage({ params }: Props) {
 
             {/* Embedded Specialized Interactive Tool by Module */}
             <div className="pt-4">
-              <h3 className="text-lg font-bold font-display text-slate-900 mb-4 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-emerald-600" />
+              <h3 className="text-xl sm:text-2xl font-bold font-display text-tinta mb-4 flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-destaque" />
                 <span>Ferramenta Interativa Prática do Módulo {currentModule.id}</span>
               </h3>
 
@@ -337,23 +331,23 @@ export default async function ModulePage({ params }: Props) {
             </div>
 
             {/* Official Glossary */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
+            <div className="bg-cartao rounded-2xl p-6 sm:p-8 border border-linha shadow-xs space-y-5">
               <div>
-                <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-semibold text-destaque uppercase tracking-wider block mb-1">
                   Vocabulário Técnico
                 </span>
-                <h3 className="text-lg sm:text-xl font-bold font-display text-slate-900">
+                <h3 className="text-xl sm:text-2xl font-bold font-display text-tinta">
                   Glossário Rápido do Módulo {currentModule.id}
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {currentModule.glossary.map((item, gIdx) => (
-                  <div key={gIdx} className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
-                    <dt className="text-xs font-bold text-slate-900 mb-1">
+                  <div key={gIdx} className="p-4 bg-painel rounded-xl border border-linha">
+                    <dt className="text-sm sm:text-base font-bold text-tinta mb-1">
                       {item.term}
                     </dt>
-                    <dd className="text-xs text-slate-600 leading-relaxed">
+                    <dd className="text-sm text-tinta-2 leading-relaxed">
                       {item.definition}
                     </dd>
                   </div>
@@ -362,17 +356,17 @@ export default async function ModulePage({ params }: Props) {
             </div>
 
             {/* Homework Mission */}
-            <div className="bg-gradient-to-br from-slate-900 to-emerald-950 text-white rounded-2xl p-6 sm:p-8 border border-slate-800 space-y-4">
+            <div className="palco grao bg-fundo text-tinta rounded-2xl p-6 sm:p-8 border border-linha space-y-5">
               <div>
-                <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-semibold text-destaque uppercase tracking-wider block mb-1">
                   Atividade de Fixação
                 </span>
-                <h3 className="text-lg sm:text-xl font-bold font-display text-white">
+                <h3 className="text-xl sm:text-2xl font-bold font-display text-tinta">
                   {currentModule.practicalMission.title}
                 </h3>
               </div>
 
-              <ol className="space-y-2 text-xs sm:text-sm text-slate-200 pl-4 list-decimal">
+              <ol className="space-y-2.5 text-[15px] sm:text-base text-tinta-2 pl-5 list-decimal">
                 {currentModule.practicalMission.steps.map((step, sIdx) => (
                   <li key={sIdx} className="leading-relaxed">
                     {step}
@@ -380,17 +374,17 @@ export default async function ModulePage({ params }: Props) {
                 ))}
               </ol>
 
-              <blockquote className="pt-4 border-t border-white/10 text-xs sm:text-sm italic text-emerald-200">
+              <blockquote className="pt-4 border-t border-linha text-[15px] sm:text-base italic text-destaque">
                 &ldquo;{currentModule.practicalMission.quote}&rdquo;
               </blockquote>
             </div>
 
             {/* Bottom Module Pagination */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-linha">
               {prevModule ? (
                 <Link
                   href={`/modulo/${prevModule.id}`}
-                  className="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
+                  className="px-5 py-3 rounded-xl border border-linha-forte text-tinta hover:bg-cartao-2 text-sm sm:text-[15px] font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Módulo {prevModule.id}: {prevModule.subtitle}</span>
@@ -402,7 +396,7 @@ export default async function ModulePage({ params }: Props) {
               {nextModule ? (
                 <Link
                   href={`/modulo/${nextModule.id}`}
-                  className="px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
+                  className="px-6 py-3 rounded-xl bg-igarape hover:bg-igarape/90 text-white text-sm sm:text-[15px] font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
                 >
                   <span>Avançar para o Módulo {nextModule.id}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -410,10 +404,10 @@ export default async function ModulePage({ params }: Props) {
               ) : (
                 <Link
                   href="/"
-                  className="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
+                  className="px-6 py-3 rounded-xl palco bg-fundo hover:bg-painel text-tinta text-sm sm:text-[15px] font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
                 >
                   <span>Concluir Curso & Voltar ao Início</span>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <CheckCircle2 className="w-4 h-4 text-destaque" />
                 </Link>
               )}
             </div>
@@ -423,30 +417,30 @@ export default async function ModulePage({ params }: Props) {
           {/* Sticky Sidebar Navigation (Right Column) */}
           <aside className="lg:col-span-4 sticky top-24 space-y-6">
             {/* Table of contents card */}
-            <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-2xs space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <Compass className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="bg-cartao rounded-xl p-5 border border-linha shadow-2xs space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-linha-suave">
+                <span className="text-xs font-bold text-tinta uppercase tracking-wider flex items-center gap-1.5">
+                  <Compass className="w-4 h-4 text-destaque" />
                   <span>Nesta Aula</span>
                 </span>
-                <span className="text-[11px] font-mono text-slate-500">
+                <span className="text-xs font-mono text-tinta-3">
                   {currentModule.sections.length} Tópicos
                 </span>
               </div>
 
               <SumarioModulo secoes={currentModule.sections.map(({ id, title }) => ({ id, title }))} />
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <div className="pt-3 border-t border-linha-suave flex items-center justify-between text-sm text-tinta-3">
                 <span>Belém · 2026</span>
-                <Link href="/" className="text-emerald-700 hover:underline font-medium">
+                <Link href="/" className="text-destaque hover:underline font-semibold">
                   Voltar ao Início
                 </Link>
               </div>
             </div>
 
             {/* Author note */}
-            <div className="bg-emerald-50/60 rounded-xl p-4 border border-emerald-100 text-xs text-slate-700 space-y-2">
-              <span className="font-bold text-emerald-950 block">
+            <div className="bg-destaque/10 rounded-xl p-5 border border-destaque/25 text-sm text-tinta-2 space-y-2">
+              <span className="text-[15px] font-bold text-tinta block">
                 Autor e tutor do curso
               </span>
               <p className="leading-relaxed">
