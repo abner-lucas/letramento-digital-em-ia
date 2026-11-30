@@ -75,15 +75,15 @@ input[type=range]{width:100%;accent-color:var(--vermelho);cursor:pointer}
 .quadro{position:absolute;inset:0;touch-action:none;cursor:grab;background:var(--papel)}
 .quadro.arrastando{cursor:grabbing}
 .quadro svg{width:100%;height:100%;display:block;overflow:visible}
-.d-txt{fill:var(--tinta);font:17px var(--f-corpo)}
-.d-mini{fill:var(--tinta-2);font:12.5px var(--f-corpo)}
-.d-num{fill:var(--tinta-2);font:500 12px var(--f-mono)}
-.d-tit{fill:var(--tinta-2);font:700 28px var(--f-tit)}
-.d-rot{font:700 17px var(--f-tit)}
+.d-txt{fill:var(--tinta);font:20px var(--f-corpo)}
+.d-mini{fill:var(--tinta-2);font:15px var(--f-corpo)}
+.d-num{fill:var(--tinta-2);font:500 14px var(--f-mono)}
+.d-tit{fill:var(--tinta-2);font:700 34px var(--f-tit)}
+.d-rot{font:700 20px var(--f-tit)}
 .d-res{fill:none;stroke:var(--tinta-2);stroke-opacity:.45;stroke-width:1.5}
 .d-cartao{fill:var(--bloco);stroke:var(--linha);stroke-width:1.5}
 .d-vet{fill:var(--papel-2);stroke:var(--tinta-2);stroke-opacity:.5}
-.d-letra{fill:#fff;font:700 13px var(--f-corpo);pointer-events:none}
+.d-letra{fill:#fff;font:700 14px var(--f-corpo);pointer-events:none}
 :root[data-theme="dark"] .d-letra{fill:#11100d}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .d-letra{fill:#11100d}}
 .d-cab,.d-lupa{cursor:pointer}
@@ -106,11 +106,23 @@ input[type=range]{width:100%;accent-color:var(--vermelho);cursor:pointer}
 #diagrama [data-t]{cursor:pointer}
 .d-prob.escolhida text{fill:var(--at);font-weight:700}
 .d-prob.escolhida rect{fill:var(--at)}
+/* termos explicados ao passar o mouse */
+[data-dica]{cursor:help}
+.d-dica{text-decoration:underline dotted;text-underline-offset:5px}
+.dica-flut{position:fixed;z-index:50;max-width:300px;padding:10px 13px;border-radius:12px;background:var(--tinta);color:var(--papel);font-size:.9rem;line-height:1.45;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s var(--ease);box-shadow:0 6px 18px #0004}
+.dica-flut.on{opacity:1;transform:none}
+.dica-flut b{display:block;font-family:var(--f-tit);margin-bottom:2px}
 
 .q-painel{position:absolute;z-index:4;background:var(--bloco);border:1.5px solid var(--tinta);border-radius:16px;box-shadow:0 4px 0 var(--sombra)}
 .q-topo{top:70px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 12px;width:max-content;max-width:calc(100% - 32px);flex-wrap:wrap;justify-content:center}
-.q-topo select{min-height:40px;border:1.5px solid var(--linha);border-radius:10px;background:var(--papel);padding:0 8px;font-weight:700;max-width:150px}
-.q-frase{font-family:var(--f-tit);font-weight:500;font-size:1.05rem;padding:6px 12px;border-radius:10px;background:var(--papel);min-height:40px;display:flex;align-items:center;max-width:460px;flex-wrap:wrap;gap:0 .3em}
+.q-entrada{display:grid;gap:3px;width:min(360px,100%)}
+.q-entrada .rot{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:700}
+.q-entrada output{font:500 .75rem var(--f-mono);color:var(--tinta-2)}
+.q-entrada output.cheio{color:var(--vermelho)}
+.q-entrada input{min-height:42px;border:1.5px solid var(--tinta);border-radius:10px;background:var(--papel);padding:0 12px;font-family:var(--f-tit);font-weight:500;font-size:1.05rem}
+.q-frase{font-family:var(--f-tit);font-weight:500;font-size:1.1rem;padding:6px 12px;border-radius:10px;background:var(--papel);min-height:40px;display:flex;align-items:center;flex-basis:100%;order:10;flex-wrap:wrap;gap:0 .3em}
+.q-frase .rot-res{font:600 .75rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-2);margin-right:.4em}
+.q-frase .base{color:var(--tinta-2)}
 .q-frase .ger{color:var(--at);font-weight:700}
 .q-topo .btn-ic{width:40px;height:40px}
 .q-ctrl{display:grid;gap:0;font-size:.82rem;min-width:120px}
@@ -143,7 +155,8 @@ input[type=range]{width:100%;accent-color:var(--vermelho);cursor:pointer}
 @media (max-width:860px){
   .marca em,.link-ap{display:none}
   .q-topo{top:62px;gap:6px;padding:6px 8px}
-  .q-frase{font-size:.9rem;max-width:100%;order:5;flex-basis:100%}
+  .q-frase{font-size:.95rem}
+  .q-entrada{width:100%}
   .q-ctrl{min-width:100px}
   .q-guia{left:8px;right:8px;bottom:8px;width:auto;padding:10px 12px 8px}
   .q-guia h3{font-size:1.05rem}
@@ -175,16 +188,18 @@ input[type=range]{width:100%;accent-color:var(--vermelho);cursor:pointer}
   </div>
 
   <div class="q-painel q-topo">
-    <label class="sr" for="qEx">Frase de exemplo</label>
-    <select id="qEx"></select>
+    <div class="q-entrada">
+      <div class="rot"><label for="qEntrada">Escreva o começo de uma frase</label><output id="qLimite" for="qEntrada">0/60</output></div>
+      <input id="qEntrada" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: O céu hoje está muito">
+    </div>
     <div class="q-frase" id="qFrase" aria-live="polite"></div>
     <button class="btn" id="qGerar" type="button">Gerar</button>
     <button class="btn-ic" id="qReset" type="button" aria-label="Recomeçar a frase" title="Recomeçar a frase">↺</button>
-    <div class="q-ctrl" id="qCtrlT"><label for="qT">Temperatura <output id="qTo">0,80</output></label><input type="range" id="qT" min="0.1" max="2" step="0.05" value="0.8"></div>
-    <div class="q-ctrl" id="qCtrlK"><label for="qK">Amostragem top‑k <output id="qKo">5</output></label><input type="range" id="qK" min="1" max="8" step="1" value="5"></div>
+    <div class="q-ctrl" id="qCtrlT"><label for="qT" data-dica="Temperatura|Controla o quanto a IA arrisca. Baixa: escolhe quase sempre a palavra favorita. Alta: as chances se espalham e surgem escolhas inesperadas.">Temperatura <output id="qTo">0,80</output></label><input type="range" id="qT" min="0.1" max="2" step="0.05" value="0.8"></div>
+    <div class="q-ctrl" id="qCtrlK"><label for="qK" data-dica="Palavras no sorteio|Quantas das palavras mais prováveis entram no sorteio (no jargão técnico, “top‑k”). As outras ficam com 0% de chance.">Palavras no sorteio <output id="qKo">5</output></label><input type="range" id="qK" min="1" max="8" step="1" value="5"></div>
   </div>
 
-  <p class="q-dica">Passe o mouse sobre uma palavra para seguir o caminho dela · clique em + para abrir os detalhes · arraste e use a roda do mouse para explorar</p>
+  <p class="q-dica">Passe o mouse sobre um termo sublinhado para ver o que ele significa · clique em + para abrir os detalhes · arraste e use a roda do mouse para aproximar ou afastar</p>
   <p class="q-credito">Inspirado no <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener">Transformer Explainer</a> (Polo Club, Georgia Tech). Valores ilustrativos.</p>
 
   <aside class="q-painel q-guia" id="qGuia" aria-label="Tour guiado" tabindex="-1">
@@ -198,6 +213,7 @@ input[type=range]{width:100%;accent-color:var(--vermelho);cursor:pointer}
     </div>
   </aside>
 </main>
+<div class="dica-flut" id="dicaFlut" role="tooltip"></div>
 
 <script>
 (() => {
@@ -252,20 +268,50 @@ function tokenizar(texto) {
 const NS = 'http://www.w3.org/2000/svg';
 const MQ = { base: '', gerados: [], T: 0.8, k: 5, cabeca: 1, cam: { x: 0, y: 0, s: 1 }, etapa: 0, R: {}, exp: null, ocupado: false, escolhida: null };
 const ETAPAS = [
-  { r: 'geral', tit: 'O que é um Transformer?', txt: 'É a arquitetura por trás das IAs que conversam, como o ChatGPT e o Gemini. Aqui usamos o GPT‑2 (versão pequena): mais simples que os modelos atuais, mas com as mesmas ideias. Avance com › ou com as setas do teclado.' },
-  { r: 'emb', exp: 'emb', tit: 'Tokenização', txt: 'O texto é cortado em tokens. Cada token tem um número de identificação (id) no dicionário do modelo, que tem 50.257 pedaços.' },
-  { r: 'emb', exp: 'emb', tit: 'Embedding + posição', txt: 'O id busca uma lista de 768 números que representa o sentido do token. A ela somamos a codificação de posição, que diz em que lugar da frase ele está.' },
-  { r: 'qkv', tit: 'Consulta, Chave e Valor', txt: 'Cada token gera três versões de si: Consulta (Q: o que procuro?), Chave (K: o que ofereço?) e Valor (V: o que repasso). Siga as linhas verdes, vermelhas e amarelas.' },
-  { r: 'atencao', exp: 'atencao', tit: 'Como a atenção é calculada', txt: 'Cada Consulta é comparada com cada Chave (Q × Kᵀ). O resultado é reduzido (÷ √64), o futuro é bloqueado pela máscara e o softmax transforma cada linha em porcentagens.' },
-  { r: 'atencao', tit: 'O mapa de atenção', txt: 'Bolinha mais forte, mais atenção. Passe o mouse para ler os valores. Troque a cabeça (‹ ›) no canto do cartão: cada uma das 12 cabeças repara em algo diferente.' },
-  { r: 'saida', tit: 'Valor e saída', txt: 'As porcentagens de atenção misturam os Valores. As 12 cabeças trabalham ao mesmo tempo e seus resultados são juntados na Saída.' },
-  { r: 'mlp', tit: 'MLP', txt: 'Cada token passa sozinho por uma rede que abre a informação (768 → 3.072) e resume de volta (→ 768). As linhas “Residual” levam uma cópia do que já se sabia.' },
-  { r: 'blocos', tit: 'Mais 11 blocos idênticos', txt: 'Atenção + MLP formam um bloco Transformer. O GPT‑2 empilha 12 blocos iguais, e o texto atravessa todos, cada vez mais refinado.' },
-  { r: 'prob', exp: 'prob', tit: 'De notas a chances', txt: 'O último token gera uma nota (logit) para cada palavra possível. O softmax converte essas notas em probabilidades que somam 100%.' },
-  { r: 'prob', exp: 'prob', brilho: '#qCtrlT', tit: 'Temperatura', txt: 'Antes do softmax, as notas são divididas pela temperatura. Abaixo de 1, a favorita domina; acima de 1, as chances se espalham. Mexa no controle lá em cima.' },
-  { r: 'prob', exp: 'prob', brilho: '#qCtrlK', tit: 'Amostragem top‑k', txt: 'Só as k palavras mais prováveis entram no sorteio; as demais ficam com 0%. Ajuste o top‑k e observe a última coluna.' },
-  { r: 'geral', brilho: '#qGerar', tit: 'Agora é com você', txt: 'Clique em Gerar: o sinal percorre o modelo, uma palavra é sorteada e entra na frase. Repita para ver o texto crescer, palavra por palavra.' },
+  { r: 'geral', tit: 'Uma IA por dentro', txt: 'Este é o mapa de um modelo de linguagem de verdade, o GPT‑2 (um “avô” do ChatGPT). O texto entra pela esquerda e sai, à direita, como chances para a próxima palavra. Passe o mouse sobre os termos sublinhados para ver o que significam. Avance com ›.' },
+  { r: 'emb', exp: 'emb', tit: 'Pedaços do texto', txt: 'Primeiro, a frase é cortada em pedaços chamados tokens: palavras curtas ou partes de palavras. Cada pedaço tem um número fixo num dicionário com 50.257 pedaços.' },
+  { r: 'emb', exp: 'emb', tit: 'Palavras viram números', txt: 'Cada pedaço vira uma lista de 768 números que guarda o seu sentido (isso se chama embedding). A essa lista somamos a marca do lugar da palavra na frase, porque a ordem muda o sentido.' },
+  { r: 'qkv', tit: 'Três papéis para cada palavra', txt: 'Cada palavra cria três versões de si: uma Consulta (Q: “o que eu procuro?”), uma Chave (K: “o que eu ofereço?”) e um Valor (V: “o que eu repasso”). Siga as linhas verdes, vermelhas e amarelas.' },
+  { r: 'atencao', exp: 'atencao', tit: 'Como a atenção é calculada', txt: 'A consulta de cada palavra é comparada com a chave das outras. Os resultados são reduzidos, as palavras que ainda não vieram ficam escondidas e cada linha vira porcentagens que somam 100%.' },
+  { r: 'atencao', tit: 'O mapa de atenção', txt: 'Cada bolinha mostra quanto uma palavra presta atenção em outra: quanto mais forte, mais atenção. Passe o mouse para ver os valores. Nas setas ‹ › do cartão, troque a “cabeça”: são 12 olhares diferentes funcionando ao mesmo tempo.' },
+  { r: 'saida', tit: 'Juntando o que foi visto', txt: 'As porcentagens de atenção decidem quanto de cada Valor é aproveitado. O resultado das 12 cabeças é reunido na Saída.' },
+  { r: 'mlp', tit: 'Cada palavra “pensa” sozinha', txt: 'Depois da conversa, cada palavra passa por uma pequena rede de neurônios artificiais (chamada MLP), que abre a informação em 3.072 detalhes e resume de volta em 768. O “atalho” leva uma cópia do que já se sabia, para nada se perder.' },
+  { r: 'blocos', tit: 'Mais 11 rodadas', txt: 'Conversar (atenção) e pensar (processamento) formam um bloco. O GPT‑2 repete esse bloco 12 vezes; a cada rodada, o entendimento fica mais refinado.' },
+  { r: 'prob', exp: 'prob', tit: 'Uma nota para cada palavra', txt: 'No fim, a última palavra dá uma nota para cada pedaço do dicionário. Essas notas viram chances, em porcentagem, que somam 100%.' },
+  { r: 'prob', exp: 'prob', brilho: '#qCtrlT', tit: 'Temperatura', txt: 'A temperatura muda as chances antes do sorteio. Baixa: a favorita quase sempre ganha. Alta: as chances se espalham e surgem escolhas inesperadas. Mexa no controle lá em cima.' },
+  { r: 'prob', exp: 'prob', brilho: '#qCtrlK', tit: 'Quantas entram no sorteio', txt: 'Só as palavras mais prováveis entram no sorteio; as outras ficam com 0%. Ajuste o controle “Palavras no sorteio” e veja a última coluna.' },
+  { r: 'geral', brilho: '#qGerar', tit: 'Agora é com você', txt: 'Escreva o começo de uma frase lá em cima e clique em Gerar: o sinal percorre o modelo, uma palavra é sorteada e entra na frase. Para a frase inicial, as chances foram preparadas à mão; para frases suas, o simulador usa palpites genéricos. Tudo aqui é ilustrativo.' },
 ];
+const NOME_LUPA = { emb: 'números', atencao: 'atenção', prob: 'chances' };
+// marca um elemento com explicação ao passar o mouse ("Título|texto")
+function dica(e, txt) { e.setAttribute('data-dica', txt); if (e.tagName === 'text') e.classList.add('d-dica'); return e; }
+// título de região com a lupa logo depois do texto (o texto varia de tamanho)
+function titulo(pai, x, y, s, nomeLupa, txtDica) {
+  const t = tx(pai, x, y, s, 'd-tit', 'middle');
+  if (txtDica) dica(t, txtDica);
+  if (nomeLupa) lupa(pai, x + t.getComputedTextLength() / 2 + 26, y - 2, nomeLupa);
+  return t;
+}
+const D = {
+  emb: 'Embedding|Cada pedaço do texto vira uma lista de 768 números que guarda o seu sentido. Palavras parecidas recebem números parecidos.',
+  bloco: 'Bloco Transformer|“Transformer” é o tipo de modelo por trás do ChatGPT. Cada bloco é uma rodada em que as palavras “conversam” (atenção) e depois “pensam” (processamento).',
+  res: 'Atalho (conexão residual)|Uma cópia do que já se sabia pula a etapa e é somada no fim, para nada se perder pelo caminho.',
+  q: 'Q · Consulta|O que esta palavra procura nas outras. Ex.: “ela” procura quem pode ser “ela”.',
+  k: 'K · Chave|O que esta palavra oferece para quem procura. Ex.: “menina” oferece “sou uma pessoa”.',
+  v: 'V · Valor|O conteúdo que esta palavra repassa quando recebe atenção.',
+  at: 'Atenção|Quanto cada palavra “olha” para as anteriores. Bolinha mais forte = mais atenção. As palavras seguintes ficam apagadas: ninguém espia o futuro.',
+  saida: 'Saída|A mistura dos Valores, de acordo com a atenção. As 12 cabeças trabalham juntas e seus resultados são reunidos aqui.',
+  cab: 'Cabeça de atenção|O modelo tem 12 “cabeças”, cada uma reparando em algo diferente (quem fez a ação, o que veio antes, o assunto…). Troque nas setas.',
+  mlp: 'MLP (rede de neurônios artificiais)|Cada palavra passa sozinha por uma pequena rede que abre a informação em 3.072 detalhes e depois resume de volta em 768 números.',
+  blocos: 'Blocos repetidos|O mesmo bloco (conversar + pensar) se repete 12 vezes no GPT‑2. Modelos atuais repetem muitas vezes mais.',
+  prob: 'Chances da próxima palavra|A IA dá uma nota para cada pedaço do dicionário e transforma as notas em porcentagens. Depois, sorteia.',
+  dic: 'Dicionário de tokens|O GPT‑2 conhece 50.257 pedaços de texto. Mostramos só os mais prováveis.',
+  id: 'Número do pedaço|Cada token tem um número fixo no dicionário do modelo (aqui, ilustrativo).',
+  pos: 'Lugar na frase|A marca da posição da palavra. Sem ela, “o cachorro mordeu o homem” e “o homem mordeu o cachorro” seriam iguais para a IA.',
+  nota: 'Nota (logit)|Pontuação bruta que o modelo dá para cada palavra possível, antes de virar porcentagem.',
+  pct: 'Virar porcentagem (softmax)|Conta que transforma as notas em chances que somam 100%: notas maiores ficam com fatias bem maiores.',
+};
+
 function el(tag, a, pai) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (pai) pai.append(e); return e; }
 function tx(pai, x, y, s, cls, anchor = 'end', extra = {}) {
   const { fill, ...resto } = extra;
@@ -280,7 +326,7 @@ function linhas(pai, x, y, partes, cls, anchor = 'middle', dy = 15) {
 }
 const textoMapa = () => MQ.base + MQ.gerados.join('');
 function candMapa() {
-  const ex = EXEMPLOS.find(e => e.txt === MQ.base); const p = MQ.gerados.length;
+  const ex = EXEMPLOS.find(e => e.txt.toLowerCase() === MQ.base.toLowerCase()); const p = MQ.gerados.length;
   if (!ex) return GENERICO.cand;
   if (p === 0) return ex.cand;
   if (p < ex.cont.length) { const w = ex.cont[p].trim(); return [[w, 3.4], ...GENERICO.cand.filter(c => c[0] !== w).slice(0, 7)]; }
@@ -306,7 +352,7 @@ function pesosAtencao(toks) {
 }
 function lupa(pai, x, y, nome) {
   const aberta = MQ.exp === nome;
-  const b = el('g', { class: 'd-lupa' + (aberta ? ' aberta' : ''), role: 'button', tabindex: 0, 'aria-label': (aberta ? 'Fechar detalhes de ' : 'Abrir detalhes de ') + nome }, pai);
+  const b = el('g', { class: 'd-lupa' + (aberta ? ' aberta' : ''), role: 'button', tabindex: 0, 'aria-label': (aberta ? 'Fechar detalhes de ' : 'Abrir detalhes de ') + NOME_LUPA[nome], 'data-dica': (aberta ? 'Fechar|Volta ao mapa.' : 'Ver detalhes|Abre um zoom com o passo a passo desta parte.') }, pai);
   el('circle', { cx: x, cy: y, r: 13 }, b);
   tx(b, x, y + 1, aberta ? '−' : '+', '', 'middle');
   const agir = e => { e.stopPropagation(); MQ.exp = aberta ? null : nome; desenharDiagrama(); marcarRegiao(); focar(MQ.exp || ETAPAS[MQ.etapa].r); };
@@ -324,6 +370,7 @@ function listras(pai, x, y, vals, modo) {
 
 function desenharDiagrama() {
   const g = $('#diagrama'); g.innerHTML = ''; MQ.R = {};
+  g.classList.remove('foco-tk'); g.dataset.foco = 'null'; // o realce do mouse vale só para os elementos antigos
   let toks = tokenizar(textoMapa()); const cortou = toks.length > 10; if (cortou) toks = toks.slice(-10);
   const n = toks.length, nomes = toks.map(t => t.t);
   const { W, sc } = pesosAtencao(toks);
@@ -331,10 +378,10 @@ function desenharDiagrama() {
   const ey = i => QY0 + (n * QG - n * DY) / 2 + i * DY + 28;
   const qy = i => QY0 + i * QG;
   const cX = 560, cW = 640, cTop = QY0 - 40;
-  const kY = j => cTop + 62 + j * 16;
+  const kY = j => cTop + 66 + j * 20;
   const mTop = kY(n - 1) + 56;
   const my = i => mTop + i * 26 + 13, mx = j => 800 + j * 26 + 13, mR = mx(n - 1) + 16;
-  const vY = j => mTop + n * 26 + 84 + j * 16;
+  const vY = j => mTop + n * 26 + 92 + j * 20;
   const cH = Math.max(n * QG + 60, vY(n - 1) - cTop + 70);
   const reg = (nome, pai = g) => (MQ.R[nome] = el('g', { class: 'reg', 'data-reg': nome }, pai));
   const tk = (e, i, j) => { e.classList.add('tk'); e.dataset.t = i; if (j !== undefined) e.dataset.t2 = j; return e; };
@@ -343,9 +390,9 @@ function desenharDiagrama() {
   const fundo = el('g', { class: 'reg', 'data-reg': 'fundo' }, g);
   [[230, 1250], [1300, 1640]].forEach(([a, b]) => {
     el('path', { d: `M${a} 178 V150 H${b} V178`, class: 'd-res' }, fundo);
-    const t = tx(fundo, (a + b) / 2, 150, 'Residual', 'd-mini', 'middle'); t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke', 'var(--papel)'); t.setAttribute('stroke-width', '8');
+    const t = dica(tx(fundo, (a + b) / 2, 150, 'atalho', 'd-mini', 'middle'), D.res); t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke', 'var(--papel)'); t.setAttribute('stroke-width', '8');
   });
-  tx(fundo, 840, 108, 'Bloco Transformer 1 · Atenção com várias cabeças', 'd-tit', 'middle');
+  dica(tx(fundo, 840, 108, 'Bloco 1 · as palavras conversam', 'd-tit', 'middle'), D.bloco);
 
   // cartões empilhados (as outras 11 cabeças)
   const gC = el('g', {}, g);
@@ -354,8 +401,7 @@ function desenharDiagrama() {
 
   // EMBEDDING
   const gE = reg('emb');
-  tx(gE, 150, 108, 'Embedding', 'd-tit', 'middle');
-  lupa(gE, 258, 106, 'emb');
+  titulo(gE, 150, 108, 'Números', 'emb', D.emb);
   if (cortou) tx(gE, 200, ey(0) - 40, '… (últimos 10 tokens)', 'd-mini');
   toks.forEach((t, i) => {
     tk(tx(gE, 200, ey(i), t.t, 'd-txt'), i);
@@ -368,14 +414,14 @@ function desenharDiagrama() {
   toks.forEach((t, i) => {
     tk(el('path', { d: `M236 ${ey(i) - 13} C310 ${ey(i) - 13} 310 ${qy(i)} 380 ${qy(i)} L380 ${qy(i) + 72} C310 ${qy(i) + 72} 310 ${ey(i) + 13} 236 ${ey(i) + 13}Z`, fill: 'var(--q)', 'fill-opacity': .13 }, gQ), i);
     [['Q', 'var(--q)', 0], ['K', 'var(--k)', 25], ['V', 'var(--v)', 50]].forEach(([L, cor, dy]) => {
-      tk(el('rect', { x: 380, y: qy(i) + dy, width: 22, height: 22, rx: 4, fill: cor }, gQ), i);
+      dica(tk(el('rect', { x: 380, y: qy(i) + dy, width: 22, height: 22, rx: 4, fill: cor }, gQ), i), D[L.toLowerCase()]);
       tx(gQ, 391, qy(i) + dy + 11.5, L, 'd-letra', 'middle');
     });
   });
 
   const listaX = 700;
   const lista = (pai, rot, cor, yf) => {
-    tx(pai, listaX + 20, yf(0) - 24, rot, 'd-rot', 'start', { fill: cor });
+    dica(tx(pai, listaX + 20, yf(0) - 26, rot, 'd-rot', 'start', { fill: cor }), { Chave: D.k, Consulta: D.q, Valor: D.v }[rot]);
     toks.forEach((t, j) => {
       tk(tx(pai, listaX, yf(j), t.t, 'd-mini'), j);
       tk(el('line', { x1: listaX + 6, x2: listaX + 22, y1: yf(j), y2: yf(j), stroke: cor, 'stroke-width': 2 }, pai), j);
@@ -397,12 +443,11 @@ function desenharDiagrama() {
     row.forEach((w, j) => {
       const c = el('circle', { cx: mx(j), cy: my(i), r: 10.5, fill: j > i ? 'var(--papel-2)' : 'var(--at)', 'fill-opacity': j > i ? 1 : (.12 + .88 * w / max).toFixed(2) }, gA);
       tk(c, i, j);
-      el('title', {}, c).textContent = j > i ? `“${nomes[i]}” não pode ver “${nomes[j]}” (futuro)` : `“${nomes[i]}” → “${nomes[j]}”: ${Math.round(w * 100)}%`;
+      dica(c, j > i ? `Futuro escondido|“${nomes[i]}” ainda não pode ver “${nomes[j]}”, que vem depois.` : `Atenção|“${nomes[i]}” presta ${Math.round(w * 100)}% da atenção em “${nomes[j]}”.`);
     });
   });
   const atX = (mx(0) + mx(n - 1)) / 2;
-  tx(gA, atX, my(n - 1) + 38, 'Atenção', 'd-tit', 'middle');
-  lupa(gA, atX + 78, my(n - 1) + 36, 'atencao');
+  titulo(gA, atX, my(n - 1) + 42, 'Atenção', 'atencao', D.at);
 
   // VALOR + SAÍDA
   const gS = reg('saida');
@@ -414,10 +459,10 @@ function desenharDiagrama() {
     tk(el('line', { x1: sX, x2: sX + 24, y1: my(j), y2: my(j), stroke: 'var(--at)', 'stroke-width': 2 }, gS), j);
   });
   lista(gS, 'Valor', 'var(--v)', vY);
-  tx(gS, sX + 12, my(0) - 30, 'Saída', 'd-rot', 'middle', { fill: 'var(--at)' });
+  dica(tx(gS, sX + 12, my(0) - 30, 'Saída', 'd-rot', 'middle', { fill: 'var(--at)' }), D.saida);
   const cab = el('g', {}, gS);
   const cy = cTop + cH - 30;
-  tx(cab, cX + cW - 84, cy, `Cabeça ${MQ.cabeca} de 12`, 'd-txt');
+  dica(tx(cab, cX + cW - 84, cy, `Cabeça ${MQ.cabeca} de 12`, 'd-txt'), D.cab);
   [['‹', -1, cX + cW - 66], ['›', 1, cX + cW - 34]].forEach(([s, d, x]) => {
     const b = el('g', { class: 'd-cab', role: 'button', 'aria-label': d < 0 ? 'Cabeça anterior' : 'Próxima cabeça' }, cab);
     el('rect', { x: x - 13, y: cy - 13, width: 26, height: 26, rx: 6 }, b);
@@ -428,7 +473,7 @@ function desenharDiagrama() {
 
   // MLP
   const gM = reg('mlp');
-  tx(gM, 1470, 108, 'MLP', 'd-tit', 'middle');
+  titulo(gM, 1470, 108, 'Processamento', null, D.mlp);
   const mid = (ey(0) + ey(n - 1)) / 2, H = Math.max(n * DY * 1.7, 120), top = mid - H / 2, fh = H / n;
   el('rect', { x: 1460, y: top, width: 30, height: H, rx: 4, fill: 'var(--at)', 'fill-opacity': .22 }, gM);
   toks.forEach((t, i) => {
@@ -439,19 +484,18 @@ function desenharDiagrama() {
     tk(el('path', { d: `M1490 ${top + i * fh} C1530 ${top + i * fh} 1530 ${ey(i) - 10} 1580 ${ey(i) - 10} V${ey(i) + 10} C1530 ${ey(i) + 10} 1530 ${top + (i + 1) * fh} 1490 ${top + (i + 1) * fh}Z`, fill: 'var(--at)', 'fill-opacity': .12 }, gM), i);
     tk(el('rect', { x: 1580, y: ey(i) - 13, width: 18, height: 26, rx: 3, fill: 'var(--at)', 'fill-opacity': .35 }, gM), i);
   });
-  tx(gM, 1475, top - 16, '768 → 3.072 → 768', 'd-mini', 'middle');
+  dica(tx(gM, 1475, top - 18, 'abre em 3.072 · resume em 768', 'd-mini', 'middle'), D.mlp);
 
   // BLOCOS
   const gB = reg('blocos');
   toks.forEach((t, i) => tk(el('line', { x1: 1598, x2: 1760, y1: ey(i), y2: ey(i), stroke: 'var(--at)', 'stroke-opacity': .35, 'stroke-width': 2 }, gB), i));
   for (let k = 0; k < 11; k++) el('rect', { x: 1640 + k * 8, y: ey(0) - 22, width: 5, height: ey(n - 1) - ey(0) + 44, rx: 2, fill: 'var(--at)', 'fill-opacity': .18 + k * .02 }, gB);
-  linhas(gB, 1684, 92, ['mais 11 blocos', 'Transformer', 'idênticos'], 'd-mini');
+  dica(linhas(gB, 1684, 92, ['mais 11', 'rodadas', 'iguais'], 'd-mini'), D.blocos);
   el('path', { d: `M1684 140 V${ey(0) - 30} M1678 ${ey(0) - 37} L1684 ${ey(0) - 30} L1690 ${ey(0) - 37}`, stroke: 'var(--tinta-2)', 'stroke-width': 1.2, fill: 'none' }, gB);
 
   // PROBABILIDADES
   const gP = reg('prob');
-  tx(gP, 2090, 108, 'Probabilidades', 'd-tit', 'middle');
-  lupa(gP, 2222, 106, 'prob');
+  titulo(gP, 2090, 108, 'Chances', 'prob', D.prob);
   tk(tx(gP, 1774, ey(n - 1), nomes[n - 1], 'd-txt', 'start', { 'font-weight': 700 }), n - 1);
   const ps = probsMapa(); const py = j => cTop + 30 + j * 44; const ox = 1774 + Math.max(30, nomes[n - 1].length * 9) + 10;
   ps.forEach((o, j) => {
@@ -461,29 +505,29 @@ function desenharDiagrama() {
     el('rect', { x: 2072, y: py(j) - 4, width: Math.max(2, o.p * 220), height: 8, rx: 4, fill: j === 0 ? 'var(--at)' : 'var(--tinta-2)', 'fill-opacity': j === 0 ? 1 : .55 }, linha);
     tx(linha, 2080 + Math.max(2, o.p * 220), py(j), fmt(o.p * 100, 2) + '%', 'd-mini', 'start', { fill: j === 0 ? 'var(--at)' : 'var(--tinta-2)' });
   });
-  tx(gP, 2072, py(ps.length - 1) + 40, 'de 50.257 possibilidades', 'd-mini', 'start');
+  dica(tx(gP, 2072, py(ps.length - 1) + 40, 'entre 50.257 pedaços do dicionário', 'd-mini', 'start'), D.dic);
 
   /* ---------- detalhes abertos pela lupa + (desenhados por cima) ---------- */
   if (MQ.exp === 'emb') {
     const d = el('g', { class: 'reg det', 'data-reg': 'emb' }, g); MQ.R.emb = d;
     const fim = Math.max(ey(n - 1) + 40, qy(n - 1) + 90);
     el('rect', { x: 10, y: 70, width: 545, height: fim - 70, class: 'd-fundo-det' }, d);
-    tx(d, 150, 108, 'Embedding', 'd-tit', 'middle'); lupa(d, 258, 106, 'emb');
+    titulo(d, 150, 108, 'Números', 'emb', D.emb);
     const hy = ey(0) - 52;
-    linhas(d, 130, hy, ['Tokenização'], 'd-mini');
-    linhas(d, 232, hy - 8, ['Embedding', 'do token'], 'd-mini');
-    linhas(d, 372, hy - 8, ['Codificação', 'de posição'], 'd-mini');
-    linhas(d, 500, hy, ['Soma'], 'd-mini');
+    dica(linhas(d, 130, hy, ['Pedaços'], 'd-mini'), 'Tokens|Os pedaços em que a frase foi cortada.');
+    dica(linhas(d, 232, hy - 8, ['Sentido', '(nº e números)'], 'd-mini'), D.emb);
+    dica(linhas(d, 372, hy - 8, ['Lugar', 'na frase'], 'd-mini'), D.pos);
+    dica(linhas(d, 500, hy, ['Soma'], 'd-mini'), 'Soma|Sentido + lugar: é isso que segue para o resto do modelo.');
     toks.forEach((t, i) => {
       const y = ey(i);
       tk(tx(d, 150, y, t.t, 'd-txt'), i);
       el('path', { d: `M160 ${y} H196 M190 ${y - 5} L196 ${y} L190 ${y + 5}`, stroke: 'var(--tinta-2)', 'stroke-width': 1.3, fill: 'none' }, d);
       const vt = vetorDe(t.t), vp = posVet(i + 1);
       const gt = el('g', {}, d); tk(gt, i); listras(gt, 206, y, vt, 'tok');
-      tx(d, 228, y - 7, 'id', 'd-mini', 'start'); tx(d, 228, y + 8, String(t.id), 'd-num', 'start');
+      dica(tx(d, 228, y - 8, 'nº', 'd-mini', 'start'), D.id); tx(d, 228, y + 9, String(t.id), 'd-num', 'start');
       tx(d, 318, y, '+', 'd-txt', 'middle');
       const gp = el('g', {}, d); tk(gp, i); listras(gp, 336, y, vp, 'pos');
-      tx(d, 358, y, 'posição ' + i, 'd-num', 'start');
+      tx(d, 358, y, (i + 1) + 'º lugar', 'd-num', 'start');
       tx(d, 462, y, '=', 'd-txt', 'middle');
       const gs = el('g', {}, d); tk(gs, i); listras(gs, 490, y, vt.map((v, k) => (v + vp[k]) / 1.5), 'soma');
     });
@@ -493,18 +537,18 @@ function desenharDiagrama() {
     const c = Math.min(26, 210 / n), larg = 300, oy0 = cTop + 140, altLinha = n * c + 86;
     const precisa = oy0 - cTop + 2 * altLinha + 5 * 26 + 30;
     el('rect', { x: cX, y: cTop, width: cW, height: Math.max(cH, precisa), rx: 6, class: 'd-cartao' }, d);
-    tx(d, cX + 30, cTop + 42, 'Atenção mascarada, passo a passo', 'd-rot', 'start', { fill: 'var(--tinta)' });
+    tx(d, cX + 30, cTop + 42, 'Como a atenção é calculada', 'd-rot', 'start', { fill: 'var(--tinta)' });
     lupa(d, cX + cW - 34, cTop + 40, 'atencao');
     const maxAbs = Math.max(...sc.flat().map(Math.abs));
     const etapas = [
-      { t: ['1 · Q × Kᵀ', '(comparar)'], v: (i, j) => sc[i][j] * 8 },
-      { t: ['2 · ÷ √64', '(escala)'], v: (i, j) => sc[i][j] },
-      { t: ['3 · máscara', '(sem futuro)'], v: (i, j) => j > i ? null : sc[i][j] },
-      { t: ['4 · softmax', '(% por linha)'], v: (i, j) => W[i][j], prob: true },
+      { t: ['1 · comparar', 'consulta × chave'], d: 'Comparar|A consulta de cada palavra (linha) é comparada com a chave de cada outra (coluna). No jargão: Q × Kᵀ.', v: (i, j) => sc[i][j] * 8 },
+      { t: ['2 · reduzir', 'os números'], d: 'Reduzir|Os resultados são divididos por 8 (a raiz de 64) para não ficarem grandes demais.', v: (i, j) => sc[i][j] },
+      { t: ['3 · esconder', 'o futuro'], d: 'Máscara|As palavras que vêm depois são apagadas: cada palavra só olha para trás.', v: (i, j) => j > i ? null : sc[i][j] },
+      { t: ['4 · virar', 'porcentagem'], d: D.pct, v: (i, j) => W[i][j], prob: true },
     ];
     etapas.forEach((E, m) => {
       const ox = cX + 70 + (m % 2) * larg + (larg - n * c) / 2, oy = oy0 + Math.floor(m / 2) * altLinha;
-      linhas(d, ox + n * c / 2, oy - 40, E.t, 'd-txt', 'middle', 18);
+      dica(linhas(d, ox + n * c / 2, oy - 44, E.t, 'd-txt', 'middle', 22), E.d);
       if (m % 2) tx(d, ox - 34, oy + n * c / 2, '→', 'd-txt', 'middle');
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
         const v = E.v(i, j); const x = ox + j * c, y = oy + i * c;
@@ -514,22 +558,22 @@ function desenharDiagrama() {
         else { cor = v >= 0 ? 'var(--at)' : 'var(--k)'; op = .12 + .85 * Math.abs(m === 0 ? v / 8 : v) / maxAbs; }
         const r = el('rect', { x: x + .5, y: y + .5, width: c - 1, height: c - 1, rx: 2, fill: cor, 'fill-opacity': op.toFixed(2) }, d);
         tk(r, i, j);
-        el('title', {}, r).textContent = v === null ? 'futuro: bloqueado (−∞)' : `${nomes[i]} → ${nomes[j]}: ${E.prob ? Math.round(v * 100) + '%' : fmt(v, 2)}`;
+        dica(r, v === null ? `Futuro escondido|“${nomes[i]}” não vê “${nomes[j]}”.` : `${nomes[i]} → ${nomes[j]}|${E.prob ? Math.round(v * 100) + '% da atenção' : 'pontuação ' + fmt(v, 2)}`);
       }
       if (m % 2 === 0) toks.forEach((t, i) => tk(tx(d, ox - 6, oy + i * c + c / 2, t.t, 'd-mini'), i));
     });
     const ty0 = oy0 + 2 * altLinha - 20;
-    ['1. Cada célula compara a consulta da linha com a chave da coluna.', '2. Dividimos por √64 = 8 para os números não ficarem grandes demais.', '3. A máscara apaga o futuro: um token não vê o que vem depois.', '4. O softmax transforma cada linha em porcentagens que somam 100%.', '5. Essas porcentagens misturam os Valores e formam a Saída.']
+    ['1. Cada quadradinho compara a palavra da linha com a da coluna.', '2. Os números são reduzidos para não ficarem grandes demais.', '3. As palavras que vêm depois ficam escondidas.', '4. Cada linha vira porcentagens que somam 100%.', '5. Essas porcentagens decidem quanto de cada Valor é usado.']
       .forEach((s, k) => tx(d, cX + 30, ty0 + k * 26, s, 'd-txt', 'start'));
   }
   if (MQ.exp === 'prob') {
     const d = el('g', { class: 'reg det', 'data-reg': 'prob' }, g); MQ.R.prob = d;
     const fim = py(ps.length - 1) + 80;
     el('rect', { x: 1755, y: 70, width: 690, height: fim - 70, class: 'd-fundo-det' }, d);
-    tx(d, 2090, 108, 'Probabilidades', 'd-tit', 'middle'); lupa(d, 2222, 106, 'prob');
+    titulo(d, 2090, 108, 'Chances', 'prob', D.prob);
     const hy = py(0) - 40;
-    const cols = [[1870, ['palavra']], [1950, ['logit', '(nota)']], [2040, ['÷ temperatura', `(${fmt(MQ.T, 2)})`]], [2160, ['softmax']], [2265, ['top‑k', `(k = ${MQ.k})`]], [2360, ['chance', 'final']]];
-    cols.forEach(([x, t]) => linhas(d, x, hy - (t.length > 1 ? 8 : 0), t, 'd-mini'));
+    const cols = [[1870, ['palavra'], 'Palavra|Candidatas à próxima palavra.'], [1950, ['nota'], D.nota], [2040, ['÷ temperatura', `(${fmt(MQ.T, 2)})`], 'Temperatura|As notas são divididas pela temperatura: abaixo de 1 a favorita se destaca; acima de 1 as chances se aproximam.'], [2160, ['em %'], D.pct], [2265, ['no sorteio?', `(${MQ.k} primeiras)`], 'Entra no sorteio?|Só as mais prováveis participam (no jargão, “top‑k”).'], [2360, ['chance', 'final'], 'Chance final|A chance de cada palavra ser sorteada.']];
+    cols.forEach(([x, t, dd]) => dica(linhas(d, x, hy - (t.length > 1 ? 9 : 0), t, 'd-mini', 'middle', 17), dd));
     ps.forEach((o, j) => {
       const y = py(j); const fora = j >= MQ.k;
       tx(d, 1895, y, o.w, 'd-txt', 'end', { 'font-weight': j === 0 ? 700 : 400 });
@@ -559,21 +603,28 @@ function areaLivre(geral) {
 let voo = 0;
 function voar(bb, geral, instant = false) {
   const a = areaLivre(geral); const aw = Math.max(80, a.r - a.l), ah = Math.max(80, a.b - a.t);
-  const s = Math.max(.12, Math.min(2, Math.min(aw / bb.width, ah / bb.height) * .94));
-  const alvo = { s, x: a.l + aw / 2 - (bb.x + bb.width / 2) * s, y: a.t + ah / 2 - (bb.y + bb.height / 2) * s };
-  const ini = { ...MQ.cam }; const meu = ++voo; const dur = instant || calmo ? 0 : 950; const t0 = performance.now();
+  const s1 = Math.max(.12, Math.min(2.6, Math.min(aw / bb.width, ah / bb.height) * .96));
+  // ponto da tela que ficará no centro e o ponto do mundo que está lá agora / estará no fim
+  const sx = a.l + aw / 2, sy = a.t + ah / 2; const ini = { ...MQ.cam };
+  const w0 = { x: (sx - ini.x) / ini.s, y: (sy - ini.y) / ini.s }, w1 = { x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 };
+  // trajeto longo: a câmera se afasta no meio do caminho e mergulha no destino (zoom out → zoom in)
+  const dist = Math.hypot(w1.x - w0.x, w1.y - w0.y) * Math.min(ini.s, s1) / Math.max(aw, 1);
+  const mergulho = instant || calmo ? 0 : Math.min(1.1, Math.max(0, dist - .35) * .9);
+  const meu = ++voo; const dur = instant || calmo ? 0 : (mergulho ? 1400 : 950); const t0 = performance.now();
   const passo = now => {
     if (meu !== voo) return;
-    const p = dur ? Math.min(1, (now - t0) / dur) : 1; const e = 1 - Math.pow(1 - p, 4);
-    const s = Math.exp(Math.log(ini.s) + (Math.log(alvo.s) - Math.log(ini.s)) * e);
-    MQ.cam = { s, x: ini.x + (alvo.x - ini.x) * e, y: ini.y + (alvo.y - ini.y) * e };
+    const p = dur ? Math.min(1, (now - t0) / dur) : 1;
+    const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    const s = Math.exp(Math.log(ini.s) + (Math.log(s1) - Math.log(ini.s)) * e - mergulho * Math.sin(Math.PI * e));
+    const wx = w0.x + (w1.x - w0.x) * e, wy = w0.y + (w1.y - w0.y) * e;
+    MQ.cam = { s, x: sx - wx * s, y: sy - wy * s };
     aplicarCam(); if (p < 1) requestAnimationFrame(passo);
   };
   requestAnimationFrame(passo);
 }
 function focar(nome, instant) {
   const geral = nome === 'geral';
-  const bb = geral ? $('#diagrama').getBBox() : MQ.R[nome].getBBox(); const pad = geral ? 20 : 50;
+  const bb = geral ? $('#diagrama').getBBox() : MQ.R[nome].getBBox(); const pad = geral ? 20 : 26;
   voar({ x: bb.x - pad, y: bb.y - pad, width: bb.width + pad * 2, height: bb.height + pad * 2 }, geral, instant);
 }
 function zoomEm(fator, px, py) {
@@ -587,6 +638,7 @@ function marcarRegiao() {
 }
 function irEtapa(i, instant = false) {
   MQ.etapa = Math.max(0, Math.min(ETAPAS.length - 1, i));
+  if (typeof esconderDica === 'function') esconderDica();
   const E = ETAPAS[MQ.etapa];
   MQ.exp = E.exp || null;
   desenharDiagrama(); marcarRegiao();
@@ -602,8 +654,8 @@ function irEtapa(i, instant = false) {
 
 /* frase, exemplos e geração */
 function pintarFrase() {
-  const f = $('#qFrase'); f.innerHTML = '';
-  const b = document.createElement('span'); b.textContent = MQ.base; f.append(b);
+  const f = $('#qFrase'); f.innerHTML = '<span class="rot-res">Resultado</span>';
+  const b = document.createElement('span'); b.className = 'base'; b.textContent = MQ.base; f.append(b);
   MQ.gerados.forEach(w => { const s = document.createElement('span'); s.className = 'ger nova'; s.textContent = w.trim(); if (/^[.,!?;:]/.test(w.trim())) s.style.marginLeft = '-.3em'; f.append(s); });
 }
 function sortearMapa() { const ps = probsMapa(); let r = Math.random(), i = 0; while (i < ps.length - 1 && (r -= ps[i].p) > 0) i++; return ps[i].w; }
@@ -619,7 +671,7 @@ async function gerarMapa() {
   MQ.escolhida = null; desenharDiagrama(); marcarRegiao(); pintarFrase();
   MQ.ocupado = false; $('#qGerar').disabled = false;
 }
-function definirBase(t) { MQ.base = t.trim() || EXEMPLOS[0].txt; MQ.gerados = []; MQ.escolhida = null; pintarFrase(); desenharDiagrama(); marcarRegiao(); }
+function definirBase(t) { MQ.base = t.trim().replace(/\s+/g, ' ') || 'O céu hoje está muito'; MQ.gerados = []; MQ.escolhida = null; pintarFrase(); desenharDiagrama(); marcarRegiao(); }
 
 /* arrastar, zoom e passar o mouse */
 const ponteiros = new Map(); let gesto = null;
@@ -680,6 +732,27 @@ addEventListener('keydown', e => {
   else if (k === '-') zoomEm(.8, innerWidth / 2, innerHeight / 2);
 });
 
+/* dica flutuante: título|texto, segue o ponteiro; também no foco do teclado */
+const caixa = $('#dicaFlut'); let dicaAlvo = null;
+function mostrarDica(alvo, x, y) {
+  if (alvo !== dicaAlvo) {
+    dicaAlvo = alvo;
+    const [t, txt] = alvo.getAttribute('data-dica').split('|');
+    caixa.innerHTML = ''; const b = document.createElement('b'); b.textContent = t; caixa.append(b, txt || '');
+  }
+  const w = caixa.offsetWidth, h = caixa.offsetHeight;
+  caixa.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 16)) + 'px';
+  caixa.style.top = (y + 22 + h > innerHeight - 8 ? y - h - 14 : y + 22) + 'px';
+  caixa.classList.add('on');
+}
+function esconderDica() { dicaAlvo = null; caixa.classList.remove('on'); }
+document.addEventListener('pointermove', e => {
+  const a = !ponteiros.size && e.target.closest && e.target.closest('[data-dica]');
+  if (a) mostrarDica(a, e.clientX, e.clientY); else esconderDica();
+});
+document.addEventListener('focusin', e => { const a = e.target.closest && e.target.closest('[data-dica]'); if (a) { const r = a.getBoundingClientRect(); mostrarDica(a, r.left, r.bottom - 10); } else esconderDica(); });
+document.addEventListener('pointerdown', esconderDica);
+
 /* tema (mesma chave do site) */
 $('#tema').addEventListener('click', () => {
   const escuro = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -689,9 +762,14 @@ $('#tema').addEventListener('click', () => {
 });
 
 /* início */
-const sel = $('#qEx');
-sel.innerHTML = EXEMPLOS.map((e, i) => `<option value="${i}">Exemplo ${i + 1}</option>`).join('');
-sel.addEventListener('change', () => { definirBase(EXEMPLOS[+sel.value].txt); focar(MQ.exp || ETAPAS[MQ.etapa].r); });
+const entrada = $('#qEntrada'), limite = $('#qLimite');
+const contar = () => { const n = [...entrada.value].length; limite.textContent = `${n}/60`; limite.classList.toggle('cheio', n >= 60); };
+entrada.value = EXEMPLOS[0].txt; contar();
+let deb; entrada.addEventListener('input', () => {
+  contar(); clearTimeout(deb);
+  deb = setTimeout(() => { if (MQ.ocupado) return; definirBase(entrada.value); focar(MQ.exp || ETAPAS[MQ.etapa].r); }, 450);
+});
+entrada.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(deb); definirBase(entrada.value); gerarMapa(); } });
 $('#qAnt').addEventListener('click', () => irEtapa(MQ.etapa - 1));
 $('#qProx').addEventListener('click', () => irEtapa(MQ.etapa + 1));
 $('#qMin').addEventListener('click', e => { const m = $('#qGuia').classList.toggle('min'); e.currentTarget.textContent = m ? '+' : '–'; e.currentTarget.setAttribute('aria-expanded', String(!m)); setTimeout(() => focar(MQ.exp || ETAPAS[MQ.etapa].r), 50); });
@@ -700,8 +778,9 @@ $('#qReset').addEventListener('click', () => definirBase(MQ.base));
 $('#qT').addEventListener('input', e => { MQ.T = +e.target.value; $('#qTo').textContent = fmt(MQ.T, 2); desenharDiagrama(); marcarRegiao(); });
 $('#qK').addEventListener('input', e => { MQ.k = +e.target.value; $('#qKo').textContent = MQ.k; desenharDiagrama(); marcarRegiao(); });
 addEventListener('resize', () => focar(MQ.exp || ETAPAS[MQ.etapa].r, true));
-definirBase(EXEMPLOS[0].txt);
-irEtapa(0, true);
+definirBase(entrada.value);
+{ const bb = MQ.R.emb.getBBox(); voar({ x: bb.x, y: bb.y + bb.height * .35, width: bb.width * .7, height: bb.height * .2 }, false, true); }
+setTimeout(() => irEtapa(0), calmo ? 0 : 500);
 })();
 </script>
 </body>
