@@ -28,6 +28,7 @@ h1,h2,h3,h4{line-height:1.1;margin:0;color:#fff;text-wrap:balance;font-family:va
 p{margin:.5em 0}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+#principal:focus{outline:none}
 .pular{position:absolute;left:-999px;top:8px;background:var(--verde);color:#1d1812;padding:8px 12px;border-radius:8px;z-index:99}
 .pular:focus{left:8px}
 .container{max-width:72rem;margin:0 auto;padding:0 16px}
@@ -241,7 +242,7 @@ input[type=range]{width:100%;accent-color:var(--verde);min-height:28px}
   </div>
 </header>
 
-<main id="principal">
+<main id="principal" tabindex="-1">
 
 <!-- ============================================================ -->
 <!-- PLANO DO PROFESSOR                                            -->
@@ -325,8 +326,8 @@ input[type=range]{width:100%;accent-color:var(--verde);min-height:28px}
           <p class="sub">ChatGPT, Gemini, Claude, DeepSeek, Mentimeter, Padlet e Kahoot ficam de fora, e nenhum modelo de IA precisa estar instalado. Calc/Excel e editor de texto são opcionais: tudo o que a turma precisa está dentro do laboratório.</p>
           <h3 style="margin-top:14px">Como levar para o laboratório</h3>
           <ol class="lista sub">
-            <li>Copie este arquivo para o pendrive.</li>
-            <li>Em cada computador, cole na Área de Trabalho e abra com dois cliques.</li>
+            <li>Copie para o pendrive este arquivo (fica com você) e a <strong>versão da turma</strong>, <code>encontro-3-turma.html</code>, que não tem esta aba nem os gabaritos.</li>
+            <li>Em cada computador dos alunos, cole só a versão da turma na Área de Trabalho e abra com dois cliques.</li>
             <li>Na aba “Laboratório da turma”, confira se os controles do simulador se mexem.</li>
           </ol>
         </div>
@@ -598,7 +599,7 @@ input[type=range]{width:100%;accent-color:var(--verde);min-height:28px}
       <h2>Antes de entrar no laboratório <span class="contador" id="contador-check">0/8</span></h2>
       <ul class="checklist" id="lista-check">
         <li><label><input type="checkbox" data-campo="prof.check1"><span>Ler os três casos de investigação e os gabaritos desta página.</span></label></li>
-        <li><label><input type="checkbox" data-campo="prof.check2"><span>Copiar este arquivo para o pendrive.</span></label></li>
+        <li><label><input type="checkbox" data-campo="prof.check2"><span>Copiar para o pendrive este arquivo e a versão da turma (encontro-3-turma.html).</span></label></li>
         <li><label><input type="checkbox" data-campo="prof.check3"><span>Colar e abrir o arquivo em todos os computadores (Área de Trabalho).</span></label></li>
         <li><label><input type="checkbox" data-campo="prof.check4"><span>Desligar o Wi-Fi/cabo de um computador e testar o simulador e o botão de salvar.</span></label></li>
         <li><label><input type="checkbox" data-campo="prof.check5"><span>Abrir a tela “Projetar” no computador do projetor e testar as setas do teclado.</span></label></li>
@@ -1222,7 +1223,7 @@ document.addEventListener('change', aoMudar);
 
 function contarChecklist(){
   var cx = $$('#lista-check input'), n = cx.filter(function(c){ return c.checked; }).length;
-  $('#contador-check').textContent = n + '/' + cx.length;
+  var cc = $('#contador-check'); if (cc) cc.textContent = n + '/' + cx.length;
 }
 contarChecklist();
 
@@ -1286,6 +1287,8 @@ function rota(){
   if (alvo.id === 'projetar') mostrarSlide(slideAtual);
 }
 window.addEventListener('hashchange', rota);
+// O link de pular não pode mudar o hash: #principal não é uma tela e a rota cairia na primeira aba.
+$('.pular').addEventListener('click', function(e){ e.preventDefault(); $('#principal').focus(); });
 
 /* ---------------- Projeção ---------------- */
 var slides = $$('[data-slide]'), slideAtual = 0;
