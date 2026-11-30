@@ -28,7 +28,7 @@ export default function HeroConsole() {
   const [botPrompt, setBotPrompt] = useState<'normal' | 'emergency'>('emergency');
 
   return (
-    <div className="w-full max-w-4xl mx-auto mt-10 rounded-2xl bg-painel border border-linha shadow-2xl overflow-hidden text-left transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+    <div className="w-full text-left">
       {/* Console Top Window Bar */}
       <div className="px-4 py-3 bg-fundo border-b border-linha flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">

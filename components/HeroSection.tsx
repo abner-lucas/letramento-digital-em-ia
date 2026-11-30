@@ -110,19 +110,8 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 56, clipPath: 'inset(8% 6% 0% 6% round 48px)' }}
           animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 32px)' }}
           transition={{ duration: 1.1, ease: EASE, delay: base + 0.8 }}
-          className="palco grao mt-14 rounded-[2rem] bg-fundo p-3 shadow-2xl shadow-black/20 sm:p-5"
+          className="palco grao mx-auto mt-14 max-w-4xl overflow-hidden rounded-[2rem] border border-linha bg-painel shadow-2xl shadow-black/20"
         >
-          <div className="mb-3 flex items-center justify-between px-2 font-mono text-xs text-tinta-3">
-            <span className="flex items-center gap-2">
-              <span aria-hidden className="flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-urucum" />
-                <span className="h-2.5 w-2.5 rounded-full bg-tucupi" />
-                <span className="h-2.5 w-2.5 rounded-full bg-igarape" />
-              </span>
-              laboratório ao vivo
-            </span>
-            <span>experimente →</span>
-          </div>
           <HeroConsole />
         </motion.div>
 
