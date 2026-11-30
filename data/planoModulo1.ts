@@ -56,8 +56,6 @@ export interface Encontro {
   topicos: string;
   objetivo: string;
   duracao: number;
-  selo: string;
-  corSelo: string;
   ferramentas: string[];
   blocos: Bloco[];
   /** Como a participação de cada aluno fica registrada para o professor. */
@@ -74,7 +72,7 @@ export const PLANO = {
   resumo:
     'Roteiro do professor para 3 encontros presenciais de 150 minutos, cobrindo os Tópicos 3 a 8 do Módulo 1 — "Como a Inteligência Artificial Pensa?" (os Tópicos 1 e 2 já foram vistos em encontro anterior).',
   logica:
-    'O Encontro 1 apresenta os tipos de IA e como ela lê o texto em tokens. O Encontro 2 abre a máquina por dentro: embeddings e o caminho completo da pergunta até a resposta. O Encontro 3 trata de como usar a IA com critério: alucinações, limites e as regras de ouro. Todos seguem o mesmo formato: abertura no Mentimeter, oficinas com celular registradas no Padlet, avaliação gamificada no Kahoot, bilhete de saída no Mentimeter e selo digital ao final.',
+    'O Encontro 1 apresenta os tipos de IA e como ela lê o texto em tokens. O Encontro 2 abre a máquina por dentro: embeddings e o caminho completo da pergunta até a resposta. O Encontro 3 trata de como usar a IA com critério: alucinações, limites e as regras de ouro. Todos seguem o mesmo formato: abertura no Mentimeter, oficinas com celular registradas no Padlet, avaliação gamificada no Kahoot e bilhete de saída no Mentimeter.',
   coleta:
     'O site não guarda respostas. Tudo o que os alunos produzem fica na sua conta: postagens no Padlet (com nome do autor), respostas no Mentimeter (aba "Resultados" de cada apresentação) e notas no Kahoot (relatório ao final de cada jogo, exportável em planilha).',
 };
@@ -147,15 +145,12 @@ export const ENCONTROS: Encontro[] = [
     topicos: 'Tópicos 3 (Os diferentes tipos de IA) e 4 (Como a IA "lê" o que você escreve: os tokens)',
     objetivo: 'O aluno distingue os diferentes tipos de IA do dia a dia e explica, com as próprias palavras, o que é um token e por que algumas palavras viram mais pedaços que outras.',
     duracao: 150,
-    selo: 'Explorador de Tokens — Nível 1',
-    corSelo: '#34d399',
     ferramentas: [
       'Mentimeter — nuvem de palavras da abertura e bilhete de saída',
       'Padlet — mural dos tipos de IA + ficha da oficina de tokens',
       'Tiktokenizer ou OpenAI Tokenizer — oficina de tokens no celular',
       'tldraw — mapa de significados + desenho do caminho da resposta',
       'Kahoot — quiz gamificado (10 itens)',
-      'Selo digital "Explorador de Tokens — Nível 1" (gerado no site)',
       'Celulares/notebooks liberados nas oficinas',
     ],
     blocos: [
@@ -220,12 +215,11 @@ export const ENCONTROS: Encontro[] = [
         recursos: [kahootRecurso('Kahoot "Tipos de IA e tokens"', KAHOOT.e1), mentiRecurso('Mentimeter do Encontro 1 (slides 6–7)', 'e1')],
       },
       {
-        inicio: 145, fim: 150, titulo: 'Selo digital + gancho para o Encontro 2', ferramenta: 'Site',
+        inicio: 145, fim: 150, titulo: 'Encerramento + gancho para o Encontro 2', ferramenta: 'Site',
         descricao: [
-          'Os alunos geram o selo "Explorador de Tokens — Nível 1" na página da turma e salvam a imagem. Reconheça a dupla com o diagrama do caminho da resposta mais claro.',
+          'Reconheça a dupla com o diagrama do caminho da resposta mais claro.',
           'Anuncie: "no próximo encontro vamos abrir a máquina e seguir o caminho da sua pergunta até a resposta".',
         ],
-        recursos: [{ nome: 'Gerador do selo — Nível 1', ferramenta: 'Site', ancora: 'selo-1' }],
       },
     ],
     registro: [
@@ -234,7 +228,7 @@ export const ENCONTROS: Encontro[] = [
       'Kahoot: nota e acertos de cada aluno no relatório do jogo.',
       'Mentimeter: nuvem de palavras, respostas abertas e autoavaliação da turma.',
     ],
-    recompensa: 'Selo digital "Explorador de Tokens — Nível 1" + reconhecimento da dupla com o diagrama do caminho da resposta mais claro.',
+    recompensa: 'Reconhecimento da dupla com o diagrama do caminho da resposta mais claro.',
   },
   {
     id: 'encontro-2',
@@ -243,14 +237,11 @@ export const ENCONTROS: Encontro[] = [
     topicos: 'Tópico 5 (O passo a passo: o que acontece quando você digita), com embeddings e a previsão da próxima palavra',
     objetivo: 'O aluno explica o que é um embedding, reconhece que palavras parecidas ficam "perto" no mapa da linguagem e descreve os 5 passos que a IA percorre entre a pergunta e a resposta.',
     duracao: 150,
-    selo: 'Navegador do Pipeline — Nível 2',
-    corSelo: '#60a5fa',
     ferramentas: [
       'Mentimeter — retomada, conferências rápidas, ranking dos 5 passos e bilhete de saída',
       'Site (página da turma) — mapa das palavras e caminho da resposta animado',
       'Padlet — 5 colunas do caminho da resposta',
       'Kahoot — quiz gamificado (10 itens)',
-      'Selo digital "Navegador do Pipeline — Nível 2" (gerado no site)',
       'Celulares/notebooks liberados nas oficinas',
     ],
     blocos: [
@@ -297,12 +288,11 @@ export const ENCONTROS: Encontro[] = [
         recursos: [mentiRecurso('Mentimeter do Encontro 2 (slides 6–8)', 'e2')],
       },
       {
-        inicio: 145, fim: 150, titulo: 'Selo digital + gancho para o Encontro 3', ferramenta: 'Site',
+        inicio: 145, fim: 150, titulo: 'Encerramento + gancho para o Encontro 3', ferramenta: 'Site',
         descricao: [
-          'Os alunos geram o selo "Navegador do Pipeline — Nível 2". Reconheça o grupo com a explicação mais clara no Padlet.',
+          'Reconheça o grupo com a explicação mais clara no Padlet.',
           'Anuncie: "no próximo encontro vamos descobrir por que a IA às vezes erra com toda a confiança do mundo — e o que fazer sobre isso".',
         ],
-        recursos: [{ nome: 'Gerador do selo — Nível 2', ferramenta: 'Site', ancora: 'selo-2' }],
       },
     ],
     registro: [
@@ -310,14 +300,13 @@ export const ENCONTROS: Encontro[] = [
       'Kahoot: nota e acertos de cada aluno no relatório do jogo.',
       'Mentimeter: votações, ranking e autoavaliação da turma.',
     ],
-    recompensa: 'Selo digital "Navegador do Pipeline — Nível 2" + reconhecimento do grupo com a explicação mais clara do caminho da resposta.',
+    recompensa: 'Reconhecimento do grupo com a explicação mais clara do caminho da resposta.',
     material: [
       { tipo: 'Apostila', nome: 'Apostila do Módulo 1 (PDF oficial)', href: '/apostilas/modulo-1-fundamentos.pdf', nota: 'Tópico 5 — O passo a passo: o que acontece quando você digita.' },
       { tipo: 'Site', nome: 'Seção 5 — Os Embeddings (mapa de coordenadas)', href: '/modulo/1#embeddings-floresta', nota: 'Texto-base para revelar o conceito depois do agrupamento.' },
       { tipo: 'Site', nome: 'Seção 6 — Probabilidade e limites', href: '/modulo/1#alucinacoes', nota: 'Apoio para "a próxima palavra mais provável" (40–55 min).' },
       { tipo: 'Projetar', nome: 'Mapa das palavras (para projetar)', href: '/plano/modulo-1/turma#embeddings', nota: 'Mesma atividade dos alunos; use para a revelação no telão.' },
       { tipo: 'Projetar', nome: 'Caminho da resposta animado (para projetar)', href: '/plano/modulo-1/turma#pipeline', nota: 'Frase "Escreva um poema sobre o rio Guamá" pelos 5 passos.' },
-      { tipo: 'Projetar', nome: 'Gerador do selo — Nível 2', href: '/plano/modulo-1/turma#selo-2' },
     ],
     gabarito: [
       {
@@ -356,14 +345,11 @@ export const ENCONTROS: Encontro[] = [
     topicos: 'Tópicos 6 (Por que a IA erra? Alucinações e limites), 7 (A IA não pensa como gente — e tudo bem) e 8 (Uso ético e responsável: as regras de ouro)',
     objetivo: 'O aluno reconhece quando uma IA pode alucinar, entende por que ela não "pensa" como um ser humano e aplica as 4 regras de ouro do uso responsável em situações reais.',
     duracao: 150,
-    selo: 'Pensador Crítico de IA — Nível 3',
-    corSelo: '#a78bfa',
     ferramentas: [
       'Mentimeter — um slide por etapa: retomada, instruções, nuvem das alucinações, votação, discussão e bilhete de saída',
       'ChatGPT, Claude, Gemini ou DeepSeek — oficina da caça às alucinações',
       'Padlet — ficha da oficina, "arriscado x seguro" e "crie seu caso"',
       'Kahoot — "Casos do dia a dia" e quiz final',
-      'Selo digital "Pensador Crítico de IA — Nível 3" (gerado no site)',
       'Celulares/notebooks liberados nas oficinas',
     ],
     blocos: [
@@ -426,12 +412,11 @@ export const ENCONTROS: Encontro[] = [
         recursos: [kahootRecurso('Kahoot "Quiz final"', KAHOOT.e3final), mentiRecurso('Mentimeter do Encontro 3 (slides 13–16)', 'e3')],
       },
       {
-        inicio: 145, fim: 150, titulo: 'Selo digital + missão para a próxima aula', ferramenta: 'Site',
+        inicio: 145, fim: 150, titulo: 'Encerramento + missão para a próxima aula', ferramenta: 'Mentimeter',
         descricao: [
-          'Os alunos geram o selo "Pensador Crítico de IA — Nível 3".',
           'Repasse a "Sua missão para a próxima aula" do material: abrir um assistente de IA, pedir para explicar o que é um token para um estudante do ensino médio, testar uma alucinação sobre o próprio bairro e trazer uma descoberta para compartilhar.',
         ],
-        recursos: [{ nome: 'Gerador do selo — Nível 3', ferramenta: 'Site', ancora: 'selo-3' }, mentiRecurso('Mentimeter do Encontro 3 (slide 17: selo + missão)', 'e3')],
+        recursos: [mentiRecurso('Mentimeter do Encontro 3 (slide 17: missão)', 'e3')],
       },
     ],
     registro: [
@@ -439,7 +424,7 @@ export const ENCONTROS: Encontro[] = [
       'Kahoot: notas dos dois jogos (casos do dia a dia e quiz final).',
       'Mentimeter: nuvem das alucinações, discussão, ranking e autoavaliação.',
     ],
-    recompensa: 'Selo digital "Pensador Crítico de IA — Nível 3" + reconhecimento da dupla que melhor flagrou uma alucinação real.',
+    recompensa: 'Reconhecimento da dupla que melhor flagrou uma alucinação real.',
     material: [
       { tipo: 'Offline', nome: 'Plano B — aula completa sem internet (arquivo único)', href: '/plano-b/encontro-3-offline.html', nota: 'Para laboratório sem rede: plano do professor, laboratório da turma e modo projeção. Fica no computador do professor: traz os gabaritos.' },
       { tipo: 'Offline', nome: 'Plano B — versão da turma (sem gabaritos)', href: '/plano-b/encontro-3-turma.html', nota: 'Esta é a cópia que vai para os computadores dos alunos: só laboratório e projeção. Salve (Ctrl+S) e copie com pendrive.' },
@@ -448,7 +433,6 @@ export const ENCONTROS: Encontro[] = [
       { tipo: 'Site', nome: 'Seção 7 — A IA não pensa como gente', href: '/modulo/1#ia-nao-pensa', nota: 'Apoio para a discussão dos 55–70 min.' },
       { tipo: 'Site', nome: 'Seção 8 — As 4 regras de ouro', href: '/modulo/1#regras-de-ouro', nota: 'Texto-base antes do Kahoot "Casos do dia a dia".' },
       { tipo: 'Projetar', nome: 'Arriscado × seguro (para projetar)', href: '/plano/modulo-1/turma#arriscado-seguro', nota: 'Treine com a turma antes de postarem no Padlet.' },
-      { tipo: 'Projetar', nome: 'Gerador do selo — Nível 3', href: '/plano/modulo-1/turma#selo-3' },
     ],
     gabarito: [
       {

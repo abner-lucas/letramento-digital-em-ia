@@ -3,7 +3,7 @@ import { ExternalLink, KeyRound } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import QRCode from '@/components/plano/QRCode';
-import { ClassificadorRisco, GeradorSelo, MapaEmbeddings, PipelineAnimado } from '@/components/plano/Atividades';
+import { ClassificadorRisco, MapaEmbeddings, PipelineAnimado } from '@/components/plano/Atividades';
 import { Revelar } from '@/components/movimento/Revelar';
 import { CurvasDeNivel, Etiqueta, Palavras } from '@/components/rio/Rio';
 import { IndicadorSecoes } from '@/components/movimento/Navegacao';
@@ -207,9 +207,6 @@ export default function TurmaModulo1() {
             <Bloco id="quiz-1" minutos="125–145 min" titulo="Quiz do Encontro 1">
               <CodigoNaTela ferramenta="Kahoot" site="kahoot.it" />
             </Bloco>
-            <Bloco id="selo-1" minutos="145–150 min" titulo={`Seu selo: ${e1.selo}`}>
-              <GeradorSelo titulo="Explorador de Tokens" nivel="Nível 1" cor={e1.corSelo} />
-            </Bloco>
           </div>
         </div>
 
@@ -237,9 +234,6 @@ export default function TurmaModulo1() {
             </Bloco>
             <Bloco id="quiz-2" minutos="95–125 min" titulo="Quiz do Encontro 2">
               <CodigoNaTela ferramenta="Kahoot" site="kahoot.it" />
-            </Bloco>
-            <Bloco id="selo-2" minutos="145–150 min" titulo={`Seu selo: ${e2.selo}`}>
-              <GeradorSelo titulo="Navegador do Pipeline" nivel="Nível 2" cor={e2.corSelo} />
             </Bloco>
           </div>
         </div>
@@ -291,9 +285,6 @@ export default function TurmaModulo1() {
             </Bloco>
             <Bloco id="quiz-final" minutos="130–145 min" titulo="Quiz final do Módulo 1">
               <CodigoNaTela ferramenta="Kahoot" site="kahoot.it" />
-            </Bloco>
-            <Bloco id="selo-3" minutos="145–150 min" titulo={`Seu selo: ${e3.selo}`}>
-              <GeradorSelo titulo="Pensador Crítico de IA" nivel="Nível 3" cor={e3.corSelo} />
             </Bloco>
           </div>
         </div>

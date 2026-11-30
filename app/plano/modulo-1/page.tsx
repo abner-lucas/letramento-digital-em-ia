@@ -12,6 +12,8 @@ import { ENCONTROS_VISIVEIS as ENCONTROS, LINKS_PROFESSOR, NOTION_URL, PLANO, SI
 export const metadata: Metadata = {
   title: 'Plano de aula do Módulo 1 (Roteiro do Professor)',
   description: PLANO.resumo,
+  // Sem link no site e fora dos buscadores: a página traz gabaritos.
+  robots: { index: false, follow: false },
 };
 
 const TURMA = '/plano/modulo-1/turma';
@@ -244,7 +246,7 @@ export default function PlanoModulo1() {
                   </ul>
                 </Revelar>
                 <Revelar atraso={0.08} className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-5">
-                  <h3 className="flex items-center gap-2 text-sm font-bold text-tinta"><Trophy className="h-4 w-4 text-amber-700 dark:text-amber-300" /> Recompensa do encontro</h3>
+                  <h3 className="flex items-center gap-2 text-sm font-bold text-tinta"><Trophy className="h-4 w-4 text-amber-700 dark:text-amber-300" /> Reconhecimento do encontro</h3>
                   <p className="mt-2 text-sm leading-relaxed text-tinta-2">{e.recompensa}</p>
                 </Revelar>
               </div>

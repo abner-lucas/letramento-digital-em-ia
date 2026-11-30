@@ -15,7 +15,6 @@ const navLinks = [
   { label: 'Método', href: '/#metodologia', id: 'metodologia' },
   { label: 'Apostilas', href: '/#apostilas', id: 'apostilas' },
   { label: 'Dúvidas', href: '/#faq', id: 'faq' },
-  { label: 'Professor', href: '/plano/modulo-1', id: 'professor' },
 ];
 
 /** Marca: duas fichas de token encaixadas, "IA" em destaque. */
@@ -62,7 +61,6 @@ export default function Navbar() {
   }, [aberto]);
 
   const estaAtivo = (id: string) => {
-    if (id === 'professor') return pathname.startsWith('/plano');
     if (naInicial) return ativa === id || (id === 'inicio' && !ativa);
     return id === 'modulos' && (pathname.startsWith('/modulo') || pathname.startsWith('/apostila'));
   };
@@ -98,7 +96,7 @@ export default function Navbar() {
                     )}
                     <Link
                       href={link.href}
-                      aria-current={atual ? (naInicial && link.id !== 'professor' ? 'true' : 'page') : undefined}
+                      aria-current={atual ? (naInicial ? 'true' : 'page') : undefined}
                       className={`relative block whitespace-nowrap rounded-xl px-3.5 py-2 transition-colors duration-200 ${
                         atual ? 'text-fundo' : 'hover:text-tinta'
                       }`}
