@@ -36,7 +36,7 @@ export default function SumarioModulo({ secoes }: { secoes: { id: string; title:
               <a
                 href={`#${s.id}`}
                 aria-current={atual ? 'location' : undefined}
-                className={`relative block min-h-9 text-xs p-2 rounded-md transition-colors leading-snug ${
+                className={`relative block min-h-9 text-sm py-2 px-2.5 rounded-md transition-colors leading-snug ${
                   atual ? 'text-destaque font-semibold' : 'text-tinta-2 hover:text-destaque'
                 }`}
               >

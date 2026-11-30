@@ -55,7 +55,7 @@ export default function PerguntasFrequentes({ itens }: { itens: Pergunta[] }) {
                   transition={{ duration: 0.4, ease: EASE }}
                   className="overflow-hidden"
                 >
-                  <p className="text-sm text-tinta-2 leading-relaxed px-6 pb-6 pl-12 [text-wrap:pretty]">{faq.a}</p>
+                  <p className="text-[15px] text-tinta-2 leading-relaxed px-6 pb-6 pl-12 [text-wrap:pretty]">{faq.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

@@ -84,7 +84,7 @@ export function IndicadorSecoes({ secoes }: { secoes: { id: string; rotulo: stri
           return (
             <li key={s.id}>
               <a href={`#${s.id}`} aria-current={atual ? 'true' : undefined} className="group flex items-center gap-3 focus-visible:outline-none">
-                <span className="pointer-events-none translate-x-2 rounded-full border border-linha bg-painel/95 px-2.5 py-1 font-mono text-[11px] text-tinta opacity-0 backdrop-blur transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+                <span className="pointer-events-none translate-x-2 rounded-full border border-linha bg-painel/95 px-2.5 py-1 font-mono text-xs text-tinta opacity-0 backdrop-blur transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
                   {String(i + 1).padStart(2, '0')} · {s.rotulo}
                 </span>
                 <span

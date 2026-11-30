@@ -37,10 +37,10 @@ function CartaoMaterial({ m }: { m: Material }) {
       <span className="flex items-center gap-2">
         <Icone className="h-4 w-4 shrink-0 text-destaque" />
         <span className="flex-1 font-semibold text-tinta">{m.nome}</span>
-        {pdf ? <ExternalLink className="h-3.5 w-3.5 shrink-0" /> : <ArrowRight className="h-3.5 w-3.5 shrink-0" />}
+        {pdf ? <ExternalLink className="h-4 w-4 shrink-0" /> : <ArrowRight className="h-4 w-4 shrink-0" />}
       </span>
-      <span className="mt-1 block text-[11px] uppercase tracking-wide text-tinta-3">{m.tipo}</span>
-      {m.nota && <span className="mt-1 block text-xs leading-snug text-tinta-3">{m.nota}</span>}
+      <span className="mt-1 block text-xs uppercase tracking-wide text-tinta-3">{m.tipo}</span>
+      {m.nota && <span className="mt-1 block text-sm leading-snug text-tinta-2">{m.nota}</span>}
     </>
   );
   const classe = 'block rounded-xl border border-linha bg-fundo px-4 py-3 text-sm text-tinta transition-colors hover:border-linha-forte';
@@ -60,19 +60,19 @@ function CartaoRecurso({ r }: { r: Recurso }) {
   const conteudo = (
     <>
       <span className="flex items-center gap-2">
-        <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${COR[r.ferramenta]}`}>{r.ferramenta}</span>
+        <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${COR[r.ferramenta]}`}>{r.ferramenta}</span>
         <span className="flex-1 font-semibold text-tinta">{r.nome}</span>
-        {destino && (externo ? <ExternalLink className="h-3.5 w-3.5 shrink-0" /> : <ArrowRight className="h-3.5 w-3.5 shrink-0" />)}
+        {destino && (externo ? <ExternalLink className="h-4 w-4 shrink-0" /> : <ArrowRight className="h-4 w-4 shrink-0" />)}
       </span>
-      {r.acesso && <span className="mt-1.5 block text-[11px] leading-snug text-tinta-3">{r.acesso}</span>}
+      {r.acesso && <span className="mt-1.5 block text-xs leading-snug text-tinta-3">{r.acesso}</span>}
       {r.coleta && (
-        <span className="mt-1 flex gap-1.5 text-[11px] leading-snug text-destaque/90">
-          <Inbox className="mt-0.5 h-3 w-3 shrink-0" /> {r.coleta}
+        <span className="mt-1 flex gap-1.5 text-xs leading-snug text-destaque/90">
+          <Inbox className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {r.coleta}
         </span>
       )}
     </>
   );
-  const classe = 'block rounded-lg border border-linha bg-fundo px-3 py-2.5 text-xs text-tinta transition-colors hover:border-linha-forte';
+  const classe = 'block rounded-lg border border-linha bg-fundo px-3.5 py-3 text-sm text-tinta transition-colors hover:border-linha-forte';
   if (!destino) return <span className={classe}>{conteudo}</span>;
   return externo ? (
     <a href={destino} target="_blank" rel="noopener noreferrer" className={classe}>

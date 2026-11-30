@@ -85,7 +85,7 @@ ${formato}`;
   return (
     <div className="bg-cartao rounded-xl border border-linha shadow-xs overflow-hidden">
       {/* Header */}
-      <div className="p-6 border-b border-linha palco grao bg-fundo text-white">
+      <div className="p-6 border-b border-linha palco grao bg-fundo text-tinta">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-destaque uppercase tracking-wider mb-1">
@@ -95,14 +95,14 @@ ${formato}`;
             <h3 className="text-xl sm:text-2xl font-bold font-display text-tinta">
               Laboratório Interativo da Matriz PACIF
             </h3>
-            <p className="text-xs sm:text-sm text-tinta-2 mt-1">
+            <p className="text-sm text-tinta-2 mt-1">
               Monte comandos inquebráveis combinando os 5 blocos: Papel, Ação, Contexto, Instruções e Formato.
             </p>
           </div>
 
           <button
             onClick={handleReset}
-            className="px-3 py-1.5 text-xs text-tinta-2 hover:text-white palco bg-painel hover:bg-cartao-2 rounded-md transition-colors flex items-center gap-1.5"
+            className="px-3.5 py-2 text-sm text-tinta-2 hover:text-tinta palco bg-painel hover:bg-cartao-2 rounded-md transition-colors flex items-center gap-1.5"
             title="Restaurar padrão"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -117,7 +117,7 @@ ${formato}`;
             <button
               key={idx}
               type="button" aria-pressed={selectedPresetIndex === idx} onClick={() => handleSelectPreset(idx)}
-              className={`px-3 py-1 text-xs rounded-md font-medium transition-colors ${
+              className={`px-3.5 py-1.5 text-xs sm:text-sm rounded-md font-medium transition-colors ${
                 selectedPresetIndex === idx
                   ? 'bg-tucupi text-sobre-destaque font-semibold shadow-xs'
                   : 'palco bg-painel text-tinta-2 hover:bg-cartao-2'
@@ -141,96 +141,96 @@ ${formato}`;
           </div>
 
           {/* [P] Papel */}
-          <div className="p-3.5 bg-cartao rounded-lg border border-linha shadow-2xs">
-            <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="pacif-papel" className="text-xs font-bold text-destaque flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded bg-destaque/15 text-destaque flex items-center justify-center font-mono text-xs">P</span>
+          <div className="p-4 bg-cartao rounded-lg border border-linha shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label htmlFor="pacif-papel" className="text-sm font-bold text-destaque flex items-center gap-1.5">
+                <span className="w-6 h-6 rounded bg-destaque/15 text-destaque flex items-center justify-center font-mono text-xs">P</span>
                 <span>[P] Papel — Quem a IA deve ser?</span>
               </label>
-              <span className="text-[11px] text-tinta-3">Atribuição de persona / profissão</span>
+              <span className="text-xs text-tinta-3">Atribuição de persona / profissão</span>
             </div>
             <textarea
               id="pacif-papel"
               value={papel}
               onChange={(e) => setPapel(e.target.value)}
               rows={2}
-              className="w-full text-xs text-tinta bg-painel/50 border border-linha rounded p-2 focus:bg-cartao focus:outline-none focus:ring-1 focus:ring-destaque"
+              className="w-full text-sm text-tinta bg-painel/50 border border-linha rounded-md p-2.5 focus:bg-cartao focus:outline-none focus:ring-1 focus:ring-destaque"
               placeholder="Ex: Você é um professor paraense..."
             />
           </div>
 
           {/* [A] Ação */}
-          <div className="p-3.5 bg-cartao rounded-lg border border-linha shadow-2xs">
-            <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="pacif-acao" className="text-xs font-bold text-blue-800 dark:text-blue-200 flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded bg-blue-500/15 text-blue-800 dark:text-blue-200 flex items-center justify-center font-mono text-xs">A</span>
+          <div className="p-4 bg-cartao rounded-lg border border-linha shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label htmlFor="pacif-acao" className="text-sm font-bold text-blue-800 dark:text-blue-200 flex items-center gap-1.5">
+                <span className="w-6 h-6 rounded bg-blue-500/15 text-blue-800 dark:text-blue-200 flex items-center justify-center font-mono text-xs">A</span>
                 <span>[A] Ação — O que ela deve fazer?</span>
               </label>
-              <span className="text-[11px] text-tinta-3">Verbo central e tarefa</span>
+              <span className="text-xs text-tinta-3">Verbo central e tarefa</span>
             </div>
             <textarea
               id="pacif-acao"
               value={acao}
               onChange={(e) => setAcao(e.target.value)}
               rows={2}
-              className="w-full text-xs text-tinta bg-painel/50 border border-linha rounded p-2 focus:bg-cartao focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-full text-sm text-tinta bg-painel/50 border border-linha rounded-md p-2.5 focus:bg-cartao focus:outline-none focus:ring-1 focus:ring-blue-500"
               placeholder="Ex: Explique as causas da revolta..."
             />
           </div>
 
           {/* [C] Contexto */}
-          <div className="p-3.5 bg-cartao rounded-lg border border-linha shadow-2xs">
-            <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="pacif-contexto" className="text-xs font-bold text-indigo-800 dark:text-indigo-200 flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded bg-indigo-500/15 text-indigo-800 dark:text-indigo-200 flex items-center justify-center font-mono text-xs">C</span>
+          <div className="p-4 bg-cartao rounded-lg border border-linha shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label htmlFor="pacif-contexto" className="text-sm font-bold text-indigo-800 dark:text-indigo-200 flex items-center gap-1.5">
+                <span className="w-6 h-6 rounded bg-indigo-500/15 text-indigo-800 dark:text-indigo-200 flex items-center justify-center font-mono text-xs">C</span>
                 <span>[C] Contexto — Qual o cenário e o público?</span>
               </label>
-              <span className="text-[11px] text-tinta-3">Público-alvo e localização</span>
+              <span className="text-xs text-tinta-3">Público-alvo e localização</span>
             </div>
             <textarea
               id="pacif-contexto"
               value={contexto}
               onChange={(e) => setContexto(e.target.value)}
               rows={2}
-              className="w-full text-xs text-tinta bg-painel/50 border border-linha rounded p-2 focus:bg-cartao focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full text-sm text-tinta bg-painel/50 border border-linha rounded-md p-2.5 focus:bg-cartao focus:outline-none focus:ring-1 focus:ring-indigo-500"
               placeholder="Ex: Para alunos do ensino médio de Belém..."
             />
           </div>
 
           {/* [I] Instruções */}
-          <div className="p-3.5 bg-cartao rounded-lg border border-linha shadow-2xs">
-            <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="pacif-instrucoes" className="text-xs font-bold text-amber-800 dark:text-amber-200 flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-200 flex items-center justify-center font-mono text-xs">I</span>
+          <div className="p-4 bg-cartao rounded-lg border border-linha shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label htmlFor="pacif-instrucoes" className="text-sm font-bold text-amber-800 dark:text-amber-200 flex items-center gap-1.5">
+                <span className="w-6 h-6 rounded bg-amber-500/15 text-amber-800 dark:text-amber-200 flex items-center justify-center font-mono text-xs">I</span>
                 <span>[I] Instruções — Regras restritivas e limites</span>
               </label>
-              <span className="text-[11px] text-tinta-3">O que é proibido / obrigatório</span>
+              <span className="text-xs text-tinta-3">O que é proibido / obrigatório</span>
             </div>
             <textarea
               id="pacif-instrucoes"
               value={instrucoes}
               onChange={(e) => setInstrucoes(e.target.value)}
               rows={2}
-              className="w-full text-xs text-tinta bg-painel/50 border border-linha rounded p-2 focus:bg-cartao focus:outline-none focus:ring-1 focus:ring-amber-500"
+              className="w-full text-sm text-tinta bg-painel/50 border border-linha rounded-md p-2.5 focus:bg-cartao focus:outline-none focus:ring-1 focus:ring-amber-500"
               placeholder="Ex: Não use termos acadêmicos sem explicar..."
             />
           </div>
 
           {/* [F] Formato */}
-          <div className="p-3.5 bg-cartao rounded-lg border border-linha shadow-2xs">
-            <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="pacif-formato" className="text-xs font-bold text-purple-800 dark:text-purple-200 flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded bg-purple-500/15 text-purple-800 dark:text-purple-200 flex items-center justify-center font-mono text-xs">F</span>
+          <div className="p-4 bg-cartao rounded-lg border border-linha shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label htmlFor="pacif-formato" className="text-sm font-bold text-purple-800 dark:text-purple-200 flex items-center gap-1.5">
+                <span className="w-6 h-6 rounded bg-purple-500/15 text-purple-800 dark:text-purple-200 flex items-center justify-center font-mono text-xs">F</span>
                 <span>[F] Formato — A embalagem visual da resposta</span>
               </label>
-              <span className="text-[11px] text-tinta-3">Tópicos, linhas, tabela</span>
+              <span className="text-xs text-tinta-3">Tópicos, linhas, tabela</span>
             </div>
             <textarea
               id="pacif-formato"
               value={formato}
               onChange={(e) => setFormato(e.target.value)}
               rows={2}
-              className="w-full text-xs text-tinta bg-painel/50 border border-linha rounded p-2 focus:bg-cartao focus:outline-none focus:ring-1 focus:ring-purple-500"
+              className="w-full text-sm text-tinta bg-painel/50 border border-linha rounded-md p-2.5 focus:bg-cartao focus:outline-none focus:ring-1 focus:ring-purple-500"
               placeholder="Ex: Em 3 partes numeradas..."
             />
           </div>
@@ -240,13 +240,13 @@ ${formato}`;
         <div className="lg:col-span-5 p-6 flex flex-col justify-between bg-cartao">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-tinta">
+              <div className="flex items-center gap-1.5 text-sm font-semibold text-tinta">
                 <Sparkles className="w-4 h-4 text-destaque" />
                 <span>Super-Prompt Blindado Gerado</span>
               </div>
               <button
                 onClick={handleCopy}
-                className="px-3 py-1.5 text-xs font-medium bg-destaque/10 text-destaque hover:bg-destaque/15 border border-destaque/25 rounded-md transition-colors flex items-center gap-1.5"
+                className="px-3.5 py-1.5 text-xs sm:text-sm font-medium bg-destaque/10 text-destaque hover:bg-destaque/15 border border-destaque/25 rounded-md transition-colors flex items-center gap-1.5"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-destaque" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Copiado!' : 'Copiar Comando'}</span>
@@ -254,18 +254,20 @@ ${formato}`;
             </div>
 
             {/* Prompt preview container */}
-            <div className="p-4 palco grao bg-fundo text-tinta rounded-lg border border-linha font-mono text-xs leading-relaxed whitespace-pre-wrap max-h-[380px] overflow-y-auto">
+            <div className="p-4 palco grao bg-fundo text-tinta rounded-lg border border-linha font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap max-h-[380px] overflow-y-auto">
               {generatedPrompt}
             </div>
 
             {/* Pedagogical Note from Slide 14 */}
-            <div className="mt-4 p-3.5 bg-destaque/10 border border-destaque/25 rounded-lg text-xs text-tinta">
-              <span className="font-semibold block mb-0.5">Por que este comando é blindado?</span>
-              A blindagem estrutural da Matriz PACIF fecha as brechas estatísticas do modelo de linguagem. Ao preencher os 5 blocos, você reduz o risco de respostas vagas e alucinações a quase zero.
+            <div className="mt-4 p-4 bg-destaque/10 border border-destaque/25 rounded-lg text-sm text-tinta">
+              <span className="font-semibold block mb-1">Por que este comando é blindado?</span>
+              <p className="text-tinta-2 leading-relaxed">
+                A blindagem estrutural da Matriz PACIF fecha as brechas estatísticas do modelo de linguagem. Ao preencher os 5 blocos, você reduz o risco de respostas vagas e alucinações a quase zero.
+              </p>
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-linha-suave flex items-center justify-between text-xs text-tinta-3">
+          <div className="mt-6 pt-4 border-t border-linha-suave flex items-center justify-between text-xs sm:text-sm text-tinta-3">
             <span>Pronto para colar em qualquer IA gratuita</span>
             <span className="font-mono tabular-nums">5 de 5 Blocos Ativos</span>
           </div>

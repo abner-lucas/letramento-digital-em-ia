@@ -27,9 +27,9 @@ export function Marca({ compacta = false }: { compacta?: boolean }) {
         <span className="ml-[2px] grid h-8 place-items-center rounded-r-lg bg-tucupi pl-1 pr-2 text-sobre-destaque">IA</span>
       </span>
       {!compacta && (
-        <span className="font-display text-[15px] font-extrabold leading-none tracking-tight text-tinta">
+        <span className="font-display text-base font-extrabold leading-none tracking-tight text-tinta">
           Letramento
-          <span className="block text-[11px] font-medium tracking-normal text-tinta-3">digital em IA</span>
+          <span className="block text-xs font-medium tracking-normal text-tinta-3">digital em IA</span>
         </span>
       )}
     </span>

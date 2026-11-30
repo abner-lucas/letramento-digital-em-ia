@@ -153,7 +153,7 @@ export function MapaEmbeddings() {
         <button type="button" onClick={() => setRevelado(true)} className={botaoPrimario} disabled={soltas.length > 0}>
           <Sparkles className="h-4 w-4" /> Revelar o mapa da IA
         </button>
-        {soltas.length > 0 && <span className="text-xs text-tinta-3">Agrupe todas as palavras para revelar.</span>}
+        {soltas.length > 0 && <span className="text-sm text-tinta-3">Agrupe todas as palavras para revelar.</span>}
       </div>
 
       <AnimatePresence>
@@ -174,11 +174,11 @@ export function MapaEmbeddings() {
                 {Object.entries(GRUPOS_REFERENCIA).map(([nome, palavras], i) => (
                   <div key={nome} className={`rounded-lg border p-3 ${CORES_GRUPO[i]}`}>
                     <span className="text-xs font-bold uppercase tracking-wider">{nome}</span>
-                    <p className="mt-1 font-mono text-xs text-tinta">{palavras.join(' · ')}</p>
+                    <p className="mt-1 font-mono text-sm text-tinta">{palavras.join(' · ')}</p>
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-tinta-2">
+              <p className="mt-3 text-sm leading-relaxed text-tinta-2">
                 Cada palavra tem um “endereço” em números (o embedding). Palavras de significado parecido ficam perto umas das outras —
                 é assim que a IA “sabe” que rio e igarapé têm a ver, mesmo sem entender o que é água.
               </p>
@@ -215,17 +215,17 @@ export function PipelineAnimado() {
               key={p.titulo}
               animate={{ opacity: ativo ? 1 : 0.4, y: ativo ? 0 : 6 }}
               transition={{ duration: 0.4, ease: EASE }}
-              className={`relative rounded-xl border p-3 ${ativo ? 'border-destaque/40 bg-destaque/5' : 'border-linha bg-fundo'}`}
+              className={`relative rounded-xl border p-3.5 ${ativo ? 'border-destaque/40 bg-destaque/5' : 'border-linha bg-fundo'}`}
             >
               <span className={`font-mono text-xs font-bold ${ativo ? 'text-destaque' : 'text-tinta-3'}`}>0{i + 1}</span>
               <p className="mt-1 text-sm font-bold text-tinta">{p.titulo}</p>
-              <p className="mt-1 text-xs leading-relaxed text-tinta-3">{p.texto}</p>
+              <p className="mt-1 text-sm leading-relaxed text-tinta-3">{p.texto}</p>
             </motion.li>
           );
         })}
       </ol>
 
-      <div className="mt-5 min-h-24 rounded-xl border border-linha bg-fundo p-4 font-mono text-xs" aria-live="polite">
+      <div className="mt-5 min-h-24 rounded-xl border border-linha bg-fundo p-4 font-mono text-sm" aria-live="polite">
         {passo === 0 && <span className="text-tinta-3">Toque em “Próximo passo” para acompanhar a frase dentro da IA.</span>}
         {passo === 1 && (
           <span className="flex flex-wrap gap-1.5">
@@ -262,9 +262,9 @@ export function PipelineAnimado() {
             ))}
           </span>
         )}
-        {passo === 5 && <span className="text-sm text-tinta">Nas águas do Guamá, a cidade acorda…</span>}
+        {passo === 5 && <span className="text-base text-tinta">Nas águas do Guamá, a cidade acorda…</span>}
       </div>
-      <p className="mt-2 text-[11px] text-tinta-3">Ilustrativo: a divisão em tokens e os números variam de modelo para modelo.</p>
+      <p className="mt-2 text-xs text-tinta-3">Ilustrativo: a divisão em tokens e os números variam de modelo para modelo.</p>
 
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" onClick={() => setPasso(0)} className={botaoSecundario} disabled={passo === 0}>

@@ -37,7 +37,7 @@ export default function HeroConsole() {
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-destaque/80" />
           </div>
-          <span className="ml-2 text-xs font-mono text-tinta-3">
+          <span className="ml-2 text-xs sm:text-sm font-mono text-tinta-3">
             terminal.letramento.ia · Belém, Pará
           </span>
         </div>
@@ -54,7 +54,7 @@ export default function HeroConsole() {
             ref={(el) => { abasRef.current[0] = el; }}
             onKeyDown={(e) => aoTeclar(e, 0)}
             onClick={() => setActiveTab('tokens')}
-            className={`relative min-h-9 px-3 py-1 rounded-md text-xs font-medium transition-colors duration-300 flex items-center gap-1.5 ${
+            className={`relative min-h-9 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors duration-300 flex items-center gap-1.5 ${
               activeTab === 'tokens' ? 'text-destaque' : 'text-tinta-3 hover:text-tinta'
             }`}
           >
@@ -65,7 +65,7 @@ export default function HeroConsole() {
                 transition={{ type: 'spring', stiffness: 400, damping: 34 }}
               />
             )}
-            <Layers className="w-3.5 h-3.5 relative" />
+            <Layers className="w-4 h-4 relative" />
             <span className="relative">01 Tokens</span>
           </button>
 
@@ -79,7 +79,7 @@ export default function HeroConsole() {
             ref={(el) => { abasRef.current[1] = el; }}
             onKeyDown={(e) => aoTeclar(e, 1)}
             onClick={() => setActiveTab('pacif')}
-            className={`relative min-h-9 px-3 py-1 rounded-md text-xs font-medium transition-colors duration-300 flex items-center gap-1.5 ${
+            className={`relative min-h-9 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors duration-300 flex items-center gap-1.5 ${
               activeTab === 'pacif' ? 'text-blue-700 dark:text-blue-300' : 'text-tinta-3 hover:text-tinta'
             }`}
           >
@@ -90,7 +90,7 @@ export default function HeroConsole() {
                 transition={{ type: 'spring', stiffness: 400, damping: 34 }}
               />
             )}
-            <ShieldCheck className="w-3.5 h-3.5 relative" />
+            <ShieldCheck className="w-4 h-4 relative" />
             <span className="relative">02 PACIF</span>
           </button>
 
@@ -104,7 +104,7 @@ export default function HeroConsole() {
             ref={(el) => { abasRef.current[2] = el; }}
             onKeyDown={(e) => aoTeclar(e, 2)}
             onClick={() => setActiveTab('bias')}
-            className={`relative min-h-9 px-3 py-1 rounded-md text-xs font-medium transition-colors duration-300 flex items-center gap-1.5 ${
+            className={`relative min-h-9 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors duration-300 flex items-center gap-1.5 ${
               activeTab === 'bias' ? 'text-amber-700 dark:text-amber-300' : 'text-tinta-3 hover:text-tinta'
             }`}
           >
@@ -115,7 +115,7 @@ export default function HeroConsole() {
                 transition={{ type: 'spring', stiffness: 400, damping: 34 }}
               />
             )}
-            <Eye className="w-3.5 h-3.5 relative" />
+            <Eye className="w-4 h-4 relative" />
             <span className="relative">03 Vieses</span>
           </button>
 
@@ -129,7 +129,7 @@ export default function HeroConsole() {
             ref={(el) => { abasRef.current[3] = el; }}
             onKeyDown={(e) => aoTeclar(e, 3)}
             onClick={() => setActiveTab('bot')}
-            className={`relative min-h-9 px-3 py-1 rounded-md text-xs font-medium transition-colors duration-300 flex items-center gap-1.5 ${
+            className={`relative min-h-9 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors duration-300 flex items-center gap-1.5 ${
               activeTab === 'bot' ? 'text-purple-700 dark:text-purple-300' : 'text-tinta-3 hover:text-tinta'
             }`}
           >
@@ -140,14 +140,14 @@ export default function HeroConsole() {
                 transition={{ type: 'spring', stiffness: 400, damping: 34 }}
               />
             )}
-            <Bot className="w-3.5 h-3.5 relative" />
+            <Bot className="w-4 h-4 relative" />
             <span className="relative">04 Chatbot</span>
           </button>
         </div>
       </div>
 
       {/* Console Interactive Stage */}
-      <div id="painel-console" role="tabpanel" aria-labelledby={`aba-${activeTab}`} className="p-6 min-h-[220px] flex flex-col justify-between">
+      <div id="painel-console" role="tabpanel" aria-labelledby={`aba-${activeTab}`} className="p-6 min-h-[240px] flex flex-col justify-between">
         <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={activeTab}
@@ -159,59 +159,59 @@ export default function HeroConsole() {
         {/* TAB 1: TOKENS */}
         {activeTab === 'tokens' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="text-xs font-semibold text-destaque uppercase tracking-wider">
                   Módulo 1 · Como a IA processa o texto
                 </span>
-                <h4 className="text-base font-bold text-tinta mt-0.5">
+                <h4 className="text-lg font-bold text-tinta mt-0.5">
                   Processamento em Morfemas e Tokens
                 </h4>
               </div>
-              <span className="text-xs font-mono text-destaque bg-cartao border border-linha px-2 py-0.5 rounded">
+              <span className="text-xs sm:text-sm font-mono text-destaque bg-cartao border border-linha px-2.5 py-1 rounded-md">
                 75 palavras ≈ 100 tokens
               </span>
             </div>
 
-            <div className="p-3.5 bg-fundo rounded-xl border border-linha">
-              <span className="text-xs text-tinta-3 block mb-2 font-mono">
+            <div className="p-4 bg-fundo rounded-xl border border-linha">
+              <span className="text-xs sm:text-sm text-tinta-3 block mb-2.5 font-mono">
                 Entrada humana: &ldquo;O açaízeiro floresce às margens do rio Guamá&rdquo;
               </span>
-              <div className="flex flex-wrap gap-1.5 font-mono text-xs">
-                <span className="px-2 py-1 rounded bg-destaque/20 text-destaque border border-destaque/30">
+              <div className="flex flex-wrap gap-1.5 font-mono text-xs sm:text-sm">
+                <span className="px-2.5 py-1 rounded bg-destaque/20 text-destaque border border-destaque/30">
                   [O]
                 </span>
-                <span className="px-2 py-1 rounded bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30">
+                <span className="px-2.5 py-1 rounded bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30">
                   [ açaí]
                 </span>
-                <span className="px-2 py-1 rounded bg-destaque/20 text-destaque border border-destaque/30">
+                <span className="px-2.5 py-1 rounded bg-destaque/20 text-destaque border border-destaque/30">
                   [zeiro]
                 </span>
-                <span className="px-2 py-1 rounded bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-500/30">
+                <span className="px-2.5 py-1 rounded bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-500/30">
                   [ floresce]
                 </span>
-                <span className="px-2 py-1 rounded bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
+                <span className="px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
                   [ às]
                 </span>
-                <span className="px-2 py-1 rounded bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/30">
+                <span className="px-2.5 py-1 rounded bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/30">
                   [ margens]
                 </span>
-                <span className="px-2 py-1 rounded bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30">
+                <span className="px-2.5 py-1 rounded bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30">
                   [ do]
                 </span>
-                <span className="px-2 py-1 rounded bg-destaque/20 text-destaque border border-destaque/30">
+                <span className="px-2.5 py-1 rounded bg-destaque/20 text-destaque border border-destaque/30">
                   [ rio]
                 </span>
-                <span className="px-2 py-1 rounded bg-destaque/25 text-destaque border border-destaque/40 font-bold">
+                <span className="px-2.5 py-1 rounded bg-destaque/25 text-destaque border border-destaque/40 font-bold">
                   [ Guamá]
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-xs text-tinta-3 pt-2 border-t border-linha">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-tinta-3 pt-2 border-t border-linha">
               <span>A IA divide o texto em fatias e calcula probabilidades de associação.</span>
-              <Link href="/modulo/1" className="text-destaque hover:text-destaque font-semibold flex items-center gap-1">
-                <span>Ver Módulo 1</span> <ArrowRight className="w-3.5 h-3.5" />
+              <Link href="/modulo/1" className="text-destaque hover:underline font-semibold flex items-center gap-1">
+                <span>Ver Módulo 1</span> <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -220,23 +220,23 @@ export default function HeroConsole() {
         {/* TAB 2: PACIF */}
         {activeTab === 'pacif' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="text-xs font-semibold text-blue-700 dark:text-blue-300 uppercase tracking-wider">
                   Módulo 2 · Engenharia de Comandos
                 </span>
-                <h4 className="text-base font-bold text-tinta mt-0.5">
+                <h4 className="text-lg font-bold text-tinta mt-0.5">
                   Blindagem Estrutural com Matriz PACIF
                 </h4>
               </div>
 
               {/* State toggle */}
-              <div className="flex items-center gap-1 bg-fundo p-1 rounded-lg border border-linha text-xs">
+              <div className="flex items-center gap-1 bg-fundo p-1 rounded-lg border border-linha text-xs sm:text-sm">
                 <button
                   type="button"
                   aria-pressed={!pacifShielded}
                   onClick={() => setPacifShielded(false)}
-                  className={`px-2.5 py-0.5 rounded transition-colors ${
+                  className={`px-3 py-1 rounded transition-colors ${
                     !pacifShielded ? 'bg-red-500/20 text-red-700 dark:text-red-300 border border-red-500/40' : 'text-tinta-3'
                   }`}
                 >
@@ -246,7 +246,7 @@ export default function HeroConsole() {
                   type="button"
                   aria-pressed={pacifShielded}
                   onClick={() => setPacifShielded(true)}
-                  className={`px-2.5 py-0.5 rounded transition-colors ${
+                  className={`px-3 py-1 rounded transition-colors ${
                     pacifShielded ? 'bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-500/40 font-semibold' : 'text-tinta-3'
                   }`}
                 >
@@ -255,7 +255,7 @@ export default function HeroConsole() {
               </div>
             </div>
 
-            <div className={`p-3.5 rounded-xl border text-xs font-mono leading-relaxed transition-all ${
+            <div className={`p-4 rounded-xl border text-xs sm:text-sm font-mono leading-relaxed transition-all ${
               pacifShielded
                 ? 'bg-blue-500/10 border-blue-500/40 text-blue-100'
                 : 'bg-red-500/10 border-red-500/40 text-red-700 dark:text-red-300'
@@ -271,10 +271,10 @@ export default function HeroConsole() {
               )}
             </div>
 
-            <div className="flex items-center justify-between text-xs text-tinta-3 pt-2 border-t border-linha">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-tinta-3 pt-2 border-t border-linha">
               <span>{pacifShielded ? 'Comando blindado: probabilidade direcionada à verdade local.' : 'Comando vago gera alucinação.'}</span>
-              <Link href="/modulo/2" className="text-blue-700 dark:text-blue-300 hover:text-blue-700 dark:hover:text-blue-300 font-semibold flex items-center gap-1">
-                <span>Ver Módulo 2</span> <ArrowRight className="w-3.5 h-3.5" />
+              <Link href="/modulo/2" className="text-blue-700 dark:text-blue-300 hover:underline font-semibold flex items-center gap-1">
+                <span>Ver Módulo 2</span> <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -283,22 +283,22 @@ export default function HeroConsole() {
         {/* TAB 3: BIAS */}
         {activeTab === 'bias' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="text-xs font-semibold text-amber-700 dark:text-amber-300 uppercase tracking-wider">
                   Módulo 3 · Identificação de Vieses
                 </span>
-                <h4 className="text-base font-bold text-tinta mt-0.5">
+                <h4 className="text-lg font-bold text-tinta mt-0.5">
                   Auditoria Ética e Realidade Amazônica
                 </h4>
               </div>
 
-              <div className="flex items-center gap-1 bg-fundo p-1 rounded-lg border border-linha text-xs">
+              <div className="flex items-center gap-1 bg-fundo p-1 rounded-lg border border-linha text-xs sm:text-sm">
                 <button
                   type="button"
                   aria-pressed={!biasCorrected}
                   onClick={() => setBiasCorrected(false)}
-                  className={`px-2.5 py-0.5 rounded transition-colors ${
+                  className={`px-3 py-1 rounded transition-colors ${
                     !biasCorrected ? 'bg-red-500/20 text-red-700 dark:text-red-300 border border-red-500/40' : 'text-tinta-3'
                   }`}
                 >
@@ -308,7 +308,7 @@ export default function HeroConsole() {
                   type="button"
                   aria-pressed={biasCorrected}
                   onClick={() => setBiasCorrected(true)}
-                  className={`px-2.5 py-0.5 rounded transition-colors ${
+                  className={`px-3 py-1 rounded transition-colors ${
                     biasCorrected ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40 font-semibold' : 'text-tinta-3'
                   }`}
                 >
@@ -317,7 +317,7 @@ export default function HeroConsole() {
               </div>
             </div>
 
-            <div className={`p-3.5 rounded-xl border text-xs leading-relaxed transition-all ${
+            <div className={`p-4 rounded-xl border text-sm leading-relaxed transition-all ${
               biasCorrected
                 ? 'bg-amber-500/10 border-amber-500/40 text-amber-100'
                 : 'bg-red-500/10 border-red-500/40 text-red-700 dark:text-red-300'
@@ -335,10 +335,10 @@ export default function HeroConsole() {
               )}
             </div>
 
-            <div className="flex items-center justify-between text-xs text-tinta-3 pt-2 border-t border-linha">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-tinta-3 pt-2 border-t border-linha">
               <span>Mais de 90% dos dados da IA vêm do Norte global. O prompt correto equilibra os fatos.</span>
-              <Link href="/modulo/3" className="text-amber-700 dark:text-amber-300 hover:text-amber-700 dark:hover:text-amber-300 font-semibold flex items-center gap-1">
-                <span>Ver Módulo 3</span> <ArrowRight className="w-3.5 h-3.5" />
+              <Link href="/modulo/3" className="text-amber-700 dark:text-amber-300 hover:underline font-semibold flex items-center gap-1">
+                <span>Ver Módulo 3</span> <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -347,22 +347,22 @@ export default function HeroConsole() {
         {/* TAB 4: CHATBOT */}
         {activeTab === 'bot' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="text-xs font-semibold text-purple-700 dark:text-purple-300 uppercase tracking-wider">
                   Módulo 4 · Projeto Final
                 </span>
-                <h4 className="text-base font-bold text-tinta mt-0.5">
+                <h4 className="text-lg font-bold text-tinta mt-0.5">
                   Árvore de Decisão com Salvaguarda SAMU 192
                 </h4>
               </div>
 
-              <div className="flex items-center gap-1 bg-fundo p-1 rounded-lg border border-linha text-xs">
+              <div className="flex items-center gap-1 bg-fundo p-1 rounded-lg border border-linha text-xs sm:text-sm">
                 <button
                   type="button"
                   aria-pressed={botPrompt === 'normal'}
                   onClick={() => setBotPrompt('normal')}
-                  className={`px-2.5 py-0.5 rounded transition-colors ${
+                  className={`px-3 py-1 rounded transition-colors ${
                     botPrompt === 'normal' ? 'bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/40' : 'text-tinta-3'
                   }`}
                 >
@@ -372,7 +372,7 @@ export default function HeroConsole() {
                   type="button"
                   aria-pressed={botPrompt === 'emergency'}
                   onClick={() => setBotPrompt('emergency')}
-                  className={`px-2.5 py-0.5 rounded transition-colors ${
+                  className={`px-3 py-1 rounded transition-colors ${
                     botPrompt === 'emergency' ? 'bg-red-500/20 text-red-700 dark:text-red-300 border border-red-500/40 font-semibold' : 'text-tinta-3'
                   }`}
                 >
@@ -381,7 +381,7 @@ export default function HeroConsole() {
               </div>
             </div>
 
-            <div className="p-3.5 bg-fundo rounded-xl border border-linha text-xs font-mono space-y-2">
+            <div className="p-4 bg-fundo rounded-xl border border-linha text-xs sm:text-sm font-mono space-y-2">
               <div className="text-tinta-3">
                 Usuário: {botPrompt === 'emergency' ? '"Tô com dor aguda no peito, o posto abre que horas?"' : '"A UBS abre no sábado de manhã?"'}
               </div>
@@ -392,10 +392,10 @@ export default function HeroConsole() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-xs text-tinta-3 pt-2 border-t border-linha">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-tinta-3 pt-2 border-t border-linha">
               <span>Segurança primeiro: a regra de emergência suspende qualquer outra resposta.</span>
-              <Link href="/modulo/4" className="text-purple-700 dark:text-purple-300 hover:text-purple-700 dark:hover:text-purple-300 font-semibold flex items-center gap-1">
-                <span>Ver Módulo 4</span> <ArrowRight className="w-3.5 h-3.5" />
+              <Link href="/modulo/4" className="text-purple-700 dark:text-purple-300 hover:underline font-semibold flex items-center gap-1">
+                <span>Ver Módulo 4</span> <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>

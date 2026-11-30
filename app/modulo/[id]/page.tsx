@@ -163,22 +163,22 @@ export default async function ModulePage({ params }: Props) {
                 {/* Section Header */}
                 <div>
                   {section.tag && (
-                    <span className="text-[11px] font-bold text-destaque uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-bold text-destaque uppercase tracking-wider block mb-1.5">
                       {section.tag}
                     </span>
                   )}
-                  <h2 className="text-xl sm:text-2xl font-bold font-display text-tinta">
+                  <h2 className="text-2xl sm:text-3xl font-bold font-display text-tinta">
                     {section.title}
                   </h2>
                   {section.subtitle && (
-                    <p className="text-xs sm:text-sm text-tinta-3 mt-0.5">
+                    <p className="text-sm sm:text-base text-tinta-3 mt-1">
                       {section.subtitle}
                     </p>
                   )}
                 </div>
 
                 {/* Section Paragraphs */}
-                <div className="space-y-3 text-sm text-tinta-2 leading-relaxed">
+                <div className="space-y-4 text-[15px] sm:text-base text-tinta-2 leading-relaxed">
                   {section.content.map((p, pIdx) => (
                     <p key={pIdx}>{p}</p>
                   ))}
@@ -186,12 +186,12 @@ export default async function ModulePage({ params }: Props) {
 
                 {/* Pedagogical Analogy Box (Signature feature from the slides) */}
                 {section.analogy && (
-                  <div className="p-4 sm:p-5 bg-destaque/10 rounded-xl border border-destaque/25 text-xs sm:text-sm">
+                  <div className="p-5 bg-destaque/10 rounded-xl border border-destaque/25 text-sm sm:text-[15px]">
                     <div className="flex items-center gap-2 font-bold text-tinta mb-1.5">
                       <Lightbulb className="w-4 h-4 text-destaque shrink-0" />
                       <span>{section.analogy.title}</span>
                     </div>
-                    <p className="text-destaque leading-relaxed">
+                    <p className="text-tinta-2 leading-relaxed">
                       {section.analogy.description}
                     </p>
                   </div>
@@ -199,7 +199,7 @@ export default async function ModulePage({ params }: Props) {
 
                 {/* Highlight Callout */}
                 {section.highlight && (
-                  <div className="p-4 bg-painel rounded-xl border border-linha text-xs sm:text-sm font-medium text-tinta leading-relaxed">
+                  <div className="p-4 sm:p-5 bg-painel rounded-xl border border-linha text-sm sm:text-[15px] font-medium text-tinta leading-relaxed">
                     {section.highlight}
                   </div>
                 )}
@@ -207,12 +207,12 @@ export default async function ModulePage({ params }: Props) {
                 {/* Comparison or Code / Prompt Box */}
                 {section.codeOrPrompt && (
                   <div className="space-y-3">
-                    <h4 className="text-xs font-bold text-tinta uppercase tracking-wide">
+                    <h4 className="text-xs sm:text-sm font-bold text-tinta uppercase tracking-wide">
                       {section.codeOrPrompt.title}
                     </h4>
 
                     {section.codeOrPrompt.badExample && (
-                      <div className="p-3.5 bg-red-500/10 border border-red-500/30 rounded-lg text-xs">
+                      <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-sm">
                         <span className="font-bold text-red-800 dark:text-red-200 block mb-1">
                           ✕ Antes do Refino (Comando Fraco / Alucinação Provável):
                         </span>
@@ -223,7 +223,7 @@ export default async function ModulePage({ params }: Props) {
                     )}
 
                     {section.codeOrPrompt.goodExample && (
-                      <div className="p-3.5 bg-destaque/10 border border-destaque/25 rounded-lg text-xs">
+                      <div className="p-4 bg-destaque/10 border border-destaque/25 rounded-lg text-sm">
                         <span className="font-bold text-destaque block mb-1">
                           ✓ Depois do Refino (Comando Blindado):
                         </span>
@@ -234,13 +234,13 @@ export default async function ModulePage({ params }: Props) {
                     )}
 
                     {section.codeOrPrompt.raw && (
-                      <div className="p-4 palco grao bg-fundo text-tinta rounded-lg border border-linha text-xs font-mono whitespace-pre-wrap leading-relaxed">
+                      <div className="p-4 palco grao bg-fundo text-tinta rounded-lg border border-linha text-sm font-mono whitespace-pre-wrap leading-relaxed">
                         {section.codeOrPrompt.raw}
                       </div>
                     )}
 
                     {section.codeOrPrompt.explanation && (
-                      <p className="text-xs text-tinta-3 italic">
+                      <p className="text-sm text-tinta-3 italic">
                         {section.codeOrPrompt.explanation}
                       </p>
                     )}
@@ -250,11 +250,11 @@ export default async function ModulePage({ params }: Props) {
                 {/* Data Table */}
                 {section.table && (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-linha rounded-lg overflow-hidden">
-                      <thead className="bg-cartao-2 text-tinta font-semibold uppercase text-[11px] border-b border-linha">
+                    <table className="w-full text-left text-sm border border-linha rounded-lg overflow-hidden">
+                      <thead className="bg-cartao-2 text-tinta font-semibold uppercase text-xs border-b border-linha">
                         <tr>
                           {section.table.headers.map((h, hIdx) => (
-                            <th key={hIdx} className="py-2.5 px-3.5">
+                            <th key={hIdx} className="py-3 px-4">
                               {h}
                             </th>
                           ))}
@@ -266,7 +266,7 @@ export default async function ModulePage({ params }: Props) {
                             {row.map((cell, cIdx) => (
                               <td
                                 key={cIdx}
-                                className={`py-2.5 px-3.5 ${
+                                className={`py-3 px-4 leading-relaxed ${
                                   cIdx === 0 ? 'font-semibold text-tinta whitespace-nowrap' : 'text-tinta-2'
                                 }`}
                               >
@@ -282,15 +282,15 @@ export default async function ModulePage({ params }: Props) {
 
                 {/* Tips bullet list */}
                 {section.tips && (
-                  <div className="p-4 bg-painel rounded-lg border border-linha space-y-2">
-                    <span className="text-xs font-bold text-tinta block">
+                  <div className="p-4 sm:p-5 bg-painel rounded-lg border border-linha space-y-2.5">
+                    <span className="text-sm font-bold text-tinta block">
                       Diretrizes Práticas:
                     </span>
-                    <ul className="space-y-1.5 text-xs text-tinta-2">
+                    <ul className="space-y-2 text-sm sm:text-[15px] text-tinta-2">
                       {section.tips.map((tip, tIdx) => (
-                        <li key={tIdx} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-destaque shrink-0 mt-0.5" />
-                          <span>{tip}</span>
+                        <li key={tIdx} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-destaque shrink-0 mt-0.5" />
+                          <span className="leading-relaxed">{tip}</span>
                         </li>
                       ))}
                     </ul>
@@ -301,7 +301,7 @@ export default async function ModulePage({ params }: Props) {
 
             {/* Embedded Specialized Interactive Tool by Module */}
             <div className="pt-4">
-              <h3 className="text-lg font-bold font-display text-tinta mb-4 flex items-center gap-2">
+              <h3 className="text-xl sm:text-2xl font-bold font-display text-tinta mb-4 flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-destaque" />
                 <span>Ferramenta Interativa Prática do Módulo {currentModule.id}</span>
               </h3>
@@ -331,23 +331,23 @@ export default async function ModulePage({ params }: Props) {
             </div>
 
             {/* Official Glossary */}
-            <div className="bg-cartao rounded-2xl p-6 sm:p-8 border border-linha shadow-xs space-y-4">
+            <div className="bg-cartao rounded-2xl p-6 sm:p-8 border border-linha shadow-xs space-y-5">
               <div>
                 <span className="text-xs font-semibold text-destaque uppercase tracking-wider block mb-1">
                   Vocabulário Técnico
                 </span>
-                <h3 className="text-lg sm:text-xl font-bold font-display text-tinta">
+                <h3 className="text-xl sm:text-2xl font-bold font-display text-tinta">
                   Glossário Rápido do Módulo {currentModule.id}
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {currentModule.glossary.map((item, gIdx) => (
-                  <div key={gIdx} className="p-3.5 bg-painel rounded-lg border border-linha">
-                    <dt className="text-xs font-bold text-tinta mb-1">
+                  <div key={gIdx} className="p-4 bg-painel rounded-xl border border-linha">
+                    <dt className="text-sm sm:text-base font-bold text-tinta mb-1">
                       {item.term}
                     </dt>
-                    <dd className="text-xs text-tinta-2 leading-relaxed">
+                    <dd className="text-sm text-tinta-2 leading-relaxed">
                       {item.definition}
                     </dd>
                   </div>
@@ -356,17 +356,17 @@ export default async function ModulePage({ params }: Props) {
             </div>
 
             {/* Homework Mission */}
-            <div className="bg-gradient-to-br from-slate-900 to-tucupi text-tinta rounded-2xl p-6 sm:p-8 border border-linha space-y-4">
+            <div className="palco grao bg-fundo text-tinta rounded-2xl p-6 sm:p-8 border border-linha space-y-5">
               <div>
                 <span className="text-xs font-semibold text-destaque uppercase tracking-wider block mb-1">
                   Atividade de Fixação
                 </span>
-                <h3 className="text-lg sm:text-xl font-bold font-display text-tinta">
+                <h3 className="text-xl sm:text-2xl font-bold font-display text-tinta">
                   {currentModule.practicalMission.title}
                 </h3>
               </div>
 
-              <ol className="space-y-2 text-xs sm:text-sm text-tinta pl-4 list-decimal">
+              <ol className="space-y-2.5 text-[15px] sm:text-base text-tinta-2 pl-5 list-decimal">
                 {currentModule.practicalMission.steps.map((step, sIdx) => (
                   <li key={sIdx} className="leading-relaxed">
                     {step}
@@ -374,7 +374,7 @@ export default async function ModulePage({ params }: Props) {
                 ))}
               </ol>
 
-              <blockquote className="pt-4 border-t border-linha text-xs sm:text-sm italic text-destaque">
+              <blockquote className="pt-4 border-t border-linha text-[15px] sm:text-base italic text-destaque">
                 &ldquo;{currentModule.practicalMission.quote}&rdquo;
               </blockquote>
             </div>
@@ -384,7 +384,7 @@ export default async function ModulePage({ params }: Props) {
               {prevModule ? (
                 <Link
                   href={`/modulo/${prevModule.id}`}
-                  className="px-4 py-2.5 rounded-lg border border-linha text-tinta-2 hover:bg-cartao-2 text-xs font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
+                  className="px-5 py-3 rounded-xl border border-linha-forte text-tinta hover:bg-cartao-2 text-sm sm:text-[15px] font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Módulo {prevModule.id}: {prevModule.subtitle}</span>
@@ -396,7 +396,7 @@ export default async function ModulePage({ params }: Props) {
               {nextModule ? (
                 <Link
                   href={`/modulo/${nextModule.id}`}
-                  className="px-5 py-2.5 rounded-lg bg-igarape hover:bg-igarape/90 text-white text-xs font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
+                  className="px-6 py-3 rounded-xl bg-igarape hover:bg-igarape/90 text-white text-sm sm:text-[15px] font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
                 >
                   <span>Avançar para o Módulo {nextModule.id}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -404,7 +404,7 @@ export default async function ModulePage({ params }: Props) {
               ) : (
                 <Link
                   href="/"
-                  className="px-5 py-2.5 rounded-lg palco bg-fundo hover:bg-painel text-white text-xs font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
+                  className="px-6 py-3 rounded-xl palco bg-fundo hover:bg-painel text-tinta text-sm sm:text-[15px] font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
                 >
                   <span>Concluir Curso & Voltar ao Início</span>
                   <CheckCircle2 className="w-4 h-4 text-destaque" />
@@ -420,27 +420,27 @@ export default async function ModulePage({ params }: Props) {
             <div className="bg-cartao rounded-xl p-5 border border-linha shadow-2xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-linha-suave">
                 <span className="text-xs font-bold text-tinta uppercase tracking-wider flex items-center gap-1.5">
-                  <Compass className="w-3.5 h-3.5 text-destaque" />
+                  <Compass className="w-4 h-4 text-destaque" />
                   <span>Nesta Aula</span>
                 </span>
-                <span className="text-[11px] font-mono text-tinta-3">
+                <span className="text-xs font-mono text-tinta-3">
                   {currentModule.sections.length} Tópicos
                 </span>
               </div>
 
               <SumarioModulo secoes={currentModule.sections.map(({ id, title }) => ({ id, title }))} />
 
-              <div className="pt-3 border-t border-linha-suave flex items-center justify-between text-xs text-tinta-3">
+              <div className="pt-3 border-t border-linha-suave flex items-center justify-between text-sm text-tinta-3">
                 <span>Belém · 2026</span>
-                <Link href="/" className="text-destaque hover:underline font-medium">
+                <Link href="/" className="text-destaque hover:underline font-semibold">
                   Voltar ao Início
                 </Link>
               </div>
             </div>
 
             {/* Author note */}
-            <div className="bg-destaque/10 rounded-xl p-4 border border-destaque/25 text-xs text-tinta-2 space-y-2">
-              <span className="font-bold text-tinta block">
+            <div className="bg-destaque/10 rounded-xl p-5 border border-destaque/25 text-sm text-tinta-2 space-y-2">
+              <span className="text-[15px] font-bold text-tinta block">
                 Autor e tutor do curso
               </span>
               <p className="leading-relaxed">

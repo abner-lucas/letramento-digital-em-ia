@@ -65,11 +65,17 @@ export default function Footer() {
             ))}
           </div>
 
-          <div className="mt-14 flex flex-col justify-between gap-3 border-t border-linha py-6 text-sm text-tinta-3 sm:flex-row">
+          <div className="mt-14 flex flex-col justify-between gap-3 border-t border-linha py-6 text-sm text-tinta-3 lg:flex-row lg:items-center">
             <span>Material didático de uso educacional · Belém, Pará · 2026 · Este site não coleta dados pessoais.</span>
-            <span>
-              Autor e tutor: {COURSE_INFO.author} ({COURSE_INFO.institution})
-            </span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>
+                Autor e tutor: {COURSE_INFO.author} ({COURSE_INFO.institution})
+              </span>
+              <span aria-hidden className="hidden sm:inline text-linha-forte">·</span>
+              <span className="text-tinta-2">
+                Site feito por <strong className="font-semibold text-tinta">Prof.º Ábner Lucas</strong>
+              </span>
+            </div>
           </div>
         </div>
 
