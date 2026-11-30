@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Figtree, JetBrains_Mono } from 'next/font/google';
+// Fontes guardadas no projeto: o next/font/google baixa no build e falhou no GitHub Actions.
+import localFont from 'next/font/local';
 import { BarraProgresso, ProvedorMovimento, VoltarAoTopo } from '@/components/movimento/Navegacao';
 import Cortina from '@/components/rio/Cortina';
 import './globals.css';
 
-const titulo_ = Bricolage_Grotesque({ subsets: ['latin'], variable: '--fonte-titulo', display: 'swap', weight: ['500', '700', '800'] });
-const corpo = Figtree({ subsets: ['latin'], variable: '--fonte-corpo', display: 'swap', weight: ['400', '500', '600', '700'] });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--fonte-mono', display: 'swap', weight: ['400', '500', '700'] });
+const titulo_ = localFont({ src: './fonts/bricolage.woff2', variable: '--fonte-titulo', display: 'swap', weight: '500 800' });
+const corpo = localFont({ src: './fonts/figtree.woff2', variable: '--fonte-corpo', display: 'swap', weight: '400 700' });
+const mono = localFont({ src: './fonts/jetbrains-mono.woff2', variable: '--fonte-mono', display: 'swap', weight: '400 700' });
 
 const titulo = 'Letramento digital em inteligência artificial | Amazônia e comunidade';
 
