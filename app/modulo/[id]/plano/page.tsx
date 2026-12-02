@@ -5,6 +5,7 @@ import { ArrowRight, BookOpen, WifiOff, CheckCircle2, ClipboardList, Clock, Exte
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import QRCode from '@/components/plano/QRCode';
+import PainelControleTurma from '@/components/plano/PainelControleTurma';
 import { Cascata, ItemCascata, Revelar } from '@/components/movimento/Revelar';
 import { CurvasDeNivel, Etiqueta, Palavras } from '@/components/rio/Rio';
 import { IndicadorSecoes } from '@/components/movimento/Navegacao';
@@ -113,6 +114,7 @@ export default async function PlanoModuloPage({ params }: Props) {
       <IndicadorSecoes
         secoes={[
           { id: 'visao-geral', rotulo: 'Visão geral' },
+          { id: 'controle-ao-vivo', rotulo: 'Controle ao vivo' },
           ...ENCONTROS.map((e) => ({ id: e.id, rotulo: `Encontro ${e.numero}` })),
           { id: 'respostas', rotulo: 'Respostas dos alunos' },
         ]}
@@ -163,6 +165,12 @@ export default async function PlanoModuloPage({ params }: Props) {
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-destaque">Projete na sala</p>
               <QRCode url={`${SITE_URL}${TURMA}/`} rotulo="Página da turma: atividades no celular" tamanho={168} />
             </Revelar>
+          </div>
+        </section>
+
+        <section className="py-12 px-4 sm:px-6 lg:px-8 bg-fundo border-b border-linha-suave">
+          <div className="max-w-6xl mx-auto">
+            <PainelControleTurma />
           </div>
         </section>
 
