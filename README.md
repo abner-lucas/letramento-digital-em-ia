@@ -34,7 +34,7 @@ O projeto foi totalmente adaptado para **Static Site Generation (SSG)** com Next
 - **Next.js Static Export:** Configurado com `output: 'export'` e `trailingSlash: true`.
 - **Compatibilidade com Subcaminho:** Suporte automático a `basePath: '/letramento-digital-em-ia'` no GitHub Actions.
 - **Prevenção de Erros Jekyll:** Arquivo `.nojekyll` configurado para permitir que os arquivos estáticos da pasta `_next/` sejam servidos sem restrições.
-- **Apostilas 100% Estáticas:** Páginas dedicadas `/apostila/[id]` com diagramação de impressão A4 via CSS nativo (`window.print()`), eliminando qualquer necessidade de servidor Node.js ou rotas de API dinâmicas.
+- **Apostilas 100% Estáticas:** Páginas dedicadas `/modulo/[id]/apostila` com diagramação de impressão A4 via CSS nativo (`window.print()`), eliminando qualquer necessidade de servidor Node.js ou rotas de API dinâmicas.
 - **GitHub Actions CI/CD:** Fluxo automatizado em [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) que compila e publica no GitHub Pages automaticamente a cada push nas branches `master` ou `main`.
 
 ### Como ativar o GitHub Pages no seu repositório:

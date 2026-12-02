@@ -71,8 +71,6 @@ export default async function ApostilaPage({ params }: Props) {
         </div>
       </div>
 
-
-
       {/* Main Printable Document Layout */}
       <main id="conteudo-principal" className="max-w-4xl mx-auto p-6 sm:p-12 my-6 bg-cartao shadow-lg rounded-xl print:shadow-none print:m-0 print:p-0 print:max-w-none print:rounded-none">
         {/* Institutional Header */}
@@ -84,7 +82,7 @@ export default async function ApostilaPage({ params }: Props) {
             {currentModule.title}: {currentModule.subtitle}
           </h1>
           <p className="text-base text-tinta-2 mb-3">
-            Curso de Letramento Digital em Inteligência Artificial
+            Curso de Letramento Digital em Inteligência Artificial · Belém, Pará · 2026
           </p>
           <div className="bg-painel border border-linha rounded-lg p-3.5 text-sm text-tinta-2 leading-relaxed">
             <p><strong>Autor e tutor do curso:</strong> {COURSE_INFO.author} ({COURSE_INFO.institution})</p>
@@ -206,11 +204,10 @@ export default async function ApostilaPage({ params }: Props) {
 
         {/* Printable Footer */}
         <footer className="pt-6 border-t border-linha text-center text-sm text-tinta-3">
-          <p>Curso de Letramento Digital em IA</p>
+          <p>Curso de Letramento Digital em IA · Belém, Pará · 2026</p>
           <p>Material didático oficial para uso educacional e comunitário livre.</p>
         </footer>
       </main>
     </div>
   );
 }
-

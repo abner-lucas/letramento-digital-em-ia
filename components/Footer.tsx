@@ -12,7 +12,7 @@ const LINKS = [
     { r: 'Apostilas oficiais (PDF)', h: '/#apostilas' },
   ] },
   { titulo: 'Sala de aula', itens: [
-    { r: 'Atividades da turma · Módulo 1', h: '/plano/modulo-1/turma' },
+    { r: 'Atividades da turma · Módulo 1', h: '/modulo/1/turma' },
   ] },
 ];
 

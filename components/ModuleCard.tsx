@@ -45,7 +45,7 @@ export default function ModuleCard({ module }: { module: CourseModule }) {
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:rotate-45" />
           </Link>
           <Link
-            href={`/apostila/${module.id}`}
+            href={`/modulo/${module.id}/apostila`}
             title="Apostila completa para leitura na tela e impressão"
             className="inline-flex items-center gap-1.5 rounded-full border border-linha-forte px-4 py-3 text-sm font-bold text-tinta transition-colors hover:bg-painel"
           >

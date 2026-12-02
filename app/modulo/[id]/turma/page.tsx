@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import { ExternalLink, KeyRound } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -9,10 +11,22 @@ import { CurvasDeNivel, Etiqueta, Palavras } from '@/components/rio/Rio';
 import { IndicadorSecoes } from '@/components/movimento/Navegacao';
 import { ENCONTROS, ENCONTROS_VISIVEIS, encontroLiberado, type Recurso } from '@/data/planoModulo1';
 
-export const metadata: Metadata = {
-  title: 'Módulo 1 — Atividades da turma',
-  description: 'Atividades no celular dos três encontros do Módulo 1: tipos de IA, tokens, tldraw, embeddings, caminho da resposta, alucinações e regras de ouro.',
-};
+export function generateStaticParams() {
+  return [{ id: '1' }];
+}
+
+interface Props {
+  params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  if (id !== '1') return {};
+  return {
+    title: 'Módulo 1 — Atividades da turma',
+    description: 'Atividades no celular dos três encontros do Módulo 1: tipos de IA, tokens, tldraw, embeddings, caminho da resposta, alucinações e regras de ouro.',
+  };
+}
 
 const recursos = ENCONTROS.flatMap((e) => e.blocos.flatMap((b) => b.recursos ?? []));
 const porNome = (inicio: string) => recursos.find((r) => r.nome.startsWith(inicio))!;
@@ -111,7 +125,12 @@ const SECOES_TODAS = [
 ];
 const SECOES = SECOES_TODAS.filter((s) => encontroLiberado(s.encontro)).map(({ id, rotulo }) => ({ id, rotulo }));
 
-export default function TurmaModulo1() {
+export default async function TurmaModuloPage({ params }: Props) {
+  const { id } = await params;
+  if (id !== '1') {
+    notFound();
+  }
+
   const padletE1 = porNome('Padlet "Tipos de IA');
   const padletE23 = { ...porNome('Padlet — colunas "E2'), nome: 'Murais dos Encontros 2 e 3' };
   const tokenizadores = porFerramenta('Tokenizador');
@@ -128,6 +147,15 @@ export default function TurmaModulo1() {
         <section className="relative overflow-hidden pt-28 sm:pt-36 pb-14 px-4 sm:px-6 lg:px-8 border-b border-linha-suave">
           <CurvasDeNivel className="absolute inset-0 h-full w-full text-linha-forte/60" />
           <Revelar className="relative max-w-4xl mx-auto text-center">
+            <nav aria-label="Trilha" className="mb-5 flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-tinta-3">
+              <Link href="/" className="hover:text-tinta">início</Link>
+              <span aria-hidden>/</span>
+              <Link href="/#modulos" className="hover:text-tinta">módulos</Link>
+              <span aria-hidden>/</span>
+              <Link href="/modulo/1" className="hover:text-tinta">módulo 1</Link>
+              <span aria-hidden>/</span>
+              <span aria-current="page" className="text-tinta">atividades da turma</span>
+            </nav>
             <Etiqueta numero="M1">Como a inteligência artificial pensa?</Etiqueta>
             <h1 className="mt-5 font-display text-4xl sm:text-6xl font-extrabold leading-[1.02] tracking-tight text-tinta">
               <Palavras texto="Atividades da turma" />
@@ -237,7 +265,6 @@ export default function TurmaModulo1() {
             </Bloco>
           </div>
         </div>
-
         )}
 
         {/* Encontro 3 (oculto até ser liberado em ENCONTROS_LIBERADOS) */}

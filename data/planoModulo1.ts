@@ -305,8 +305,8 @@ export const ENCONTROS: Encontro[] = [
       { tipo: 'Apostila', nome: 'Apostila do Módulo 1 (PDF oficial)', href: '/apostilas/modulo-1-fundamentos.pdf', nota: 'Tópico 5 — O passo a passo: o que acontece quando você digita.' },
       { tipo: 'Site', nome: 'Seção 5 — Os Embeddings (mapa de coordenadas)', href: '/modulo/1#embeddings-floresta', nota: 'Texto-base para revelar o conceito depois do agrupamento.' },
       { tipo: 'Site', nome: 'Seção 6 — Probabilidade e limites', href: '/modulo/1#alucinacoes', nota: 'Apoio para "a próxima palavra mais provável" (40–55 min).' },
-      { tipo: 'Projetar', nome: 'Mapa das palavras (para projetar)', href: '/plano/modulo-1/turma#embeddings', nota: 'Mesma atividade dos alunos; use para a revelação no telão.' },
-      { tipo: 'Projetar', nome: 'Caminho da resposta animado (para projetar)', href: '/plano/modulo-1/turma#pipeline', nota: 'Frase "Escreva um poema sobre o rio Guamá" pelos 5 passos.' },
+      { tipo: 'Projetar', nome: 'Mapa das palavras (para projetar)', href: '/modulo/1/turma#embeddings', nota: 'Mesma atividade dos alunos; use para a revelação no telão.' },
+      { tipo: 'Projetar', nome: 'Caminho da resposta animado (para projetar)', href: '/modulo/1/turma#pipeline', nota: 'Frase "Escreva um poema sobre o rio Guamá" pelos 5 passos.' },
     ],
     gabarito: [
       {
@@ -426,13 +426,13 @@ export const ENCONTROS: Encontro[] = [
     ],
     recompensa: 'Reconhecimento da dupla que melhor flagrou uma alucinação real.',
     material: [
-      { tipo: 'Offline', nome: 'Plano B — aula completa sem internet (arquivo único)', href: '/plano-b/encontro-3-offline.html', nota: 'Para laboratório sem rede: plano do professor, laboratório da turma e modo projeção. Fica no computador do professor: traz os gabaritos.' },
-      { tipo: 'Offline', nome: 'Plano B — versão da turma (sem gabaritos)', href: '/plano-b/encontro-3-turma.html', nota: 'Esta é a cópia que vai para os computadores dos alunos: só laboratório e projeção. Salve (Ctrl+S) e copie com pendrive.' },
+      { tipo: 'Offline', nome: 'Plano B — aula completa sem internet (arquivo único)', href: '/modulo/1/plano-b/encontro-3-offline.html', nota: 'Para laboratório sem rede: plano do professor, laboratório da turma e modo projeção. Fica no computador do professor: traz os gabaritos.' },
+      { tipo: 'Offline', nome: 'Plano B — versão da turma (sem gabaritos)', href: '/modulo/1/plano-b/encontro-3-turma.html', nota: 'Esta é a cópia que vai para os computadores dos alunos: só laboratório e projeção. Salve (Ctrl+S) e copie com pendrive.' },
       { tipo: 'Apostila', nome: 'Apostila do Módulo 1 (PDF oficial)', href: '/apostilas/modulo-1-fundamentos.pdf', nota: 'Tópicos 6 a 8 — alucinações, a IA não pensa como gente e as 4 regras de ouro.' },
       { tipo: 'Site', nome: 'Seção 6 — Alucinações e limites', href: '/modulo/1#alucinacoes', nota: 'Base para a caça às alucinações e o arriscado × seguro.' },
       { tipo: 'Site', nome: 'Seção 7 — A IA não pensa como gente', href: '/modulo/1#ia-nao-pensa', nota: 'Apoio para a discussão dos 55–70 min.' },
       { tipo: 'Site', nome: 'Seção 8 — As 4 regras de ouro', href: '/modulo/1#regras-de-ouro', nota: 'Texto-base antes do Kahoot "Casos do dia a dia".' },
-      { tipo: 'Projetar', nome: 'Arriscado × seguro (para projetar)', href: '/plano/modulo-1/turma#arriscado-seguro', nota: 'Treine com a turma antes de postarem no Padlet.' },
+      { tipo: 'Projetar', nome: 'Arriscado × seguro (para projetar)', href: '/modulo/1/turma#arriscado-seguro', nota: 'Treine com a turma antes de postarem no Padlet.' },
     ],
     gabarito: [
       {

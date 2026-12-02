@@ -27,7 +27,8 @@ import {
   FileText,
   Sparkles,
   Share2,
-  Download
+  Download,
+  MonitorSmartphone
 } from 'lucide-react';
 
 interface Props {
@@ -108,9 +109,22 @@ export default async function ModulePage({ params }: Props) {
                   <div><dt className="text-xs text-tinta-3">quiz</dt><dd className="font-display text-2xl font-extrabold text-tinta">1</dd></div>
                 </dl>
                 <div className="mt-4 grid gap-2">
+                  {currentModule.id === 1 && (
+                    <Link
+                      href="/modulo/1/turma"
+                      className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-tucupi px-4 text-sm font-bold text-sobre-destaque transition-transform duration-300 ease-fluid active:scale-[0.97]"
+                    >
+                      <MonitorSmartphone className="h-4 w-4" />
+                      Atividades da turma (sala de aula)
+                    </Link>
+                  )}
                   <Link
-                    href={`/apostila/${currentModule.id}`}
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-tucupi px-4 text-sm font-bold text-sobre-destaque transition-transform duration-300 ease-fluid active:scale-[0.97]"
+                    href={`/modulo/${currentModule.id}/apostila`}
+                    className={
+                      currentModule.id === 1
+                        ? 'flex min-h-11 items-center justify-center gap-2 rounded-full border border-linha-forte px-4 text-sm font-bold text-tinta transition-colors hover:bg-cartao'
+                        : 'flex min-h-11 items-center justify-center gap-2 rounded-full bg-tucupi px-4 text-sm font-bold text-sobre-destaque transition-transform duration-300 ease-fluid active:scale-[0.97]'
+                    }
                   >
                     <FileText className="h-4 w-4" />
                     Apostila (ler na tela / imprimir)

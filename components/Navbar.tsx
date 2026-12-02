@@ -62,7 +62,7 @@ export default function Navbar() {
 
   const estaAtivo = (id: string) => {
     if (naInicial) return ativa === id || (id === 'inicio' && !ativa);
-    return id === 'modulos' && (pathname.startsWith('/modulo') || pathname.startsWith('/apostila'));
+    return id === 'modulos' && pathname.startsWith('/modulo');
   };
 
   return (

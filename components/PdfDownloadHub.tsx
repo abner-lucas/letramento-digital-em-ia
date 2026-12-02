@@ -94,7 +94,7 @@ export default function PdfDownloadHub() {
                     <span className="sr-only"> do módulo {doc.id}</span>
                   </a>
                   <Link
-                    href={`/apostila/${doc.id}`}
+                    href={`/modulo/${doc.id}/apostila`}
                     className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-linha-forte px-4 text-sm font-bold text-tinta transition-colors hover:bg-painel"
                   >
                     <Printer className="h-4 w-4" />

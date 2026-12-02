@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, WifiOff, CheckCircle2, ClipboardList, Clock, ExternalLink, FileText, Inbox, KeyRound, MonitorSmartphone, Presentation, Sparkles, Target, Trophy, Wrench } from 'lucide-react';
 import Navbar from '@/components/Navbar';
@@ -9,14 +10,26 @@ import { CurvasDeNivel, Etiqueta, Palavras } from '@/components/rio/Rio';
 import { IndicadorSecoes } from '@/components/movimento/Navegacao';
 import { ENCONTROS_VISIVEIS as ENCONTROS, LINKS_PROFESSOR, NOTION_URL, PLANO, SITE_URL, type Ferramenta, type Material, type Recurso } from '@/data/planoModulo1';
 
-export const metadata: Metadata = {
-  title: 'Plano de aula do Módulo 1 (Roteiro do Professor)',
-  description: PLANO.resumo,
-  // Sem link no site e fora dos buscadores: a página traz gabaritos.
-  robots: { index: false, follow: false },
-};
+export function generateStaticParams() {
+  return [{ id: '1' }];
+}
 
-const TURMA = '/plano/modulo-1/turma';
+interface Props {
+  params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  if (id !== '1') return {};
+  return {
+    title: 'Plano de aula do Módulo 1 (Roteiro do Professor)',
+    description: PLANO.resumo,
+    // Sem link no site e fora dos buscadores: a página traz gabaritos.
+    robots: { index: false, follow: false },
+  };
+}
+
+const TURMA = '/modulo/1/turma';
 
 const COR: Record<Ferramenta, string> = {
   Mentimeter: 'border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300',
@@ -88,7 +101,12 @@ function CartaoRecurso({ r }: { r: Recurso }) {
   );
 }
 
-export default function PlanoModulo1() {
+export default async function PlanoModuloPage({ params }: Props) {
+  const { id } = await params;
+  if (id !== '1') {
+    notFound();
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-fundo text-tinta">
       <Navbar />
@@ -105,6 +123,15 @@ export default function PlanoModulo1() {
           <CurvasDeNivel className="absolute inset-0 h-full w-full text-linha-forte/60" />
           <div className="relative max-w-6xl mx-auto grid gap-10 lg:grid-cols-[1fr_auto] lg:items-start">
             <Revelar>
+              <nav aria-label="Trilha" className="mb-5 flex flex-wrap items-center gap-2 font-mono text-xs text-tinta-3">
+                <Link href="/" className="hover:text-tinta">início</Link>
+                <span aria-hidden>/</span>
+                <Link href="/#modulos" className="hover:text-tinta">módulos</Link>
+                <span aria-hidden>/</span>
+                <Link href="/modulo/1" className="hover:text-tinta">módulo 1</Link>
+                <span aria-hidden>/</span>
+                <span aria-current="page" className="text-tinta">plano de aula</span>
+              </nav>
               <Etiqueta numero="P1">Área do professor · plano de aula</Etiqueta>
               <h1 className="mt-5 font-display text-4xl sm:text-6xl font-extrabold leading-[1.02] tracking-tight text-tinta">
                 <Palavras texto={PLANO.titulo} />
