@@ -15,11 +15,9 @@ import {
   buscarEstadoPublico,
   estadoTudoLiberado,
   estadoTudoTravado,
-  normalizarEstado,
   obterGistIdAtivo,
   SECOES_CONTROLE_M1,
   secaoVisivel,
-  STORAGE_KEYS,
   type EstadoTurmaM1,
 } from '@/lib/controleTurma';
 
@@ -178,7 +176,7 @@ export default function TurmaControlada() {
   const ias = porFerramenta('IA');
   const [e1, e2, e3] = ENCONTROS;
 
-  const [gistId, setGistId] = useState<string>('');
+  const gistId = obterGistIdAtivo(); // fixo no código (GIST_CONFIG.id)
   const [inicializado, setInicializado] = useState(false);
   const [estado, setEstado] = useState<EstadoTurmaM1>(() => estadoTudoTravado());
   const [atualizando, setAtualizando] = useState(false);
@@ -190,7 +188,6 @@ export default function TurmaControlada() {
     try {
       const novo = await buscarEstadoPublico(id);
       setEstado(novo);
-      window.localStorage.setItem(STORAGE_KEYS.cacheEstado, JSON.stringify(novo));
       setUltimaVerificacao(
         new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
       );
@@ -203,27 +200,9 @@ export default function TurmaControlada() {
   }, []);
 
   useEffect(() => {
-    const idAtivo = obterGistIdAtivo();
-    setGistId(idAtivo);
+    const idAtivo = gistId;
 
-    if (!idAtivo) {
-      // Sem Gist configurado: exibe todo o conteúdo normalmente
-      setEstado(estadoTudoLiberado());
-      setInicializado(true);
-      return;
-    }
-
-    // Carrega cache local imediatamente (se existir) enquanto busca o estado atualizado
-    try {
-      const rawCache = window.localStorage.getItem(STORAGE_KEYS.cacheEstado);
-      if (rawCache) {
-        setEstado(normalizarEstado(JSON.parse(rawCache)));
-      }
-    } catch {
-      // Ignora cache inválido
-    }
-
-    void sincronizar(idAtivo);
+    void Promise.resolve().then(() => sincronizar(idAtivo));
 
     const timer = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
@@ -242,7 +221,7 @@ export default function TurmaControlada() {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [sincronizar]);
+  }, [sincronizar, gistId]);
 
   const v = useCallback(
     (encontro: 1 | 2 | 3, secaoId: string) => secaoVisivel(estado, encontro, secaoId),

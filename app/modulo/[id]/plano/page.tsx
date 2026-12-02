@@ -5,7 +5,6 @@ import { ArrowRight, BookOpen, WifiOff, CheckCircle2, ClipboardList, Clock, Exte
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import QRCode from '@/components/plano/QRCode';
-import PainelControleTurma from '@/components/plano/PainelControleTurma';
 import { Cascata, ItemCascata, Revelar } from '@/components/movimento/Revelar';
 import { CurvasDeNivel, Etiqueta, Palavras } from '@/components/rio/Rio';
 import { IndicadorSecoes } from '@/components/movimento/Navegacao';
@@ -170,7 +169,18 @@ export default async function PlanoModuloPage({ params }: Props) {
 
         <section className="py-12 px-4 sm:px-6 lg:px-8 bg-fundo border-b border-linha-suave">
           <div className="max-w-6xl mx-auto">
-            <PainelControleTurma />
+            <div className="flex flex-col gap-5 rounded-3xl border border-destaque/35 bg-cartao p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div>
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-destaque">Durante a aula</p>
+                <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-tinta">Controle da aula</h2>
+                <p className="mt-1 max-w-xl text-sm text-tinta-2">
+                  Libere as atividades da página da turma uma a uma, no ritmo da aula. Funciona como um controle remoto: abra no celular e guarde nos favoritos.
+                </p>
+              </div>
+              <Link href="/modulo/1/controle" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-tucupi px-6 font-bold text-sobre-destaque">
+                Abrir o controle <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </section>
 
