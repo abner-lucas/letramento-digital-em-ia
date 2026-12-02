@@ -128,6 +128,11 @@ export default function PainelControleTurma() {
               <p className="mt-1 text-sm text-tinta-2">Entre com a sua conta <strong>{GIST_CONFIG.owner}</strong>, se ele pedir.</p>
               <a
                 href={GITHUB_TOKEN_URL}
+                // o GitHub exige um nome diferente para cada código: acrescenta data e hora no clique
+                onClick={(e) => {
+                  const quando = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                  e.currentTarget.href = `${GITHUB_TOKEN_URL}+${encodeURIComponent(quando)}`;
+                }}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-tinta px-5 text-sm font-bold text-fundo"
