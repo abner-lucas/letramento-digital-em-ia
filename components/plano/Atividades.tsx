@@ -194,9 +194,9 @@ export function MapaEmbeddings() {
 /* Pipeline em 5 passos (Encontro 2)                       */
 /* ------------------------------------------------------------------ */
 
-const FRASE = 'Escreva um poema sobre o rio Guamá';
-const TOKENS = ['Escre', 'va', ' um', ' poema', ' sobre', ' o', ' rio', ' Gu', 'amá'];
-const RESPOSTA = ['Nas', ' águas', ' do', ' Guamá', ',', ' a', ' cidade', ' acorda', '…'];
+const FRASE = 'Escreva uma história sobre a churamba do açaí em Breves';
+const TOKENS = ['Escre', 'va', ' uma', ' história', ' sobre', ' a', ' chu', 'ram', 'ba', ' do', ' aça', 'í', ' em', ' Bre', 'ves'];
+const RESPOSTA = ['Na', ' beira', ' do', ' rio', ' em', ' Breves', ',', ' o', ' açaí', '…'];
 
 export function PipelineAnimado() {
   const [passo, setPasso] = useState(0);
@@ -247,10 +247,10 @@ export function PipelineAnimado() {
         )}
         {passo === 3 && (
           <span className="block space-y-1 text-tinta-2">
-            Próximo token depois de “… rio Guamá”:
-            <span className="block text-destaque">“Nas” → muito provável</span>
-            <span className="block text-tinta-3">“Era” → provável</span>
-            <span className="block text-tinta-3">“Xadrez” → muito improvável</span>
+            Próximo token depois de “… em Breves”:
+            <span className="block text-destaque">“Marajó” → muito provável</span>
+            <span className="block text-tinta-3">“açaí” → provável</span>
+            <span className="block text-tinta-3">“pinguim” → muito improvável</span>
           </span>
         )}
         {passo === 4 && (
@@ -262,7 +262,7 @@ export function PipelineAnimado() {
             ))}
           </span>
         )}
-        {passo === 5 && <span className="text-base text-tinta">Nas águas do Guamá, a cidade acorda…</span>}
+        {passo === 5 && <span className="text-base text-tinta">Na beira do rio em Breves, o açaí…</span>}
       </div>
       <p className="mt-2 text-xs text-tinta-3">Ilustrativo: a divisão em tokens e os números variam de modelo para modelo.</p>
 

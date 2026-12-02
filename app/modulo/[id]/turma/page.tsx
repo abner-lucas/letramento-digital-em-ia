@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (id !== '1') return {};
   return {
     title: 'Módulo 1 — Atividades da turma',
-    description: 'Atividades no celular dos três encontros do Módulo 1: tipos de IA, tokens, tldraw, embeddings, caminho da resposta, alucinações e regras de ouro.',
+    description: 'Atividades no celular dos três encontros do Módulo 1 (Breves / Marajó): tipos de IA, tokens, embeddings, caminho da resposta no tldraw, alucinações e regras de ouro.',
   };
 }
 
@@ -38,7 +38,7 @@ function Bloco({ id, minutos, titulo, texto, children }: { id: string; minutos: 
       <Revelar>
         <span className="font-mono text-xs font-semibold text-destaque">{minutos}</span>
         <h3 id={`${id}-titulo`} className="mt-1 text-xl sm:text-2xl font-bold text-tinta">{titulo}</h3>
-        {texto && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-tinta-2">{texto}</p>}
+        {texto && <p className="mt-2 max-w-3xl text-sm sm:text-[15px] leading-relaxed text-tinta-2">{texto}</p>}
       </Revelar>
       {children && <Revelar atraso={0.08} className="mt-5">{children}</Revelar>}
     </section>
@@ -72,30 +72,30 @@ function CodigoNaTela({ ferramenta, site }: { ferramenta: string; site: string }
   return (
     <div className="flex items-start gap-3 rounded-2xl border border-linha bg-painel p-5">
       <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-destaque" />
-      <p className="text-sm leading-relaxed text-tinta-2">
+      <p className="text-sm sm:text-[15px] leading-relaxed text-tinta-2">
         Abra <a href={`https://${site}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-destaque underline underline-offset-2">{site}</a> no celular e digite o código que o professor mostra na tela do {ferramenta}.
       </p>
     </div>
   );
 }
 
-/** Como usar o tldraw: as 4 ações que as atividades pedem. */
+/** Como usar o tldraw: as 4 ações que a atividade do Encontro 2 pede. */
 function GuiaTldraw() {
   const passos = [
     ['Selecionar', 'clique ou toque nos elementos para movimentá-los.'],
-    ['Formas', 'desenhe retângulos para representar conceitos ou etapas.'],
-    ['Texto', 'escreva os conceitos dentro ou perto das formas.'],
-    ['Setas', 'conecte os elementos para indicar relações e sequências.'],
+    ['Formas', 'desenhe retângulos para representar cada uma das 5 etapas.'],
+    ['Texto', 'escreva o nome da etapa e o exemplo de Breves dentro da forma.'],
+    ['Setas', 'conecte os retângulos na ordem do caminho da resposta.'],
   ];
   return (
     <div className="rounded-2xl border border-linha bg-painel p-5">
-      <p className="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Como usar o tldraw</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Como usar o tldraw (sem login)</p>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
         {passos.map(([t, d]) => (
           <li key={t} className="text-sm text-tinta-2"><strong className="text-tinta">{t}:</strong> {d}</li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-tinta-3">Para entregar: Menu ☰ → Exportar → PNG (ou um print da tela) e poste a imagem no Padlet.</p>
+      <p className="mt-3 text-xs sm:text-sm text-tinta-3">Para entregar: Menu ☰ → Exportar → PNG (ou um print da tela) e poste a imagem no Padlet.</p>
     </div>
   );
 }
@@ -113,11 +113,10 @@ const SECOES_TODAS = [
   { id: 'encontro-1', rotulo: 'Encontro 1', encontro: 1 },
   { id: 'tipos-ia', rotulo: 'Tipos de IA', encontro: 1 },
   { id: 'tokens', rotulo: 'Tokens', encontro: 1 },
-  { id: 'tldraw-mapa', rotulo: 'tldraw: mapa', encontro: 1 },
-  { id: 'tldraw-caminho', rotulo: 'tldraw: caminho', encontro: 1 },
+  { id: 'desafio-marajo', rotulo: 'Frases do Marajó', encontro: 1 },
   { id: 'encontro-2', rotulo: 'Encontro 2', encontro: 2 },
   { id: 'embeddings', rotulo: 'Embeddings', encontro: 2 },
-  { id: 'pipeline', rotulo: 'Caminho', encontro: 2 },
+  { id: 'pipeline', rotulo: 'Caminho + tldraw', encontro: 2 },
   { id: 'encontro-3', rotulo: 'Encontro 3', encontro: 3 },
   { id: 'alucinacoes', rotulo: 'Alucinações', encontro: 3 },
   { id: 'arriscado-seguro', rotulo: 'Arriscado x seguro', encontro: 3 },
@@ -132,8 +131,9 @@ export default async function TurmaModuloPage({ params }: Props) {
   }
 
   const padletE1 = porNome('Padlet "Tipos de IA');
-  const padletE23 = { ...porNome('Padlet — colunas "E2'), nome: 'Murais dos Encontros 2 e 3' };
-  const tokenizadores = porFerramenta('Tokenizador');
+  const padletE23 = { ...porNome('Padlet — coluna "E2'), nome: 'Padlet: Murais E2 e E3' };
+  const openaiTok = porNome('OpenAI Tokenizer (recomendado)');
+  const tikTok = porNome('Tiktokenizer');
   const tldraw = porFerramenta('tldraw')[0];
   const ias = porFerramenta('IA');
   const [e1, e2, e3] = ENCONTROS;
@@ -161,7 +161,7 @@ export default async function TurmaModuloPage({ params }: Props) {
               <Palavras texto="Atividades da turma" />
             </h1>
             <p className="mt-4 text-base text-tinta-2">
-              Tudo o que vamos usar nos três encontros, direto no celular. Siga o professor e role até a atividade da vez. Suas respostas vão para o
+              Tudo o que vamos usar nos três encontros em Breves, direto no celular. Siga o professor e role até a atividade da vez. Suas respostas vão para o
               Padlet, o Mentimeter e o Kahoot — este site não guarda nada.
             </p>
             <nav aria-label="Encontros" className="mt-6 flex flex-wrap justify-center gap-3">
@@ -186,59 +186,32 @@ export default async function TurmaModuloPage({ params }: Props) {
             </Bloco>
             <Bloco
               id="tokens"
-              minutos="30–60 min"
+              minutos="35–70 min"
               titulo="Oficina dos tokens"
-              texto="Em dupla, abra um tokenizador e teste açaí, igarapé, Guamá (ou cupuaçu), computador, felicidade e inteligência. Depois poste a ficha da dupla no Padlet, na coluna “Ficha · Oficina dos tokens”, copiando o modelo fixado lá."
+              texto="Em dupla, abra o OpenAI Tokenizer (não precisa de login) e teste 3 palavras da nossa realidade no Marajó — churamba, igarapé e Breves (ou Marajó) — e 3 comuns — computador, felicidade e inteligência. Poste a ficha na coluna “Ficha · Oficina dos tokens” do Padlet."
             >
-              <Abrir itens={[...tokenizadores, { ...padletE1, nome: 'Padlet: postar a ficha' }]} />
+              <Abrir itens={[openaiTok, tikTok, { ...padletE1, nome: 'Padlet: postar a ficha' }]} />
             </Bloco>
             <Bloco
-              id="tldraw-mapa"
-              minutos="60–90 min"
-              titulo="tldraw · Mapa de significados"
-              texto="Em dupla, abra o tldraw e crie um cartão para cada palavra abaixo. Aproxime as que têm significado parecido, desenhe um círculo em volta de cada grupo e prepare-se para explicar por que umas ficaram perto e outras longe."
+              id="desafio-marajo"
+              minutos="80–110 min"
+              titulo="Desafio · Frases do Marajó em tokens"
+              texto="Em dupla, crie uma frase curta e engraçada com palavras da nossa região (como churamba, rabeta, estiva, Breves), veja quantos tokens ela consome no OpenAI Tokenizer e depois troque 2 palavras regionais por termos comuns para comparar. Poste o antes e depois na coluna “Desafio · Frases do Marajó em tokens”."
             >
               <div className="space-y-4">
-                <GuiaTldraw />
-                <ul className="flex flex-wrap gap-2" aria-label="Palavras do mapa">
-                  {['açaí', 'cupuaçu', 'bacuri', 'rio', 'igarapé', 'furo', 'barco', 'ônibus', 'bicicleta', 'escola', 'professor', 'aluno'].map((p) => (
-                    <li key={p} className="rounded-lg border border-linha bg-cartao px-3 py-1.5 font-mono text-sm text-tinta">{p}</li>
-                  ))}
-                </ul>
-                <p className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4 text-sm text-tinta-2">
-                  Pense: <strong className="text-tinta">por que rio e igarapé ficaram próximos, enquanto cupuaçu e bicicleta ficaram afastados?</strong>
+                <p className="rounded-xl border border-destaque/25 bg-destaque/10 p-4 text-sm text-tinta">
+                  Exemplo: <strong className="text-tinta">“Derramei a churamba do açaí na estiva do porto de Breves antes da rabeta sair.”</strong>
                 </p>
-                <Abrir itens={[tldraw, { ...padletE1, nome: 'Padlet: postar a imagem do mapa' }]} />
+                <Abrir itens={[openaiTok, { ...padletE1, nome: 'Padlet: postar o desafio' }]} />
               </div>
             </Bloco>
-            <Bloco
-              id="tldraw-caminho"
-              minutos="90–125 min"
-              titulo="tldraw · O caminho da resposta"
-              texto="Use retângulos para criar as 5 etapas e setas para ligá-las. Mostre como a IA tokeniza, processa e responde, aos poucos, a pergunta abaixo. No fim, a dupla apresenta o diagrama."
-            >
-              <div className="space-y-4">
-                <p className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4 text-sm text-tinta">
-                  Pergunta: <strong className="text-tinta">“Explique por que o açaí é importante para a economia do Pará.”</strong>
-                </p>
-                <ol className="grid gap-2 sm:grid-cols-5">
-                  {['Quebra em tokens', 'Vira números (embeddings)', 'Cálculo de padrões', 'Palavra por palavra', 'Resposta pronta'].map((etapa, i) => (
-                    <li key={etapa} className="rounded-lg border border-linha bg-cartao p-3 text-sm text-tinta">
-                      <span className="block font-mono text-xs text-sky-700 dark:text-sky-300">0{i + 1}</span>
-                      {etapa}
-                    </li>
-                  ))}
-                </ol>
-                <Abrir itens={[tldraw, { ...padletE1, nome: 'Padlet: postar a imagem do diagrama' }]} />
-              </div>
-            </Bloco>
-            <Bloco id="quiz-1" minutos="125–145 min" titulo="Quiz do Encontro 1">
+            <Bloco id="quiz-1" minutos="110–135 min" titulo="Quiz do Encontro 1">
               <CodigoNaTela ferramenta="Kahoot" site="kahoot.it" />
             </Bloco>
           </div>
         </div>
 
-        {/* Encontro 2 (oculto até ser liberado em ENCONTROS_LIBERADOS) */}
+        {/* Encontro 2 */}
         {encontroLiberado(2) && (
         <div className="px-4 sm:px-6 lg:px-8 py-14 bg-painel border-t border-linha-suave">
           <div className="max-w-4xl mx-auto space-y-16">
@@ -246,28 +219,35 @@ export default async function TurmaModuloPage({ params }: Props) {
             <Bloco id="retomada-2" minutos="0–10 min" titulo="Em uma palavra: o que é um token?">
               <CodigoNaTela ferramenta="Mentimeter" site="menti.com" />
             </Bloco>
-            <Bloco id="embeddings" minutos="10–40 min" titulo="Embeddings: o mapa das palavras" texto="Em grupo, junte as 12 palavras que têm a ver umas com as outras. Depois o professor revela como a IA organiza esse mapa.">
+            <Bloco id="embeddings" minutos="10–40 min" titulo="Embeddings: o mapa das palavras do Marajó" texto="Em grupo, junte as 12 palavras que têm a ver umas com as outras — antes de qualquer explicação técnica. Depois o professor revela como a IA organiza esse mapa.">
               <MapaEmbeddings />
+            </Bloco>
+            <Bloco id="probabilidade-2" minutos="40–55 min" titulo="A próxima palavra mais provável" texto="Participe da votação no Mentimeter para ver quando a IA acerta fácil e quando erra termos locais.">
+              <CodigoNaTela ferramenta="Mentimeter" site="menti.com" />
             </Bloco>
             <Bloco
               id="pipeline"
-              minutos="55–95 min"
-              titulo="O caminho completo: do seu texto à resposta"
-              texto="Acompanhe os 5 passos com a frase do material. Depois seu grupo explica, no Padlet, o passo que recebeu do professor (colunas “E2 · 1 a 5”)."
+              minutos="65–105 min"
+              titulo="O caminho completo + diagrama no tldraw"
+              texto="Acompanhe os 5 passos com a frase sobre a churamba em Breves. Depois, em dupla, abra o tldraw, desenhe o diagrama das 5 etapas com retângulos e setas para a pergunta abaixo e poste a imagem na coluna “E2 · O caminho da resposta (tldraw)” do Padlet."
             >
               <div className="space-y-4">
                 <PipelineAnimado />
-                <Abrir itens={[padletE23]} />
+                <GuiaTldraw />
+                <p className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4 text-sm text-tinta">
+                  Pergunta para o diagrama da dupla: <strong className="text-tinta">“Explique por que o açaí é importante para a economia de Breves.”</strong>
+                </p>
+                <Abrir itens={[tldraw, { ...padletE23, nome: 'Padlet: postar o diagrama (E2)' }]} />
               </div>
             </Bloco>
-            <Bloco id="quiz-2" minutos="95–125 min" titulo="Quiz do Encontro 2">
+            <Bloco id="quiz-2" minutos="105–130 min" titulo="Quiz do Encontro 2">
               <CodigoNaTela ferramenta="Kahoot" site="kahoot.it" />
             </Bloco>
           </div>
         </div>
         )}
 
-        {/* Encontro 3 (oculto até ser liberado em ENCONTROS_LIBERADOS) */}
+        {/* Encontro 3 */}
         {encontroLiberado(3) && (
         <div className="px-4 sm:px-6 lg:px-8 py-14 border-t border-linha-suave">
           <div className="max-w-4xl mx-auto space-y-16">
@@ -278,39 +258,36 @@ export default async function TurmaModuloPage({ params }: Props) {
             <Bloco
               id="alucinacoes"
               minutos="10–40 min"
-              titulo="Caça às alucinações"
-              texto="Em dupla, teste na IA uma pergunta arriscada, a versão segura e uma pergunta bem local sobre o seu bairro. Confira com uma busca rápida e poste a ficha no Padlet, na coluna “E3 · Ficha: caça às alucinações”."
+              titulo="Caça às alucinações em Breves"
+              texto="Em dupla (basta 1 celular logado por dupla), teste na IA uma pergunta arriscada sobre Breves ou o Marajó, a versão segura e uma pergunta hiperlocal própria (como o que é churamba ou o horário da balsa). Confira com uma busca rápida e poste a ficha no Padlet, na coluna “E3 · Ficha: caça às alucinações”."
             >
-              <Abrir itens={[...ias, { ...padletE23, nome: 'Padlet: postar a ficha' }]} />
+              <Abrir itens={[...ias, { ...padletE23, nome: 'Padlet: postar a ficha (E3)' }]} />
             </Bloco>
             <Bloco
               id="arriscado-seguro"
               minutos="40–55 min"
               titulo="Quando desconfiar mais: arriscado × seguro"
-              texto="Treine aqui e depois poste 1 exemplo novo em cada coluna do Padlet (“E3 · Pergunta arriscada” e “E3 · Pergunta segura”)."
+              texto="Treine aqui com exemplos de Breves e depois poste 1 exemplo novo em cada coluna do Padlet (“E3 · Pergunta arriscada” e “E3 · Pergunta segura”)."
             >
               <div className="space-y-4">
                 <ClassificadorRisco />
                 <Abrir itens={[padletE23]} />
               </div>
             </Bloco>
-            <Bloco id="nao-pensa" minutos="55–70 min" titulo="A IA não pensa como gente">
+            <Bloco id="nao-pensa" minutos="65–80 min" titulo="A IA não pensa como gente">
               <blockquote className="rounded-2xl border border-destaque/30 bg-destaque/5 p-6 text-lg font-semibold leading-relaxed text-tinta sm:text-xl">
                 “A IA não é mais inteligente que você. Ela é mais rápida. A inteligência crítica continua sendo sua.”
               </blockquote>
             </Bloco>
-            <Bloco id="casos" minutos="70–100 min" titulo="Regras de ouro: casos do dia a dia" texto="Confira sempre · Assuma a autoria · Proteja seus dados · Respeite as pessoas.">
-              <CodigoNaTela ferramenta="Kahoot" site="kahoot.it" />
-            </Bloco>
             <Bloco
               id="crie-seu-caso"
-              minutos="100–130 min"
+              minutos="95–120 min"
               titulo="Crie seu próprio caso"
-              texto="Sua dupla posta no Padlet (coluna “E3 · Crie seu caso”) uma situação nova de uso da IA, sem revelar a resposta. Depois comenta o caso de outra dupla: certo ou errado, e qual regra de ouro se aplica."
+              texto="Sua dupla posta no Padlet (coluna “E3 · Crie seu caso”) uma situação nova de uso da IA em Breves, sem revelar a resposta. Depois comenta o caso de outra dupla: certo ou errado, e qual regra de ouro se aplica."
             >
-              <Abrir itens={[padletE23]} />
+              <Abrir itens={[{ ...padletE23, nome: 'Padlet: Crie seu caso (E3)' }]} />
             </Bloco>
-            <Bloco id="quiz-final" minutos="130–145 min" titulo="Quiz final do Módulo 1">
+            <Bloco id="quiz-final" minutos="120–140 min" titulo="Quiz final do Módulo 1">
               <CodigoNaTela ferramenta="Kahoot" site="kahoot.it" />
             </Bloco>
           </div>
